@@ -9,6 +9,7 @@ import re
 import protocolo as pr
 import validar_protocolo as vp
 from analyze_run import SONDA_METODO
+from auditar_evidencias import audit
 from run_context import ler_csv, ler_json, ler_texto
 from revisar_execucoes import conferir_checksums
 
@@ -174,6 +175,11 @@ def preflight(runs, ramp, slo_path, demo=False, directory=vp.DIR):
                     m.get("intervention_duration_s") == int(env.get("INTERVENTION_DURATION_S", common["PHASE_S"]))),
                     f"{rid}: intervencao divergente ou falhou")
         check_phases(path, m)
+        if not demo:
+            evidence = audit(path)
+            require(bool(evidence["pairs"]), f"{rid}: correlacao Loki/Tempo nao confirmada; revise as evidencias")
+            # Os arquivos usados na correlacao e nas metricas devem estar cobertos pelos hashes brutos.
+            integrity(path, [f["path"] for f in evidence["inputs"] if not f["path"].startswith("analysis/")])
         selected[pair] = rid
     missing = sorted(expected_pairs - selected.keys())
     require(not missing, "faltam repeticoes validas: " + ", ".join(f"{c}/{r}" for c,r in missing))
