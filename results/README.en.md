@@ -24,7 +24,8 @@ Aborted, invalid, or **not yet reviewed** runs are retained and excluded from co
 scripts/run_ramp.sh                                   # capacity ramp + Figure C10
 python3 scripts/calibrar_taxas.py --aplicar           # C0, C2, C3 rates (and R0 for C4–C7) from the ramp
 scripts/run_scenario.sh C0 r01 pilot                  # C0 pilot runs (r01, r02, r03)
-python3 scripts/derive_slo.py runs/pilot --gravar     # P95/P99 targets -> slo.env and protocol-v1.md
+# Set C0_R01/C0_R02/C0_R03 to the selected folder names first.
+python3 scripts/derive_slo.py runs/pilot --pilotos "$C0_R01" "$C0_R02" "$C0_R03" # preview; repeat with --gravar after review
 
 # Stage 8 — campaign (3 blocks × 6 scenarios = 18 runs)
 python3 scripts/run_campaign.py --dry-run             # plan, estimated duration, and server check
@@ -35,6 +36,8 @@ python3 scripts/revisar_execucoes.py                  # proposes VALIDA / INVALI
 python3 scripts/revisar_execucoes.py --aplicar        # writes to notes.md files (with confirmation)
 python3 scripts/gerar_resultados.py                   # consolidates runs and generates figures and tables
 ```
+
+Set `C0_R01`, `C0_R02` and `C0_R03` to the exact directory names of the three selected real C0 pilots (one per repetition). Review their raw data, checksums and validity criteria; record the final `VALIDA` classification in each `notes.md` only after approval. The command refuses pending, invalid, synthetic or incompatible runs and records the three run IDs in the protocol when `--gravar` is confirmed. Other attempts are preserved but not included.
 
 **Calibration.** `calibrar_taxas.py` defines capacity (Cap) as the highest stable step before the knee point and proposes C0 = R0 = 22.5% of Cap, C2 = 45%, and C3 = 75% (the midpoints of the ranges in the [experimental matrix](../experiments/experimental-matrix.en.md)); perturbation scenarios use R0. It issues a warning when load generator CPU usage indicates that the measured limit may be due to the laptop. `derive_slo.py --gravar` applies the target-setting rule (2 × the median of the C0 pilot runs, rounded up to multiples of 25 ms). Both scripts also update the corresponding rows in the authoritative [`protocol-v1.md`](../experiments/scenarios/protocol-v1.md) ([English reference translation](../experiments/scenarios/protocol-v1.en.md)) and refuse to make any changes after the freeze (`PROTOCOL_VERSION` without `-rascunho`).
 
