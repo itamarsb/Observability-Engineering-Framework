@@ -18,24 +18,52 @@ CID=$(docker ps -q --filter "label=com.docker.compose.project=${PROJECT}" \
 PID=$(docker inspect -f '{{.State.Pid}}' "$CID")
 [[ "$PID" =~ ^[0-9]+$ && "$PID" -gt 1 ]] || { echo "PID invalido" >&2; exit 3; }
 
+# Fixa o namespace original enquanto o script estiver vivo (evita reutilizar PID).
+exec {NETFD}<"/proc/$PID/ns/net"
+NS="/proc/$$/fd/$NETFD"
+ns() { nsenter --net="$NS" "$@"; }
 echo "# antes:" >&2
-nsenter -t "$PID" -n ip -br link >&2
-nsenter -t "$PID" -n tc qdisc show dev eth0 >&2
-if nsenter -t "$PID" -n tc qdisc show dev eth0 | grep -q netem; then
-  echo "ja existe netem em eth0 - abortando sem alterar" >&2; exit 4
+ns ip -br link >&2
+BEFORE=$(ns tc qdisc show dev eth0)
+printf '%s\n' "$BEFORE" >&2
+if [[ -z "$BEFORE" || "$BEFORE" == *netem* ]]; then
+  echo "qdisc indisponivel ou netem residual - abortando sem alterar" >&2; exit 4
 fi
-
-cleanup() { nsenter -t "$PID" -n tc qdisc del dev eth0 root 2>/dev/null || true; }
-trap cleanup EXIT INT TERM
+OWNED=0
+WAIT_PID=""
+cleanup() {
+  if [[ "$OWNED" -eq 1 ]]; then
+    ns tc qdisc del dev eth0 root >&2 || return 1
+    local after
+    after=$(ns tc qdisc show dev eth0) || return 1
+    printf '%s\n' "$after" >&2
+    [[ -n "$after" && "$after" != *netem* ]] || return 1
+    OWNED=0
+  fi
+}
+on_exit() {
+  local rc=$?
+  trap - EXIT INT TERM HUP
+  if [[ -n "$WAIT_PID" ]]; then kill "$WAIT_PID" 2>/dev/null || true; fi
+  if ! cleanup; then
+    echo "SEGURANCA: nao foi possivel confirmar remocao do netem" >&2
+    rc=4
+  fi
+  exit "$rc"
+}
+trap on_exit EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
 
 echo "event,timestamp_utc,detail"
-nsenter -t "$PID" -n tc qdisc add dev eth0 root netem delay "${DELAY}ms"
+ns tc qdisc add dev eth0 root netem delay "${DELAY}ms"
+OWNED=1
 echo "stress_start,$(ts),netem delay=${DELAY}ms nginx_pid=${PID}"
-nsenter -t "$PID" -n tc -s qdisc show dev eth0 >&2
-sleep "$DUR"
-nsenter -t "$PID" -n tc -s qdisc show dev eth0 >&2
-cleanup
-echo "stress_end,$(ts),netem removido"
-trap - EXIT INT TERM
-echo "# depois:" >&2
-nsenter -t "$PID" -n tc qdisc show dev eth0 >&2
+ns tc -s qdisc show dev eth0 >&2
+sleep "$DUR" & WAIT_PID=$!
+wait "$WAIT_PID"
+WAIT_PID=""
+ns tc -s qdisc show dev eth0 >&2
+cleanup || { echo "SEGURANCA: limpeza de rede falhou" >&2; exit 4; }
+echo "stress_end,$(ts),netem removido e verificado"
