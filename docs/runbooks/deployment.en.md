@@ -3,11 +3,11 @@
 **Language:** [Português (Brasil)](deployment.md) | **English (US)**
 
 Step-by-step deployment procedure documented to enable independent reproduction.
-Record every step that requires manual intervention not described here.
+Additional manual interventions must be recorded for deployment traceability.
 
 ## Server prerequisites
 - Up-to-date Ubuntu Server 26.04 LTS; Docker Engine and the Compose plugin (official repository).
-- User `itamar` in the `docker` and `adm` groups.
+- Operator account in the `docker` and `adm` groups.
 - Dedicated network: `enp2s0` with 10.10.10.1/24 (Netplan 60-lab.yaml).
 - Packages: git curl jq chrony stress-ng lm-sensors iproute2 util-linux python3.
 
@@ -21,7 +21,7 @@ Record every step that requires manual intervention not described here.
 7. `docker compose up -d prometheus loki tempo grafana`
 8. `docker compose up -d collector node-exporter`
 9. `docker compose ps` (all services "running"/"healthy") and verify correlation (Stage 4B).
-10. `sudo bash scripts/install_server_scripts.sh itamar` (intervention scripts and sudoers configuration).
+10. `sudo bash scripts/install_server_scripts.sh "$USER"` (intervention scripts and sudoers configuration).
 
 The placeholder `<tag-ou-commit-da-campanha>` denotes the campaign tag or commit. Replace it with the actual Git reference before executing step 2. The account name and network interface above reflect the documented lab environment; independent deployments must use their corresponding local values.
 

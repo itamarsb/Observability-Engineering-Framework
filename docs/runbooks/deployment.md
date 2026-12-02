@@ -3,11 +3,11 @@
 **Idioma:** **Português (Brasil)** | [English (US)](deployment.en.md)
 
 Roteiro de implantacao, documentado passo a passo para permitir a reproducao por terceiros.
-Anote TODO passo que precisar de intervencao manual nao descrita aqui.
+Intervenções manuais adicionais devem ser registradas para garantir a rastreabilidade da implantação.
 
 ## Pre-requisitos no servidor
 - Ubuntu Server 26.04 LTS atualizado; Docker Engine + plugin Compose (repositorio oficial).
-- Usuario `itamar` nos grupos `docker` e `adm`.
+- Conta de operação nos grupos `docker` e `adm`.
 - Rede dedicada: `enp2s0` com 10.10.10.1/24 (netplan 60-lab.yaml).
 - Pacotes: git curl jq chrony stress-ng lm-sensors iproute2 util-linux python3.
 
@@ -21,7 +21,7 @@ Anote TODO passo que precisar de intervencao manual nao descrita aqui.
 7. `docker compose up -d prometheus loki tempo grafana`
 8. `docker compose up -d collector node-exporter`
 9. `docker compose ps` (todos "running"/"healthy") e prova de correlacao (Etapa 4B).
-10. `sudo bash scripts/install_server_scripts.sh itamar` (intervencoes + sudoers).
+10. `sudo bash scripts/install_server_scripts.sh "$USER"` (intervencoes + sudoers).
 
 ## Segunda instalacao isolada no mesmo servidor (opcional, para quem for reproduzir)
 No clone novo, use um `.env` independente com `LAB_DOCKER_SUBNET=172.31.0.0/24`

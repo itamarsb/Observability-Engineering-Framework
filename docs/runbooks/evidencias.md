@@ -16,7 +16,7 @@ Use runs/pilot para pilotos. Não execute o placeholder literalmente. Código 0 
 
 ## Manual (Grafana no navegador do notebook)
 
-Proposta de conjunto mínimo de capturas ilustrativas, a conferir com o manuscrito. Não repetir para todas as 18 execuções: uma execução válida representativa por demonstração, preferencialmente C4/C5/C6 selecionada pelo gerador, além das verificações pré-piloto. Mantenha os arquivos brutos de todas as execuções.
+As capturas ilustrativas são obtidas de execuções válidas representativas, preferencialmente C4, C5 ou C6, selecionadas pelo gerador de resultados. Os arquivos brutos de todas as execuções devem ser preservados.
 
 | Evidência | O que fazer | O que deve aparecer |
 |---|---|---|
@@ -36,4 +36,4 @@ No Explore, expanda o registro correspondente ao trace_id listado em pairs. No T
 
 Use Win+Shift+S no Windows e salve PNGs originais em uma pasta local de evidências, fora dos dados brutos já selados. Sugestão: evidence/<RUN_ID>/grafana-metricas.png, grafana-host.png, grafana-coleta.png, loki-log.png, tempo-trace.png. Não capture credenciais. Registre no índice de evidências o ID, UTC, run_id, caminho, consulta, destino no artigo e o que comprova; inclua o trace_id na descrição do log e do trace. Não use capturas sintéticas como resultados.
 
-As figuras científicas e tabelas continuam geradas por gerar_resultados.py; não substitua os PNGs de 300 DPI por screenshots. O pacote consolidado inclui evidence-audit.json, ou SINTETICO_evidence-audit.json no modo de teste. Conferir os avisos e as origens antes de inserir no Word. Os títulos e a numeração finais das capturas dependem da revisão do manuscrito.
+As figuras científicas e tabelas continuam geradas por gerar_resultados.py; não substitua os PNGs de 300 DPI por screenshots. O pacote consolidado inclui evidence-audit.json, ou SINTETICO_evidence-audit.json no modo de teste. A utilização dos resultados requer a conferência dos avisos e da rastreabilidade das fontes.
