@@ -111,7 +111,7 @@ fi
 # ---------- 2. manifesto inicial ----------
 export RUN_ID SCEN REP KIND OFFSET TOTAL_S INTERVENTION_DURATION_S
 python3 - "$OUT/manifest.json" <<'PY'
-import json, os, sys, platform, subprocess
+import hashlib, json, os, sys, platform, subprocess
 e = os.environ
 def sh(c):
     try: return subprocess.run(c, shell=True, capture_output=True, text=True, timeout=20).stdout.strip()
@@ -120,6 +120,7 @@ m = {
   "run_id": e["RUN_ID"], "scenario": e["SCEN"], "scenario_name": e.get("SCENARIO_NAME"),
   "repetition": e["REP"], "kind": e["KIND"], "protocol_version": e["PROTOCOL_VERSION"],
   "commit": open(os.path.join(os.path.dirname(sys.argv[1]), "commit.txt")).read().strip(),
+  "protocol_seal_sha256": hashlib.sha256(open("experiments/scenarios/protocol-v1.lock.json", "rb").read()).hexdigest() if e["KIND"] == "campaign" else None,
   "git_clean": os.path.getsize(os.path.join(os.path.dirname(sys.argv[1]), "git-status.txt")) == 0,
   "base_url": e["BASE_URL"], "n": int(e["N"]), "expected_digest": e["EXPECTED_DIGEST"],
   "rate_rps": float(e["RATE"]), "warmup_s": int(e["WARMUP_S"]), "phase_s": int(e["PHASE_S"]),
