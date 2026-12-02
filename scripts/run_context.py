@@ -143,7 +143,8 @@ class Execucao:
 
     def duracoes_internas(self) -> tuple[list[tuple[float, float]], str]:
         """(t_rel, duration_ms) do evento request_completed em /work deste run_id.
-        Fonte preferencial: Loki (exportado); alternativa: stdout da API (api.log)."""
+        Fonte preferencial: Loki (exportado); alternativa: stdout da API (api.log).
+        Apenas carga k6: sonda (-probe) e outros run_id ficam fora."""
         out: list[tuple[float, float]] = []
         p = self._p("server", "loki-api.jsonl")
         if os.path.exists(p):
@@ -197,7 +198,7 @@ class Execucao:
             ts, js = linha.split(" ", 1)
             try:
                 j = json.loads(js)
-                if not str(j.get("run_id", "")).startswith(self.run_id):
+                if j.get("run_id") != self.run_id:
                     continue
                 up = str(j.get("upstream_response_time", "-"))
                 out.append((parse_ts(ts) - self.offset - self.t0, float(j["request_time"]) * 1000,
@@ -277,7 +278,7 @@ def _request_completed(attrs: dict, corpo: str, run_id: str) -> float | None:
     evento = attrs.get("event") or corpo
     if evento != "request_completed":
         return None
-    if not str(attrs.get("run_id", "")).startswith(run_id):
+    if attrs.get("run_id") != run_id:
         return None
     rota = attrs.get("route")
     if rota not in (None, "", "/work"):
