@@ -97,6 +97,22 @@ class CalibracaoSLO(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "integridade"):
             derivar(self.base, self.ids)
 
+    def test_cobertura_sonda_incompleta_ou_antiga(self):
+        csv_path = self.base / self.ids[0] / "analysis" / "phases.csv"
+        original = csv_path.read_text(encoding="utf-8")
+        for antigo in (False, True):
+            with csv_path.open(newline="", encoding="utf-8") as fh:
+                rows = list(csv.DictReader(fh))
+            rows[0]["sondas_executadas"] = "36" if antigo else "12"
+            rows[0]["sonda_metodo"] = "antigo" if antigo else "agenda_v1"
+            with csv_path.open("w", newline="", encoding="utf-8") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+                w.writeheader()
+                w.writerows(rows)
+            with self.subTest(antigo=antigo), self.assertRaisesRegex(ValueError, "cobertura temporal"):
+                derivar(self.base, self.ids)
+            csv_path.write_text(original, encoding="utf-8")
+
     def test_falha_k6(self):
         self.piloto(self.ids[0], k6_exit_code=1)
         with self.assertRaisesRegex(ValueError, "k6"):
