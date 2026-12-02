@@ -42,7 +42,8 @@ class CalibracaoSLO(unittest.TestCase):
             encoding="utf-8")
         (p / "notes.md").write_text(f"- Classificacao final: {classe}\n", encoding="utf-8")
         row = dict(run_id=rid, cenario="C0", repeticao=rid.split("-")[1], fase="util",
-                   respostas_corretas=2880, dropped_iterations=0, p95_ms=p95, p99_ms=p99)
+                   respostas_corretas=2880, dropped_iterations=0, p95_ms=p95, p99_ms=p99,
+                   sonda_metodo="agenda_v1", sondas_previstas=36, sondas_executadas=36)
         with (p / "analysis" / "phases.csv").open("w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(row))
             w.writeheader()
