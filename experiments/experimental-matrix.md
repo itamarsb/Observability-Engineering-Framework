@@ -51,7 +51,7 @@ O C7, se mantido, é executado ao final de cada bloco, porque reinicia a API.
 - Latência P95 e P99 das respostas corretas (método do posto mais próximo).
 - Taxa de erro composta (status ≠ 200, corpo incorreto, timeout ou erro de conexão).
 - Vazão com sucesso e vazão observada.
-- Disponibilidade amostrada pela sonda externa (somente quando a cobertura da sonda é de 100%).
+- Disponibilidade amostrada pela sonda externa (somente quando a cobertura da sonda é de 100%). A cobertura é o número de oportunidades executadas dividido por todas as oportunidades agendadas na janela completa da fase, incluindo linhas ausentes do CSV. A agenda é ancorada por `probe_schedule_start_utc` no manifesto e `probe_interval_s`; cada oportunidade pertence à fase pelo horário agendado. Falhas HTTP/de transporte contam como tentativas executadas, mas malsucedidas; oportunidades perdidas ou ausentes não são falhas HTTP. Análises antigas sem a agenda independente não são válidas para a campanha.
 - Para C4–C7: variação do P95 em relação à fase *antes* e tempo de recuperação — primeira janela de 30 s com P95 ≤ 1,2 × o P95 da fase *antes* e sem falhas, mantida por 60 s.
 - Contexto de recursos: CPU do host, memória disponível, tráfego de rede e temperatura; itens aceitos, recusados e enfileirados pelo Collector.
 
