@@ -17,7 +17,7 @@ Este procedimento estabelece verificações operacionais e critérios de anális
 
 1. Registrar as versões, tags e digests das imagens; executar `docker compose config` no Mini PC.
 2. Examinar a porta 9100 do Node Exporter e as regras de firewall. Restringir o acesso antes de usar redes de terceiros, sem interromper a coleta do Prometheus.
-3. Confirmar as Etapas 4A e 4B com métricas, logs e traces de uma mesma requisição, inclusive os metadados de correlação.
+3. Confirmar a emissão dos três sinais; correlacionar logs e traces pelo identificador da mesma requisição e alinhar as métricas agregadas pela janela temporal.
 4. Testar as consultas do painel 01 com os rótulos efetivamente exportados (`job`, `http_route` e `le`).
 5. Executar k6, sonda e perturbações somente em pilotos acompanhados, verificando a remoção dos estressores.
 6. Conferir o backup, os hashes e uma restauração em volume de teste, sem alterar dados da campanha.
