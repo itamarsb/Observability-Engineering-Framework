@@ -193,12 +193,70 @@ class PipelineSintetico(unittest.TestCase):
         self.assertIn("RECUSADO:", p.stderr)
         self.assertNotIn("SLO_P95_MS=", p.stdout)
 
+    def test_resultados_recusam_campanha_incompleta(self):
+        from validar_resultados import preflight
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            # Uma repeticao ausente: copia apenas as outras pastas.
+            src = self.r["campanha"]
+            for p in src.iterdir():
+                if p.is_dir() and p != self.run_dir("SINT-C0-r01"):
+                    shutil.copytree(p, d / p.name)
+            with self.assertRaisesRegex(ValueError, "faltam repeticoes validas"):
+                preflight(d, self.r["rampa"], self.base / "slo.env", True)
+            out = d.parent / (d.name + "-saida")
+            p = py(ROOT / "scripts/gerar_resultados.py", "--sintetico", "--runs", d,
+                   "--rampa", self.r["rampa"], "--processados", out)
+            self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+            self.assertFalse(out.exists())
+
+    def test_resultados_recusam_pendencia_e_mistura(self):
+        from validar_resultados import preflight
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            src = self.r["campanha"]
+            shutil.copytree(src, d / "campanha")
+            camp = d / "campanha"
+            run = camp / self.run_dir("SINT-C0-r01").name
+            notes = run / "notes.md"
+            original = notes.read_text()
+            notes.write_text(original.replace("- Classificacao final: VALIDA",
+                                               "- Classificacao final: PENDENTE"))
+            with self.assertRaisesRegex(ValueError, "pendente"):
+                preflight(camp, self.r["rampa"], self.base / "slo.env", True)
+            notes.write_text(original)
+            # Uma rampa com manifesto que se apresenta como real nao pode
+            # compor o pacote sintetico.
+            ramp = d / "RAMP-20261120T120001Z"
+            shutil.copytree(self.r["rampa"], ramp)
+            m = ler_json(ramp / "manifest.json")
+            m.update(run_id=ramp.name, kind="pilot", synthetic=False, protocol_version="v1-rascunho")
+            (ramp / "manifest.json").write_text(json.dumps(m))
+            with self.assertRaisesRegex(ValueError, "rampa de tipo"):
+                preflight(camp, ramp, self.base / "slo.env", True)
+
+    def test_resultados_recusam_destino_antigo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "antigo.txt").write_text("preservar")
+            p = py(ROOT / "scripts/gerar_resultados.py", "--sintetico", "--runs", self.r["campanha"],
+                   "--rampa", self.r["rampa"], "--processados", d)
+            self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+            self.assertIn("destino nao vazio", p.stderr)
+            self.assertEqual((d / "antigo.txt").read_text(), "preservar")
+
+    def test_resultados_reais_recusam_protocolo_rascunho(self):
+        p = py(ROOT / "scripts/gerar_resultados.py", "--runs", self.r["campanha"],
+               "--rampa", self.r["rampa"])
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        self.assertIn("RESULTADOS RECUSADOS:", p.stderr)
+
     def test_gerar_resultados_em_um_comando(self):
         d = self.base / "resultados"
         slo = d / "slo.env"
         d.mkdir()
         slo.write_text("SLO_P95_MS=75\nSLO_P99_MS=100\n", encoding="utf-8")
-        p = py(ROOT / "scripts/gerar_resultados.py", "--runs", self.r["campanha"], "--rampa", self.r["rampa"],
+        p = py(ROOT / "scripts/gerar_resultados.py", "--sintetico", "--runs", self.r["campanha"], "--rampa", self.r["rampa"],
                "--processados", d / "processed", "--figuras", d / "charts", "--slo", slo,
                "--copiar-para", d / "windows")
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
@@ -207,10 +265,14 @@ class PipelineSintetico(unittest.TestCase):
             self.assertTrue((d / "charts" / f).exists(), f)
             self.assertTrue((d / "windows" / f).exists(), f)
         self.assertTrue((d / "windows" / "tabelas" / "SINTETICO_tabelas-artigo.md").exists())
+        self.assertTrue((d / "windows" / "C10-rampa-degraus.csv").exists())
+        self.assertTrue((d / "windows" / "summary-runs.csv").exists())
+        self.assertTrue(ler_json(d / "charts" / "escolhas.json")["dados_sinteticos"])
+        self.assertIn("DADOS SINTETICOS", next(d.glob("SINTETICO_resultados-*.md")).read_text())
         esc = ler_json(d / "charts" / "escolhas.json")["escolhas"]
         deltas = sorted(c["delta_p95_ms"] for c in esc["C4"]["candidatas"])
         self.assertEqual(esc["C4"]["delta_p95_ms"], deltas[1])  # mediana de 3
-        self.assertEqual(len(list(d.glob("resultados-*.md"))), 1)
+        self.assertEqual(len(list(d.glob("SINTETICO_resultados-*.md"))), 1)
 
 
 class Calibracao(unittest.TestCase):

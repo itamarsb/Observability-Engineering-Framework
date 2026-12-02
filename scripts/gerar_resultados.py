@@ -24,13 +24,15 @@ import re
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import protocolo as pr  # noqa: E402
 from figstyle import sha256_arquivo  # noqa: E402
+from validar_resultados import preflight  # noqa: E402
 from run_context import ler_csv, ler_texto  # noqa: E402
 
-VERSION = "gerar_resultados/1.0"
+VERSION = "gerar_resultados/1.1"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FIGURAS_PERT = [  # (cenario, tipo, arquivo)
     ("C4", "fig4", "fig04-c4-temporal.png"),
@@ -54,9 +56,10 @@ def num(v):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default="runs/campaign")
-    ap.add_argument("--rampa", help="pasta da rampa (padrao: a mais recente em runs/pilot)")
-    ap.add_argument("--processados", default="results/processed")
-    ap.add_argument("--figuras", default="results/charts")
+    ap.add_argument("--rampa", help="pasta da rampa registrada no protocolo; obrigatoria em modo sintetico")
+    ap.add_argument("--sintetico", action="store_true", help="somente ensaio offline com dados sinteticos")
+    ap.add_argument("--processados", help="pasta nova/vazia; padrao: pacote UTC/processed")
+    ap.add_argument("--figuras", help="pasta nova/vazia; padrao: pacote UTC/charts")
     ap.add_argument("--slo", default=os.path.join(pr.CENARIOS_DIR, "slo.env"))
     ap.add_argument("--janela", default="10", help="janela do P95 nas series temporais (s)")
     ap.add_argument("--copiar-para", help="pasta de destino (ex.: /mnt/c/Users/<usuario>/Documents/TCC2-resultados)")
@@ -64,13 +67,31 @@ def main() -> int:
     avisos, gerados = [], []
     quando = dt.datetime.now(dt.timezone.utc)
 
-    # 0) execucoes ainda pendentes de decisao
-    pend = []
-    for n in glob.glob(os.path.join(a.runs, "*", "notes.md")):
-        if re.search(r"(?im)^\s*-\s*Classificacao final:\s*PENDENTE\s*$", ler_texto(n)):
-            pend.append(os.path.basename(os.path.dirname(n)))
-    if pend:
-        avisos.append(f"{len(pend)} execucao(oes) ainda PENDENTE(S), fora dos resultados: {', '.join(sorted(pend))}")
+    # Nenhuma saida e criada antes da verificacao integral da campanha.
+    try:
+        rampa, selected, seal_hash = preflight(a.runs, a.rampa, a.slo, a.sintetico)
+        prefix = "SINTETICO_" if a.sintetico else ""
+        pacote = Path("results") / f"{prefix}pacote-{quando.strftime('%Y%m%dT%H%M%S%fZ')}"
+        a.processados = a.processados or str(pacote / "processed")
+        a.figuras = a.figuras or str(pacote / "charts")
+        paths = [Path(a.processados).resolve(), Path(a.figuras).resolve()]
+        if a.copiar_para:
+            paths.append(Path(a.copiar_para).resolve())
+        source = Path(a.runs).resolve()
+        for i, p in enumerate(paths):
+            if p == source or source in p.parents or p in source.parents:
+                raise ValueError(f"destino sobreposto aos dados brutos: {p}")
+            if p == rampa.resolve() or rampa.resolve() in p.parents or p in rampa.resolve().parents:
+                raise ValueError(f"destino sobreposto a rampa: {p}")
+            if any(p == q or p in q.parents or q in p.parents for q in paths[:i]):
+                raise ValueError("destinos de resultados devem ser separados")
+            if p.exists() and (not p.is_dir() or any(p.iterdir())):
+                raise ValueError(f"destino nao vazio: {p}; escolha uma nova pasta")
+        print(f"Preflight aprovado: {len(selected)} repeticoes validas; "
+              + ("SINTETICO - NAO E MEDICAO" if a.sintetico else "campanha real selada"))
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        print(f"RESULTADOS RECUSADOS: {exc}", file=sys.stderr)
+        return 2
 
     # 1) consolidacao
     rc, out = rodar("consolidate.py", a.runs, a.processados)
@@ -87,6 +108,9 @@ def main() -> int:
         e = por_cen.setdefault(r["cenario"], {"runs": {}, "fases": set()})
         e["runs"].setdefault(r["run_id"], {})[r["fase"]] = r
         e["fases"].add(r["fase"])
+    if {rid for e in por_cen.values() for rid in e["runs"]} != set(selected.values()):
+        print("ERRO: consolidacao diverge do preflight", file=sys.stderr)
+        return 2
     n_cen = {c: len(e["runs"]) for c, e in por_cen.items()}
     for c, n in sorted(n_cen.items()):
         if n != 3:
@@ -129,13 +153,10 @@ def main() -> int:
                 "--janela", a.janela)
         elif c != "C7":
             avisos.append(f"sem execucao valida de {c}: {saida} nao gerada")
-    rampa = a.rampa or (sorted(glob.glob(os.path.join("runs", "pilot", "RAMP-*"))) or [None])[-1]
-    if rampa:
-        fig("fig_rampa.py", "C10-rampa.png", rampa)
-    else:
-        avisos.append("nenhuma rampa em runs/pilot: C10-rampa.png nao gerada")
+    rampa = str(rampa)
+    fig("fig_rampa.py", "C10-rampa.png", rampa)
     with open(os.path.join(a.figuras, "escolhas.json"), "w", encoding="utf-8") as fh:
-        json.dump({"criterio": "Delta P95 (durante - antes) mediano entre as repeticoes validas", "escolhas": escolhas,
+        json.dump({"dados_sinteticos": a.sintetico, "criterio": "Delta P95 (durante - antes) mediano entre as repeticoes validas", "escolhas": escolhas,
                    "rampa": rampa}, fh, indent=2, ensure_ascii=False)
     print(f"[3/5] figuras: {len(gerados)} geradas" + (f"; FALHAS: {falhas}" if falhas else ""))
 
@@ -149,6 +170,30 @@ def main() -> int:
         if li.startswith("AVISO"):
             avisos.append(li.replace("AVISO: ", ""))
     tabelas = sorted(glob.glob(os.path.join(tab_dir, "*")))
+    # DOCX e todos os arquivos obrigatorios devem existir antes de qualquer copia.
+    required_figs = {"fig03-carga.png", "fig04-c4-temporal.png", "C10-rampa.png",
+                     "C12-cpu.png", "C13-memoria.png", "C14-rede.png"}
+    if "C7" in por_cen:
+        required_figs.add("C7-falha-api.png")
+    required = [Path(a.figuras) / f for f in required_figs]
+    required += [Path(a.figuras) / (f + ".fonte.json") for f in required_figs]
+    required += [Path(a.figuras) / "C10-rampa-degraus.csv", Path(a.figuras) / "escolhas.json"]
+    required += [Path(tab_dir) / (prefix + name) for name in (
+        "tabela2-carga.csv", "tabela3-perturbacoes.csv", "quadro3-sli-slo.csv",
+        "apendiceA1-execucoes.csv", "apendiceA2-auditoria.csv", "apendiceA3-sli-slo.csv",
+        "tabelas-artigo.md", "tabelas-artigo.docx", "tabelas-artigo.fonte.json")]
+    required += [Path(a.processados) / name for name in ("summary-runs.csv", "summary-scenarios.csv")]
+    for p in required:
+        if not p.is_file() or p.stat().st_size == 0:
+            falhas.append(f"arquivo obrigatorio ausente/vazio: {p}")
+    if not a.sintetico and avisos:
+        falhas.extend(avisos)
+    if falhas:
+        print("RESULTADOS INCOMPLETOS: nao copiar nem usar os arquivos parciais.", file=sys.stderr)
+        for f in falhas:
+            print(f"  {f}", file=sys.stderr)
+        return 1
+
 
     # 5) relatorio
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
@@ -156,9 +201,12 @@ def main() -> int:
                                text=True).stdout.strip())
     versao = pr.ler_env(pr.COMMON).get("PROTOCOL_VERSION", "?")
     rel = os.path.join(os.path.dirname(os.path.normpath(a.processados)),
-                       f"resultados-{quando.strftime('%Y%m%dT%H%M%SZ')}.md")
+                       f"{prefix}resultados-{quando.strftime('%Y%m%dT%H%M%S%fZ')}.md")
     with open(rel, "w", encoding="utf-8") as fh:
-        fh.write(f"# Resultados gerados em {quando.isoformat(timespec='seconds')}\n\n")
+        fh.write(f"# {prefix}Resultados gerados em {quando.isoformat(timespec='seconds')}\n\n")
+        if a.sintetico:
+            fh.write("> DADOS SINTETICOS - NAO SAO MEDICOES CIENTIFICAS.\n\n")
+        fh.write(f"- Selo SHA-256: {seal_hash or 'nao aplicavel (sintetico)'}\n")
         fh.write(f"- Script: {VERSION}\n- Commit: {commit or '?'}{' (com alteracoes locais)' if sujo else ''}\n"
                  f"- Protocolo: {versao}\n- Execucoes validas por cenario: "
                  + ", ".join(f"{c}={n}" for c, n in sorted(n_cen.items())) + "\n\n")
@@ -170,22 +218,22 @@ def main() -> int:
         fh.write(f"\nRampa usada na Figura C10: {rampa or '-'}\n\n## Avisos\n\n")
         fh.write("\n".join(f"- {x}" for x in avisos + falhas) or "- nenhum")
         fh.write("\n\n## Arquivos gerados (SHA-256)\n\n| Arquivo | SHA-256 |\n|---|---|\n")
-        for f in gerados + tabelas:
+        for f in sorted(required):
             if os.path.isfile(f):
                 fh.write(f"| {f} | {sha256_arquivo(f)} |\n")
     print(f"[5/5] relatorio: {rel}")
 
     if a.copiar_para:
         os.makedirs(a.copiar_para, exist_ok=True)
-        for f in gerados:
-            shutil.copy2(f, a.copiar_para)
-            if os.path.exists(f + ".fonte.json"):
-                shutil.copy2(f + ".fonte.json", a.copiar_para)
-        shutil.copy2(os.path.join(a.figuras, "escolhas.json"), a.copiar_para)
+        for f in sorted(Path(a.figuras).iterdir()):
+            if f.is_file():
+                shutil.copy2(f, a.copiar_para)
         destino_tab = os.path.join(a.copiar_para, "tabelas")
         os.makedirs(destino_tab, exist_ok=True)
         for f in tabelas:
             shutil.copy2(f, destino_tab)
+        for name in ("summary-runs.csv", "summary-scenarios.csv"):
+            shutil.copy2(Path(a.processados) / name, a.copiar_para)
         shutil.copy2(rel, a.copiar_para)
         print(f"copiado para {a.copiar_para}")
 
