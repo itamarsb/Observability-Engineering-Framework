@@ -40,7 +40,10 @@ log() { echo "[$(ts)] $*" | tee -a "$OUT/orchestrator.log"; }
 log "inicio RUN_ID=${RUN_ID} tipo=${KIND} protocolo=${PROTOCOL_VERSION}"
 abort() {
   log "INTERROMPIDO pelo operador (Ctrl+C) - execucao deve ser marcada como INVALIDA"
-  kill "${K6_PID:-}" "${PROBE_PID:-}" "${PING_PID:-}" "${VMSTAT_PID:-}" 2>/dev/null || true
+  if [[ "${INTERVENTION_STARTED:-0}" == 1 ]]; then
+    timeout 45 ssh -o BatchMode=yes "$SERVER" "sudo -n /usr/local/sbin/tcc2-guard.py stop $TEMP_MAX_C" >> "$OUT/intervention.log" 2>&1 || log "ATENCAO: confirme limpeza local no servidor"
+  fi
+  kill "${INTERVENTION_SSH_PID:-}" "${K6_PID:-}" "${PROBE_PID:-}" "${PING_PID:-}" "${VMSTAT_PID:-}" 2>/dev/null || true
   echo "INVALIDA: interrompida pelo operador em $(ts)" >> "$OUT/notes.md"
   echo ">> No servidor, confira/pare estressores:  sudo systemctl stop tcc2-cpu tcc2-mem  (netem: ver manual)"
   exit 130
@@ -82,6 +85,13 @@ ssh -o BatchMode=yes "$SERVER" "date -u; uptime; free -m; df -h /; (sensors 2>/d
   docker ps --format '{{.Names}} {{.Status}}'; \
   systemctl is-active tcc2-cpu tcc2-mem 2>/dev/null || true" > "$OUT/server-precheck.txt" 2>&1
 if grep -qx active "$OUT/server-precheck.txt"; then log "ABORTADO: estressor ainda ativo no servidor"; exit 1; fi
+
+# Limite termico deve ser escolhido e registrado antes de qualquer ensaio C0-C7.
+TEMP_MAX_C=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); import protocolo; print(protocolo.ler_env("experiments/scenarios/campaign.env").get("TEMP_MAX_C", ""))')
+[[ "$TEMP_MAX_C" =~ ^[0-9]+([.][0-9]+)?$ ]] || { log "ABORTADO: defina TEMP_MAX_C em campaign.env"; exit 1; }
+[[ "$COMPOSE_PROJECT" == tcc2 ]] || { log "ABORTADO: supervisor exige projeto tcc2"; exit 1; }
+ssh -o BatchMode=yes "$SERVER" "sudo -n /usr/local/sbin/tcc2-guard.py check $TEMP_MAX_C" >> "$OUT/server-precheck.txt" 2>&1 \
+  || { log "ABORTADO: supervisor de seguranca recusou a bancada; confira server-precheck.txt"; exit 1; }
 
 if [[ "$INTERVENTION" == none ]]; then
   TOTAL_S=$((WARMUP_S + PHASE_S))
@@ -142,8 +152,15 @@ if wait > 0: time.sleep(wait)
 PY
   log "disparando intervencao ${INTERVENTION} (${INTERVENTION_DURATION_S}s ${INTERVENTION_ARGS})"
   # shellcheck disable=SC2086
-  ssh -o BatchMode=yes "$SERVER" "sudo /usr/local/sbin/tcc2-${INTERVENTION}.sh ${INTERVENTION_DURATION_S} ${INTERVENTION_ARGS}" \
-    > "$OUT/events-server.csv" 2> "$OUT/intervention.log" && INT_RC=0 || INT_RC=$?
+  INTERVENTION_STARTED=1
+  ssh -o BatchMode=yes "$SERVER" "sudo -n /usr/local/sbin/tcc2-guard.py run $TEMP_MAX_C ${INTERVENTION} ${INTERVENTION_DURATION_S} ${INTERVENTION_ARGS}" \
+    > "$OUT/events-server.csv" 2> "$OUT/intervention.log" & INTERVENTION_SSH_PID=$!
+  wait "$INTERVENTION_SSH_PID" && INT_RC=0 || INT_RC=$?
+  if [[ "$INT_RC" -ne 0 ]]; then
+    timeout 45 ssh -o BatchMode=yes "$SERVER" "sudo -n /usr/local/sbin/tcc2-guard.py stop $TEMP_MAX_C" >> "$OUT/intervention.log" 2>&1 || log "ATENCAO: limpeza nao confirmada"
+    kill "$K6_PID" 2>/dev/null || true
+  fi
+  INTERVENTION_STARTED=0
   log "intervencao terminou rc=${INT_RC}"
 fi
 K6_EXIT=0; wait "$K6_PID" || K6_EXIT=$?
