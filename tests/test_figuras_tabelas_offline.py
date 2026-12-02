@@ -157,10 +157,12 @@ class PipelineSintetico(unittest.TestCase):
         self.assertEqual(sum(1 for r in a2 if r["estado"] == "INVALIDA (auto)"), 1)
 
     def test_derive_slo(self):
-        p = py(ROOT / "scripts/derive_slo.py", self.r["campanha"], "--cenario", "SINT-C0")
-        self.assertEqual(p.returncode, 0, p.stderr)
-        self.assertRegex(p.stdout, r"SLO_P95_MS=\d+")
-        self.assertIn("nada foi gravado", p.stdout)
+        # O pipeline sintetico nunca pode ser usado para calibrar metas reais.
+        ids = [self.run_dir(f"SINT-C0-r0{i}").name for i in (1, 2, 3)]
+        p = py(ROOT / "scripts/derive_slo.py", self.r["campanha"], "--pilotos", *ids)
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        self.assertIn("RECUSADO:", p.stderr)
+        self.assertNotIn("SLO_P95_MS=", p.stdout)
 
     def test_gerar_resultados_em_um_comando(self):
         d = self.base / "resultados"
@@ -218,25 +220,33 @@ class Calibracao(unittest.TestCase):
         self.assertIn("Cap = 60 RPS", prot)
         self.assertIn("C0 = R0 = 14 RPS; C2 = 27 RPS; C3 = 45 RPS", prot)
 
-    def test_metas_gravadas(self):
+    def test_metas_sinteticas_nao_sao_gravadas(self):
         slo = self.cen / "slo.env"
-        p = py(ROOT / "scripts/derive_slo.py", self.r["campanha"], "--cenario", "SINT-C0", "--gravar", "--sim",
-               "--slo", slo, "--protocolo", self.cen / "protocol-v1.md", "--common", self.cen / "common.env")
-        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
-        env = run_campaign.ler_env(str(slo))
-        self.assertEqual((env["SLO_P95_MS"], env["SLO_P99_MS"]), ("75", "100"))
-        prot = (self.cen / "protocol-v1.md").read_text(encoding="utf-8")
-        self.assertIn("P95 <= 75 ms; P99 <= 100 ms", prot)
-        self.assertIn("aplicadas a fase util", prot)  # o restante da linha foi preservado
+        prot = self.cen / "protocol-v1.md"
+        antes = (slo.read_bytes(), prot.read_bytes())
+        ids = [next(self.r["campanha"].glob(f"SINT-C0-r0{i}-*")).name for i in (1, 2, 3)]
+        p = py(ROOT / "scripts/derive_slo.py", self.r["campanha"], "--pilotos", *ids, "--gravar", "--sim",
+               "--slo", slo, "--protocolo", prot, "--common", self.cen / "common.env")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        self.assertIn("RECUSADO:", p.stderr)
+        self.assertEqual((slo.read_bytes(), prot.read_bytes()), antes)
+        # A gravacao positiva, com tres fixtures isoladas no formato de piloto,
+        # e coberta em test_calibracao_slo.py.
 
     def test_protocolo_congelado_recusa_mudancas(self):
         (self.cen / "common.env").write_text("PROTOCOL_VERSION=v1\n", encoding="utf-8")
         p = py(ROOT / "scripts/calibrar_taxas.py", self.r["rampa"], *self.args, "--aplicar", "--sim")
         self.assertEqual(p.returncode, 3)
-        p = py(ROOT / "scripts/derive_slo.py", self.r["campanha"], "--cenario", "SINT-C0", "--gravar", "--sim",
-               "--slo", self.cen / "slo.env", "--protocolo", self.cen / "protocol-v1.md",
-               "--common", self.cen / "common.env")
-        self.assertEqual(p.returncode, 3)
+        # O congelamento da calibracao SLO e verificado com pilotos compativeis
+        # em test_calibracao_slo.py; dados sinteticos sao recusados antes disso.
+        slo = self.cen / "slo.env"
+        prot = self.cen / "protocol-v1.md"
+        antes = (slo.read_bytes(), prot.read_bytes())
+        ids = [next(self.r["campanha"].glob(f"SINT-C0-r0{i}-*")).name for i in (1, 2, 3)]
+        p = py(ROOT / "scripts/derive_slo.py", self.r["campanha"], "--pilotos", *ids, "--gravar", "--sim",
+               "--slo", slo, "--protocolo", prot, "--common", self.cen / "common.env")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        self.assertEqual((slo.read_bytes(), prot.read_bytes()), antes)
 
 
 class Utilitarios(unittest.TestCase):
