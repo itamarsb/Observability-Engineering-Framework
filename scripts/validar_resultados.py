@@ -166,6 +166,15 @@ def preflight(runs, ramp, slo_path, demo=False, directory=vp.DIR):
                 required += ["events-server.csv"]
         integrity(path, required)
         if not demo:
+            tools = ler_json(path / "server-tools.json")
+            require(str(tools.get("stress_ng_version", "")).startswith("stress-ng")
+                    and set(tools.get("scripts_sha256", {})) ==
+                    {"tcc2-guard.py", "tcc2-cpu.sh", "tcc2-mem.sh", "tcc2-net.sh", "tcc2-apifail.sh"}
+                    and all(re.fullmatch(r"[0-9a-f]{64}", h) for h in tools["scripts_sha256"].values()),
+                    f"{rid}: registro de ferramentas do servidor incompleto")
+            if pair[0] in ("C4", "C5"):
+                require(all((path / f).stat().st_size > 0 for f in ("intervention.log", "server/stress-units.log")),
+                        f"{rid}: registros da intervencao vazios")
             require(m.get("protocol_version") == "v1" and m.get("protocol_seal_sha256") == seal_hash
                     and m.get("git_clean") is True, f"{rid}: protocolo/commit nao selado ou arvore suja")
             commit = m.get("commit", "")
