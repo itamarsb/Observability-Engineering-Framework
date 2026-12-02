@@ -271,6 +271,19 @@ def main() -> int:
     ap.add_argument("--intervalo", type=float, help="sobrepoe INTERVALO_S (s)")
     a = ap.parse_args()
 
+    # Apenas o executor falso dos testes offline pode dispensar a bancada.
+    if a.sem_servidor and os.path.realpath(a.executor) == os.path.realpath("scripts/run_scenario.sh"):
+        ap.error("--sem-servidor exige executor de teste separado")
+    if not a.sem_servidor:
+        if (os.path.realpath(a.config) != os.path.realpath("experiments/scenarios/campaign.env")
+                or os.path.realpath(a.common) != os.path.realpath("experiments/scenarios/common.env")
+                or os.path.realpath(a.executor) != os.path.realpath("scripts/run_scenario.sh")
+                or a.intervalo is not None):
+            ap.error("campanha real exige configuracao selada e executor canonicos; sem sobrescrever intervalo")
+        from validar_protocolo import main as validar
+        if validar([]):
+            return 1
+
     cfg, common = ler_env(a.config), ler_env(a.common)
     cen_dir = os.path.dirname(a.config) or "."
     runs_dir = common.get("RUNS_DIR", "runs")

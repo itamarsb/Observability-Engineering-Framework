@@ -23,6 +23,15 @@ KIND="${3:-campaign}"
 COMMON_ENV="${COMMON_ENV:-experiments/scenarios/common.env}"
 [[ -f "$COMMON_ENV" && -f "experiments/scenarios/${SCEN}.env" ]] \
   || { echo "execute na raiz do repositorio; ${COMMON_ENV} ou cenario ${SCEN} inexistente"; exit 2; }
+if [[ "$KIND" == campaign ]]; then
+  [[ "$COMMON_ENV" == experiments/scenarios/common.env || "$(realpath "$COMMON_ENV")" == "$(realpath experiments/scenarios/common.env)" ]] \
+    || { echo "ABORTADO: common.env fora do protocolo selado"; exit 1; }
+  python3 scripts/validar_protocolo.py || exit 1
+  [[ "$SCEN" =~ ^C[0234567]$ && "$REP" =~ ^r0[123]$ ]] || { echo "ABORTADO: cenario ou repeticao invalida"; exit 1; }
+  if [[ "$SCEN" == C7 ]]; then
+    grep -qx 'INCLUIR_C7=true' experiments/scenarios/campaign.env || { echo "ABORTADO: C7 nao habilitado"; exit 1; }
+  fi
+fi
 set -a
 # shellcheck disable=SC1090
 source "$COMMON_ENV"
