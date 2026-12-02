@@ -12,12 +12,28 @@ CID=$(docker ps -q --filter "label=com.docker.compose.project=${PROJECT}" \
                    --filter "label=com.docker.compose.service=api")
 [[ -n "$CID" && $(wc -l <<<"$CID") -eq 1 ]] || { echo "conteiner api nao encontrado" >&2; exit 3; }
 
-restart_api() { docker start "$CID" >/dev/null 2>&1 || true; }
-trap restart_api EXIT INT TERM
+WAIT_PID=""
+restart_api() {
+  local rc=$?
+  trap - EXIT INT TERM HUP
+  if [[ -n "$WAIT_PID" ]]; then kill "$WAIT_PID" 2>/dev/null || true; fi
+  if ! docker start "$CID" >&2 || [[ "$(docker inspect -f '{{.State.Running}}' "$CID")" != true ]]; then
+    echo "SEGURANCA: religamento da API nao confirmado" >&2
+    rc=4
+  fi
+  exit "$rc"
+}
+trap restart_api EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
 echo "event,timestamp_utc,detail"
 docker stop -t 2 "$CID" >&2
 echo "stress_start,$(ts),api parada"
-sleep "$DUR"
+sleep "$DUR" & WAIT_PID=$!
+wait "$WAIT_PID"
+WAIT_PID=""
 docker start "$CID" >&2
+[[ "$(docker inspect -f '{{.State.Running}}' "$CID")" == true ]] || exit 4
 echo "stress_end,$(ts),api religada"
-trap - EXIT INT TERM
+trap - EXIT INT TERM HUP
