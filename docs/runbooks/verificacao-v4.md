@@ -1,10 +1,10 @@
-# Verificação pré-piloto — revisão v4
+# Verificação pré-piloto
 
 **Idioma:** **Português (Brasil)** | [English (US)](verificacao-v4.en.md)
 
-Este roteiro reúne as correções submetidas no [Pull Request #1](https://github.com/itamarsb/Observability-Engineering-Framework/pull/1) e as verificações necessárias antes da campanha definitiva. Os testes sintáticos e com dados sintéticos foram executados na preparação da revisão. **A integração no Mini PC ainda não foi testada.**
+Este procedimento estabelece verificações operacionais e critérios de análise anteriores à campanha definitiva. A validação em hardware real é necessária, independentemente da aprovação dos testes offline.
 
-## Alterações a conferir
+## Verificações dos componentes
 
 - `run_scenario.sh`: verificar o estado do Git nas duas máquinas e marcar falhas de k6, intervenção, exportação, cópia e análise como execuções inválidas.
 - `export_run.py`: conferir a exportação de `structured_metadata` do Loki, o tratamento de respostas de erro e a sinalização de paginação incompleta.
@@ -13,7 +13,7 @@ Este roteiro reúne as correções submetidas no [Pull Request #1](https://githu
 - `backup_volumes.sh`: conferir os volumes esperados, as somas SHA-256 e a religação dos serviços após uma interrupção.
 - `compose.yaml` e `.env.example`: validar a parametrização da rede e do IP interno da API, inclusive no ambiente de reimplantação.
 
-## Verificações obrigatórias antes da Etapa 8
+## Verificações obrigatórias antes da campanha
 
 1. Registrar as versões, tags e digests das imagens; executar `docker compose config` no Mini PC.
 2. Examinar a porta 9100 do Node Exporter e as regras de firewall. Restringir o acesso antes de usar redes de terceiros, sem interromper a coleta do Prometheus.
@@ -21,8 +21,11 @@ Este roteiro reúne as correções submetidas no [Pull Request #1](https://githu
 4. Testar as consultas do painel 01 com os rótulos efetivamente exportados (`job`, `http_route` e `le`).
 5. Executar k6, sonda e perturbações somente em pilotos acompanhados, verificando a remoção dos estressores.
 6. Conferir o backup, os hashes e uma restauração em volume de teste, sem alterar dados da campanha.
-7. ~~Testar a reimplantação em uma sub-rede distinta~~ (retirado do escopo: a reprodução fica a cargo de terceiros, com base na documentação).
+7. Conferir a configuração da sub-rede Docker e preservar as instruções de reimplantação para reprodução independente.
 8. Registrar as cargas, os critérios de validade e recuperação e as metas do protocolo antes da campanha definitiva.
+9. Verificar a classificação de exportações incompletas e a correspondência do `trace_id` nos registros Loki e Tempo.
+10. Inspecionar capturas e artefatos destinados à publicação para evitar exposição de credenciais ou informações sensíveis.
+11. Aplicar os critérios adicionais de [homologação integrada](homologacao-integrada.md).
 
 ## Critérios de análise
 
