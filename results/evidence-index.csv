@@ -1,2 +1,3 @@
 evidence_id,data_utc,etapa,run_id,arquivo_bruto,script_ou_consulta,figura_ou_tabela_destino,secao_artigo,apendice,o_que_comprova
 EV-001,,0,,00-ambiente/servidor/ambiente-antes/,inventory_server.sh,Quadro 1 (ambiente),3.1 e 4.1,F,Hardware e SO reais do servidor
+EV-STRESS-01,,9,,evidence/<RUN_ID>/stress-ng-terminal.png,server-tools.json + events-server.csv + intervention.log,Captura representativa (suplementar),4 (resultados; conferir numeracao),A definir,Identidade da execucao e parametros e encerramento do Stress-NG
