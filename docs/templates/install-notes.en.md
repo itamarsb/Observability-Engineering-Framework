@@ -4,7 +4,7 @@
 
 - UTC date:
 - Decision: reuse the existing Ubuntu 26.04 installation / reinstall — justification:
-- Hostname / user: observabilitylab / itamar
+- Hostname / user:
 - CPU / RAM / SSD (lscpu, free, lsblk):
 - Motherboard and chassis (dmidecode):
 - Ubuntu partition and usable root filesystem space (df -hT):
