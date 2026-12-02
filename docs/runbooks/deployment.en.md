@@ -33,8 +33,16 @@ The original stack must remain stopped to free the host ports
 (8080/3000/9090/3100/3200/9100). Do not run scenarios against both stacks.
 Run `docker compose -p tcc2-repro config -q` to validate the configuration before starting.
 Run `docker compose -p tcc2-repro up -d` in the new clone while the original stack remains stopped.
-Note: the intervention scripts use PROJECT=tcc2 by default; for the reproduction project,
-use `sudo PROJECT=tcc2-repro ...` only when testing interventions.
+The supervised intervention path is restricted to the canonical `tcc2` project. The isolated `tcc2-repro` stack is for functional reproduction only; do not run supervised interventions on it.
+
+## Safety supervisor
+After updating the repository, reinstall the root-owned scripts on the server with step 10. Before any C0–C7 scenario, set `TEMP_MAX_C` in the notebook's `experiments/scenarios/campaign.env` using the hardware's safe operating limit and measured idle conditions; no default is assumed. Verify local hwmon sensor readings and the Prometheus temperature metric. Run the following on the server, replacing the variable with the chosen numerical limit:
+
+```bash
+sudo -n /usr/local/sbin/tcc2-guard.py check "$TEMP_MAX_C"
+```
+
+The orchestrator uses `tcc2-guard.py run` for C4–C7, not the individual scripts. It checks at least 2 GiB MemAvailable and 20 GiB free disk, polls temperature/memory/disk every 2 s during interventions, prevents overlapping interventions and refuses residual netem. C5 requires vm-bytes < MemoryMax, a cap <= 6 GiB and <= half of available memory, preserving at least 2 GiB. The transient systemd service has a bounded runtime. On interruption, the orchestrator requests `tcc2-guard.py stop "$TEMP_MAX_C"`. A forced kill or power failure may still prevent cleanup; do not resume if cleanup cannot be confirmed. Check the NGINX namespace, CPU/memory units and API status locally. Offline tests do not replace pilot verification on the physical server. The ramp is not continuously monitored by this intervention supervisor.
 
 ## Manually remove the network delay (netem)
 If the C6 scenario script is interrupted before cleanup, remove the rule from eth0 in the
