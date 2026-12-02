@@ -19,7 +19,7 @@ Use runs/pilot para pilotos. Não execute o placeholder literalmente. Código 0 
 Proposta de conjunto mínimo de capturas ilustrativas, a conferir com o manuscrito. Não repetir para todas as 18 execuções: uma execução válida representativa por demonstração, preferencialmente C4/C5/C6 selecionada pelo gerador, além das verificações pré-piloto. Mantenha os arquivos brutos de todas as execuções.
 
 | Evidência | O que fazer | O que deve aparecer |
-|---|---|---|
+|:---:|:---:|:---:|
 | Métricas da aplicação | Abrir o dashboard da aplicação; selecionar intervalo absoluto em UTC da execução; mostrar vazão e P95/P99 | Nome do painel, eixos, unidades, intervalo UTC |
 | Recursos do host | Selecionar o mesmo intervalo no dashboard de recursos | CPU, memória disponível, unidades e intervalo |
 | Integridade do pipeline | Abrir dashboard de coleta, conferir alvos e indicadores do Collector | Estado e séries disponíveis; lacunas, se existentes |
