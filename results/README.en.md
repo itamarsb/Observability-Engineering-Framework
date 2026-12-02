@@ -55,6 +55,8 @@ Each figure has an accompanying `<figura>.png.fonte.json` file containing the sc
 
 The integrity of a run directory can be verified with `sha256sum -c checksums.sha256`, executed from within that directory.
 
+**Integrated validation.** See the [validation and Stress-NG evidence runbook](../docs/runbooks/homologacao-integrada.en.md). Generation also checks derived files by independent reanalysis of raw data; do not use divergent results. The representative terminal screenshot does not require another stressor run.
+
 ## Offline tests
 
 ```bash
