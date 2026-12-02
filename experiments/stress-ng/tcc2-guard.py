@@ -167,7 +167,9 @@ def main(argv=None):
         if a.mode == "stop":
             if a.kind or a.duration or a.args:
                 raise ValueError("stop aceita somente TEMP_MAX_C")
-            subprocess.run(["systemctl", "stop", UNIT], timeout=35, check=True)
+            pstop = subprocess.run(["systemctl", "stop", UNIT], timeout=35, capture_output=True, text=True)
+            if pstop.returncode and "not loaded" not in pstop.stderr:
+                raise ValueError(f"parada nao confirmada: {pstop.stderr.strip()}")
             check_idle()
             return 0
         if a.mode == "check":
@@ -180,6 +182,8 @@ def main(argv=None):
             return 0
         dur = validate(a.kind, a.duration or "", a.args)
         if a.mode == "worker":
+            if "/tcc2-intervention.service" not in Path("/proc/self/cgroup").read_text():
+                raise ValueError("worker deve executar na unidade transiente")
             return worker(a.kind, dur, a.args, temp)
         return subprocess.run([
             "systemd-run", f"--unit={UNIT}", "--collect", "--wait", "--pipe", "--quiet",
