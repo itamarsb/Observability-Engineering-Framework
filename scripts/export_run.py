@@ -23,13 +23,16 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import os
 import subprocess
 import sys
 import urllib.parse
 import urllib.request
 
-VERSION = "export_run/1.0"
+from auditar_evidencias import log_candidates, normalize_trace
+
+VERSION = "export_run/1.1"
 
 PROM_QUERIES = {
     # SLIs vistos pelo servidor (estimativas por histograma; a fonte primaria e o k6)
@@ -99,6 +102,8 @@ def main() -> int:
     ap.add_argument("--slow-ms", type=int, default=100)
     a = ap.parse_args()
 
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", a.run_id):
+        ap.error("run-id invalido")
     out = os.path.join(a.out_base, a.run_id)
     os.makedirs(os.path.join(out, "traces"), exist_ok=True)
     t0, t1 = to_epoch(a.start), to_epoch(a.end)
@@ -123,7 +128,7 @@ def main() -> int:
                 report["items"][f"prom-{name}"] = {"error": repr(exc)}
 
     # 2) Loki (paginado, ordem crescente)
-    logq = '{service_name="tcc2-api"} | run_id=~"' + a.run_id + '.*"'
+    logq = '{service_name="tcc2-api"} | run_id=~"^' + a.run_id + '(-probe)?$"'
     n_lines, start_ns, end_ns = 0, int(t0 * 1e9), int(t1 * 1e9)
     try:
         with open(os.path.join(out, "loki-api.jsonl"), "w", encoding="utf-8") as lf:
@@ -146,10 +151,21 @@ def main() -> int:
                 if len(entries) < 5000:
                     break
                 # Avancar por timestamp pode perder registros com mesmo ns no limite da pagina.
-                if len(entries) >= 2 and entries[-2][0] == entries[-1][0]:
-                    raise RuntimeError("Paginacao Loki ambigua: limite de pagina cruza timestamp identico; "
-                                       "aumente a janela por particao antes de usar a evidencia")
-                cursor = entries[-1][0] + 1
+                # Uma pagina cheia nao prova que o ultimo timestamp foi completamente lido.
+                # Reconsultar a fronteira a partir do timestamp e deduplicar seria necessario;
+                # recusar quando o limite pode ocultar registros, em vez de perder silenciosamente.
+                if entries[-1][0] == cursor:
+                    raise RuntimeError("Paginacao Loki sem progresso; exportacao incompleta")
+                boundary = entries[-1][0]
+                tail = http_get_json(f"{a.loki}/loki/api/v1/query_range", {
+                    "query": logq, "start": boundary, "end": boundary + 1, "limit": 5000,
+                    "direction": "forward"})
+                exact = sum(1 for s in tail["data"]["result"] for item in s["values"]
+                            if int(item[0]) == boundary)
+                seen = sum(1 for e in entries if e[0] == boundary)
+                if exact >= 5000 or exact != seen:
+                    raise RuntimeError("Paginacao Loki ambigua na fronteira; exportacao incompleta")
+                cursor = boundary + 1
         report["items"]["loki-api"] = {"query": logq, "lines": n_lines}
     except Exception as exc:
         report["items"]["loki-api"] = {"query": logq, "error": repr(exc)}
@@ -157,8 +173,8 @@ def main() -> int:
     # 3) Tempo: buscas e traces completos selecionados
     searches = {
         "amostra": '{ span.tcc2.run_id = "%s" }' % a.run_id,
-        "erros": '{ span.tcc2.run_id =~ "%s.*" && status = error }' % a.run_id,
-        "lentos": '{ span.tcc2.run_id =~ "%s.*" && duration > %dms }' % (a.run_id, a.slow_ms),
+        "erros": '{ span.tcc2.run_id =~ "^%s(-probe)?$" && status = error }' % a.run_id,
+        "lentos": '{ span.tcc2.run_id =~ "^%s(-probe)?$" && duration > %dms }' % (a.run_id, a.slow_ms),
     }
     ids: set[str] = set()
     for name, q in searches.items():
@@ -166,11 +182,22 @@ def main() -> int:
             d = http_get_json(f"{a.tempo}/api/search", {"q": q, "start": int(t0), "end": int(t1) + 1, "limit": 10})
             json.dump(d, open(os.path.join(out, f"tempo-search-{name}.json"), "w"), indent=1)
             # o Tempo pode omitir zeros a esquerda do traceID: normaliza para 32 hex
-            found = [t["traceID"].zfill(32) for t in d.get("traces", [])]
+            found = [tid for t in d.get("traces", []) if (tid := normalize_trace(t.get("traceID")))]
             ids.update(found)
             report["items"][f"tempo-search-{name}"] = {"query": q, "traces": len(found)}
         except Exception as exc:
             report["items"][f"tempo-search-{name}"] = {"query": q, "error": repr(exc)}
+    # Busca pelo ID proveniente do Loki, alem da busca amostral do Tempo.
+    # Seleciona inicio, meio e fim da janela de logs da carga (nao da sonda).
+    try:
+        total, cand = log_candidates(os.path.join(out, "loki-api.jsonl"), a.run_id, t0, t1)
+        ordered = sorted(cand, key=lambda tid: cand[tid]["ts_ns"])
+        direct = {ordered[i] for i in (0, len(ordered)//2, len(ordered)-1)} if ordered else set()
+        ids.update(direct)
+        report["items"]["loki-trace-candidates"] = {"logs": total, "distinct_trace_ids": len(cand),
+                                                      "selected_trace_ids": sorted(direct)}
+    except Exception as exc:
+        report["items"]["loki-trace-candidates"] = {"error": repr(exc)}
     ok = 0
     for tid in sorted(ids):
         try:
