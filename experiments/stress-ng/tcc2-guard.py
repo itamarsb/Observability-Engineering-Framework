@@ -136,6 +136,8 @@ def worker(kind, duration, args, temp):
             print(f"SEGURANCA: {exc}", file=sys.stderr)
             failed = True
         finally:
+            if failed:
+                stop_nested(kind)
             if child is not None and child.poll() is None:
                 child.terminate()
                 try:
@@ -144,8 +146,6 @@ def worker(kind, duration, args, temp):
                     child.kill()
                     child.wait()
                     failed = True
-            if failed:
-                stop_nested(kind)
         # A limpeza residual e obrigatoria, mesmo se o processo saiu com rc=0.
         check_idle()
         resources(temp)
@@ -154,7 +154,7 @@ def worker(kind, duration, args, temp):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=("check", "run", "worker"))
+    p.add_argument("mode", choices=("check", "run", "worker", "stop"))
     p.add_argument("temp")
     p.add_argument("kind", nargs="?")
     p.add_argument("duration", nargs="?")
@@ -164,6 +164,12 @@ def main(argv=None):
         if os.geteuid() != 0:
             raise ValueError("execute o supervisor instalado via sudo")
         temp = limit_temp(a.temp)
+        if a.mode == "stop":
+            if a.kind or a.duration or a.args:
+                raise ValueError("stop aceita somente TEMP_MAX_C")
+            subprocess.run(["systemctl", "stop", UNIT], timeout=35, check=True)
+            check_idle()
+            return 0
         if a.mode == "check":
             if a.kind or a.duration or a.args:
                 raise ValueError("check aceita somente TEMP_MAX_C")
