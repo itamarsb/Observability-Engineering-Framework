@@ -7,7 +7,7 @@ Diagramas do framework, escritos em [Mermaid](https://mermaid.js.org/) e renderi
 O diagrama geral está no [README](../../README.md#arquitetura) principal.
 
 | # | Diagrama | O que mostra |
-|---|---|---|
+|:---:|:---:|:---:|
 | 1 | [Topologia do laboratório](#1-topologia-do-laboratório) | Máquinas, redes, contêineres e portas publicadas |
 | 2 | [Pipeline de telemetria](#2-pipeline-de-telemetria) | Como traces, métricas e logs vão da aplicação até os back-ends |
 | 3 | [Percurso de uma requisição](#3-percurso-de-uma-requisição) | Uma requisição `GET /work` e a telemetria que ela produz |
