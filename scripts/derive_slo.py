@@ -1,85 +1,167 @@
 #!/usr/bin/env python3
-"""Deriva as metas de latencia (SLO) a partir dos pilotos C0, pela regra da secao 3.3:
-meta = 2 x mediana do P95 (ou P99) da fase util dos pilotos C0, arredondada PARA CIMA
-em multiplos de 25 ms. Sem --gravar, so imprime. Com --gravar (pede confirmacao), grava
-SLO_P95_MS/SLO_P99_MS em slo.env e a linha "Metas (SLO)" do protocol-v1.md. Recusa gravar
-depois do congelamento (nao altere metas depois de ver resultados).
+"""Deriva P95/P99 de exatamente tres pilotos C0 validos e comparaveis.
 
-Uso: python3 scripts/derive_slo.py runs/pilot [--cenario C0] [--multiplo 25] [--gravar] [--sim]
-Considera as pastas <cenario>-*/analysis/phases.csv; execucoes com "INVALIDA" no notes.md
-sao listadas e descartadas.
+Selecionar os run_id explicitamente (r01, r02, r03). A meta de cada percentil
+e 2 x a mediana da fase util, arredondada para cima ao multiplo de 25 ms.
+Sem --gravar, apenas imprime. Dados sinteticos nunca calibram metas reais.
+A gravacao exige protocolo em rascunho e confirmacao do operador.
+
+Uso: python3 scripts/derive_slo.py runs/pilot --pilotos ID1 ID2 ID3 [--gravar]
 """
-
 from __future__ import annotations
 
 import argparse
-import glob
-import math
+from decimal import Decimal, InvalidOperation, ROUND_CEILING
 import os
+from pathlib import Path
+import re
 import statistics
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import protocolo as pr  # noqa: E402
-from run_context import ler_csv, ler_texto  # noqa: E402
+from run_context import ler_csv, ler_json, ler_texto  # noqa: E402
+from revisar_execucoes import conferir_checksums  # noqa: E402
+
+RUN_ID = re.compile(r"C0-(r0[123])-\d{8}T\d{6}Z")
+CLASSIFICACAO = re.compile(r"^\s*-\s*Classificacao final:\s*(\S+)\s*$", re.M)
+# Configuracao efetivamente registrada pelo orquestrador (run_scenario.sh).
+COMPATIVEIS = (
+    "commit", "protocol_version", "base_url", "n", "expected_digest",
+    "rate_rps", "warmup_s", "phase_s", "total_s", "http_timeout",
+    "pre_vus", "max_vus", "probe_interval_s", "probe_timeout_s",
+    "intervention", "intervention_args", "intervention_duration_s",
+    "compose_project", "generator",
+)
+
+
+def numero(v, campo, *, positivo=False):
+    try:
+        n = Decimal(str(v))
+    except (InvalidOperation, ValueError):
+        raise ValueError(f"{campo}: valor numerico ausente ou invalido") from None
+    if not n.is_finite() or n < 0 or (positivo and n == 0):
+        raise ValueError(f"{campo}: valor fora do dominio")
+    return n
+
+
+def ler_piloto(base: Path, rid: str):
+    match = RUN_ID.fullmatch(rid)
+    if not match:
+        raise ValueError(f"{rid}: informe o run_id completo de um piloto C0")
+    pasta = base / rid
+    if not pasta.is_dir() or pasta.is_symlink():
+        raise ValueError(f"{rid}: pasta de piloto inexistente ou link simbolico")
+    m = ler_json(pasta / "manifest.json")
+    if (m.get("run_id") != rid or m.get("scenario") != "C0"
+            or m.get("repetition") != match.group(1) or m.get("kind") != "pilot"
+            or m.get("synthetic") or m.get("protocol_version") == "SINTETICO"):
+        raise ValueError(f"{rid}: manifesto nao identifica um piloto C0 real")
+    if m.get("intervention") != "none" or m.get("k6_exit_code") != 0:
+        raise ValueError(f"{rid}: intervencao indevida ou falha do k6")
+    if m.get("intervention_args") != "" or m.get("intervention_duration_s") != 0:
+        raise ValueError(f"{rid}: parametros de intervencao incompativeis com C0")
+    notas = ler_texto(pasta / "notes.md")
+    if CLASSIFICACAO.findall(notas) != ["VALIDA"] or "INVALIDA:" in notas:
+        raise ValueError(f"{rid}: piloto sem classificacao final VALIDA inequivoca")
+    checks = ler_texto(pasta / "checksums.sha256")
+    if not any(line.split(None, 1)[-1].strip().lstrip("*").removeprefix("./") == "manifest.json"
+               for line in checks.splitlines() if line.strip()):
+        raise ValueError(f"{rid}: manifesto nao coberto pelos checksums")
+    ok, msg = conferir_checksums(str(pasta))
+    if not ok:
+        raise ValueError(f"{rid}: integridade: {msg}")
+    faltam = [k for k in COMPATIVEIS if k not in m or m[k] is None
+              or (m[k] == "" and k != "intervention_args")]
+    if faltam:
+        raise ValueError(f"{rid}: campos ausentes: {', '.join(faltam)}")
+    if not isinstance(m["generator"], dict) or not all(
+            m["generator"].get(k) for k in ("host", "kernel", "k6", "python")):
+        raise ValueError(f"{rid}: identificacao incompleta do gerador")
+    for k in ("rate_rps", "n", "phase_s", "total_s", "pre_vus", "max_vus",
+              "probe_interval_s", "probe_timeout_s"):
+        numero(m[k], k, positivo=True)
+    numero(m["warmup_s"], "warmup_s")
+    if m["total_s"] != m["warmup_s"] + m["phase_s"]:
+        raise ValueError(f"{rid}: duracao inconsistente")
+    util = [r for r in ler_csv(pasta / "analysis" / "phases.csv") if r.get("fase") == "util"]
+    if len(util) != 1:
+        raise ValueError(f"{rid}: esperada exatamente uma linha da fase util")
+    r = util[0]
+    if r.get("run_id") != rid or r.get("cenario") != "C0" or r.get("repeticao") != match.group(1):
+        raise ValueError(f"{rid}: identificacao da fase util divergente")
+    numero(r.get("respostas_corretas"), "respostas_corretas", positivo=True)
+    if numero(r.get("dropped_iterations"), "dropped_iterations") != 0:
+        raise ValueError(f"{rid}: dropped_iterations deve ser zero para calibracao")
+    p95 = numero(r.get("p95_ms"), "P95")
+    p99 = numero(r.get("p99_ms"), "P99")
+    if p99 < p95 or p95 == 0:
+        raise ValueError(f"{rid}: percentis inconsistentes")
+    return m, p95, p99
+
+
+def derivar(base: Path, ids: list[str]):
+    if len(ids) != 3 or len(set(ids)) != 3:
+        raise ValueError("selecione exatamente tres run_id distintos")
+    pilotos = [ler_piloto(base, rid) for rid in ids]
+    if {m["repetition"] for m, _, _ in pilotos} != {"r01", "r02", "r03"}:
+        raise ValueError("selecione uma execucao de cada repeticao r01, r02 e r03")
+    ref = pilotos[0][0]
+    for m, _, _ in pilotos[1:]:
+        dif = [k for k in COMPATIVEIS if m[k] != ref[k]]
+        if dif:
+            raise ValueError(f"{m['run_id']}: parametros divergentes: {', '.join(dif)}")
+    med95 = statistics.median([p95 for _, p95, _ in pilotos])
+    med99 = statistics.median([p99 for _, _, p99 in pilotos])
+    def arredondar(v):
+        return int((2 * v / 25).to_integral_value(rounding=ROUND_CEILING) * 25)
+    return pilotos, med95, med99, arredondar(med95), arredondar(med99)
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("pasta", nargs="?", default="runs/pilot")
-    ap.add_argument("--cenario", default="C0")
-    ap.add_argument("--multiplo", type=float, default=25.0)
-    ap.add_argument("--gravar", action="store_true", help="grava slo.env e o protocolo (pede confirmacao)")
-    ap.add_argument("--sim", action="store_true", help="confirma sem perguntar")
+    ap.add_argument("--pilotos", nargs=3, required=True, metavar=("R01", "R02", "R03"))
+    ap.add_argument("--gravar", action="store_true", help="grava metas e run_id no protocolo")
+    ap.add_argument("--sim", action="store_true", help="confirma a gravacao sem perguntar")
     ap.add_argument("--slo", default=os.path.join(pr.CENARIOS_DIR, "slo.env"))
     ap.add_argument("--protocolo", default=pr.PROTOCOLO)
     ap.add_argument("--common", default=pr.COMMON)
     a = ap.parse_args()
-    p95s, p99s = [], []
-    for run in sorted(glob.glob(os.path.join(a.pasta, f"{a.cenario}-*"))):
-        notes = os.path.join(run, "notes.md")
-        if os.path.exists(notes) and "INVALIDA" in ler_texto(notes):
-            print(f"  descartada (INVALIDA): {os.path.basename(run)}")
-            continue
-        ph = os.path.join(run, "analysis", "phases.csv")
-        if not os.path.exists(ph):
-            print(f"  sem analise: {os.path.basename(run)}")
-            continue
-        for r in ler_csv(ph):
-            if r["fase"] == "util" and r["p95_ms"] not in ("", "None"):
-                p95s.append(float(r["p95_ms"]))
-                p99s.append(float(r["p99_ms"]))
-                print(f"  {os.path.basename(run)}: P95={r['p95_ms']} ms  P99={r['p99_ms']} ms")
-    if not p95s:
-        print(f"nenhum piloto {a.cenario} analisado em {a.pasta}", file=sys.stderr)
+    try:
+        pilotos, med95, med99, m95, m99 = derivar(Path(a.pasta), a.pilotos)
+        for m, p95, p99 in pilotos:
+            print(f"  {m['run_id']}: P95={p95} ms P99={p99} ms")
+        print(f"\nmediana P95={med95} ms; mediana P99={med99} ms")
+        print(f"SLO_P95_MS={m95}\nSLO_P99_MS={m99}")
+        if not a.gravar:
+            print("Nada foi gravado. Revise os pilotos antes de repetir com --gravar.")
+            return 0
+        versao = pr.ler_env(a.common).get("PROTOCOL_VERSION", "")
+        if not versao.endswith("-rascunho") or any(
+                m["protocol_version"] != versao for m, _, _ in pilotos):
+            print("RECUSADO: protocolo ausente, congelado ou divergente dos pilotos.", file=sys.stderr)
+            return 3
+        atual = pr.linha_protocolo(a.protocolo, "Metas (SLO)")
+        if not atual or "regra:" not in atual or not os.path.isfile(a.slo):
+            raise ValueError("slo.env ou linha Metas (SLO) do protocolo ausente/incompleta")
+        if Path(a.slo).resolve() == Path(a.protocolo).resolve():
+            raise ValueError("arquivos de destino devem ser distintos")
+        resto = atual.split("regra:", 1)[1]
+        ids = ", ".join(m["run_id"] for m, _, _ in pilotos)
+        linha = (f"P95 <= {m95} ms; P99 <= {m99} ms (medianas dos 3 pilotos C0: "
+                 f"P95 {med95} ms e P99 {med99} ms; run_id: {ids}; regra:{resto}")
+        if not pr.confirmar(f"Gravar P95 <= {m95} ms e P99 <= {m99} ms?", a.sim):
+            print("Nada foi gravado.")
+            return 0
+        pr.gravar_env(a.slo, "SLO_P95_MS", str(m95))
+        pr.gravar_env(a.slo, "SLO_P99_MS", str(m99))
+        pr.definir_linha_protocolo(a.protocolo, "Metas (SLO)", linha)
+        print(f"Gravado: {a.slo} e Metas (SLO) de {a.protocolo}")
+        return 0
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:
+        print(f"RECUSADO: {exc}", file=sys.stderr)
         return 1
-    m = a.multiplo
-    regra = lambda v: math.ceil(2 * v / m) * m  # noqa: E731
-    med95, med99 = statistics.median(p95s), statistics.median(p99s)
-    print(f"\npilotos {a.cenario} considerados: {len(p95s)}")
-    print(f"mediana P95 = {med95:.3f} ms -> 2x = {2 * med95:.3f} -> meta = {regra(med95):g} ms")
-    print(f"mediana P99 = {med99:.3f} ms -> 2x = {2 * med99:.3f} -> meta = {regra(med99):g} ms")
-    m95, m99 = regra(med95), regra(med99)
-    print(f"\nSLO_P95_MS={m95:g}\nSLO_P99_MS={m99:g}")
-    if not a.gravar:
-        print("\n(nada foi gravado; para gravar:  python3 scripts/derive_slo.py runs/pilot --gravar)")
-        return 0
-    if pr.protocolo_congelado(a.common):
-        print("RECUSADO: protocolo ja congelado; metas nao podem mudar depois do congelamento.", file=sys.stderr)
-        return 3
-    if not pr.confirmar(f"Gravar P95 <= {m95:g} ms e P99 <= {m99:g} ms em slo.env e no protocolo?", a.sim):
-        print("nada foi gravado")
-        return 0
-    pr.gravar_env(a.slo, "SLO_P95_MS", f"{m95:g}")
-    pr.gravar_env(a.slo, "SLO_P99_MS", f"{m99:g}")
-    atual = pr.linha_protocolo(a.protocolo, "Metas (SLO)") or ""
-    resto = atual.split("regra:", 1)[1] if "regra:" in atual else " 2x piloto C0, multiplo de 25 ms)"
-    pr.definir_linha_protocolo(
-        a.protocolo, "Metas (SLO)",
-        f"P95 <= {m95:g} ms; P99 <= {m99:g} ms (medianas dos {len(p95s)} pilotos {a.cenario}: "
-        f"P95 {med95:.1f} ms e P99 {med99:.1f} ms; regra:{resto}")
-    print(f"gravado: {a.slo} e linha 'Metas (SLO)' de {a.protocolo}")
-    return 0
 
 
 if __name__ == "__main__":
