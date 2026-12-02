@@ -262,7 +262,7 @@ docker compose ps
 ```
 
 - Procedimento completo e ordenado: [`docs/runbooks/deployment.md`](docs/runbooks/deployment.md).
-- Antes da campanha, consulte a [auditoria do repositório](docs/runbooks/auditoria-repositorio-2026-10-20.md) e a [lista de verificações pré-piloto](docs/runbooks/verificacao-v4.md).
+- A campanha definitiva requer a [verificação pré-piloto](docs/runbooks/verificacao-v4.md) e a [homologação integrada](docs/runbooks/homologacao-integrada.md).
 - **Resultados:** o script `consolidate.py` só inclui execuções com `- Classificacao final: VALIDA` em `notes.md`, após revisão humana dos critérios do protocolo.
 
 - Grafana a partir do notebook: `ssh -N -L 3000:127.0.0.1:3000 <usuario>@<servidor>` e abrir `http://localhost:3000`.
