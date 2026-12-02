@@ -4,7 +4,7 @@
 
 - Data UTC:
 - Decisao: reaproveitar Ubuntu 26.04 instalado / reinstalar - justificativa:
-- Hostname / usuario: observabilitylab / itamar
+- Hostname / usuario:
 - CPU / RAM / SSD (lscpu, free, lsblk):
 - Placa e chassi (dmidecode):
 - Particao do Ubuntu e espaco util da raiz (df -hT):
