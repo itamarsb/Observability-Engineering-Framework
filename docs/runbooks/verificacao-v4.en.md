@@ -17,7 +17,7 @@ This procedure establishes operational checks and analysis criteria before the d
 
 1. Record image versions, tags, and digests; run `docker compose config` on the Mini PC.
 2. Inspect Node Exporter port 9100 and firewall rules. Restrict access before using third-party networks, without interrupting Prometheus data collection.
-3. Confirm Stages 4A and 4B with metrics, logs, and traces from the same request, including correlation metadata.
+3. Verify the three telemetry signals; correlate logs and traces by the request identifier and align aggregate metrics by time window.
 4. Test the dashboard 01 queries using the labels actually exported (`job`, `http_route`, and `le`).
 5. Run k6, the probe, and perturbations only during supervised pilot runs, verifying that the stressors are removed.
 6. Verify the backup, hashes, and restoration to a test volume without modifying campaign data.
