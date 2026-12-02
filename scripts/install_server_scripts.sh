@@ -6,9 +6,11 @@ USER_NAME="${1:?informe o usuario, ex.: itamar}"
 for s in tcc2-cpu tcc2-mem tcc2-net tcc2-apifail; do
   install -o root -g root -m 0755 "experiments/stress-ng/${s}.sh" "/usr/local/sbin/${s}.sh"
 done
+install -o root -g root -m 0755 experiments/stress-ng/tcc2-guard.py /usr/local/sbin/tcc2-guard.py
 TMP=$(mktemp)
-echo "${USER_NAME} ALL=(root) NOPASSWD: /usr/local/sbin/tcc2-cpu.sh, /usr/local/sbin/tcc2-mem.sh, /usr/local/sbin/tcc2-net.sh, /usr/local/sbin/tcc2-apifail.sh" > "$TMP"
+trap 'rm -f "$TMP"' EXIT
+echo "${USER_NAME} ALL=(root) NOPASSWD: /usr/local/sbin/tcc2-guard.py" > "$TMP"
 visudo -cf "$TMP"                      # valida a sintaxe antes de instalar
 install -o root -g root -m 0440 "$TMP" /etc/sudoers.d/tcc2
 rm -f "$TMP"
-echo "Instalado. Teste sem senha:  sudo -n /usr/local/sbin/tcc2-cpu.sh 10 50"
+echo "Instalado. Defina TEMP_MAX_C antes do teste; use sudo -n /usr/local/sbin/tcc2-guard.py check TEMP_MAX_C (substitua pelo valor numerico)."
