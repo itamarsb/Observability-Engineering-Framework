@@ -29,6 +29,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import protocolo as pr  # noqa: E402
 from figstyle import sha256_arquivo  # noqa: E402
+from auditar_evidencias import audit  # noqa: E402
 from validar_resultados import preflight  # noqa: E402
 from run_context import ler_csv, ler_texto  # noqa: E402
 
@@ -116,6 +117,13 @@ def main() -> int:
         if n != 3:
             avisos.append(f"{c} com {n} repeticao(oes) valida(s) (o protocolo pede 3)")
 
+    # Auditoria agregada recalculada das fontes, nao de relatorios anteriores.
+    evidence_path = Path(a.processados) / (prefix + "evidence-audit.json")
+    evidence = {"dados_sinteticos": a.sintetico, "runs": []}
+    for rid in sorted(selected.values()):
+        evidence["runs"].append(audit(Path(a.runs) / rid))
+    evidence_path.write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
     # 2) execucao representativa por cenario com perturbacao
     escolhas = {}
     for c, e in sorted(por_cen.items()):
@@ -183,6 +191,7 @@ def main() -> int:
         "apendiceA1-execucoes.csv", "apendiceA2-auditoria.csv", "apendiceA3-sli-slo.csv",
         "tabelas-artigo.md", "tabelas-artigo.docx", "tabelas-artigo.fonte.json")]
     required += [Path(a.processados) / name for name in ("summary-runs.csv", "summary-scenarios.csv")]
+    required.append(evidence_path)
     for p in required:
         if not p.is_file() or p.stat().st_size == 0:
             falhas.append(f"arquivo obrigatorio ausente/vazio: {p}")
@@ -234,6 +243,7 @@ def main() -> int:
             shutil.copy2(f, destino_tab)
         for name in ("summary-runs.csv", "summary-scenarios.csv"):
             shutil.copy2(Path(a.processados) / name, a.copiar_para)
+        shutil.copy2(evidence_path, a.copiar_para)
         shutil.copy2(rel, a.copiar_para)
         print(f"copiado para {a.copiar_para}")
 

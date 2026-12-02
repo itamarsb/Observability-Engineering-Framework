@@ -267,6 +267,10 @@ class PipelineSintetico(unittest.TestCase):
         self.assertTrue((d / "windows" / "tabelas" / "SINTETICO_tabelas-artigo.md").exists())
         self.assertTrue((d / "windows" / "C10-rampa-degraus.csv").exists())
         self.assertTrue((d / "windows" / "summary-runs.csv").exists())
+        evidence = ler_json(d / "windows" / "SINTETICO_evidence-audit.json")
+        self.assertTrue(evidence["dados_sinteticos"])
+        self.assertEqual(len(evidence["runs"]), 18)
+        self.assertTrue(all(run["dados_sinteticos"] for run in evidence["runs"]))
         self.assertTrue(ler_json(d / "charts" / "escolhas.json")["dados_sinteticos"])
         self.assertIn("DADOS SINTETICOS", next(d.glob("SINTETICO_resultados-*.md")).read_text())
         esc = ler_json(d / "charts" / "escolhas.json")["escolhas"]

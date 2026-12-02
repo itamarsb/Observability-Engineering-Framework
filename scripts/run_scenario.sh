@@ -205,6 +205,10 @@ PY
 ANALYSIS_RC=0
 python3 scripts/analyze_run.py "$OUT" > "$OUT/analysis.txt" 2>&1 || ANALYSIS_RC=$?
 if [[ "$ANALYSIS_RC" -ne 0 ]]; then log "AVISO: analise preliminar falhou (rc=$ANALYSIS_RC)"; fi
+if [[ "$ANALYSIS_RC" -eq 0 && "$EXPORT_RC" -eq 0 && "$SCP_RC" -eq 0 ]]; then
+  python3 scripts/auditar_evidencias.py "$OUT" > "$OUT/analysis/evidence-audit.log" 2>&1 \
+    || log "AVISO: auditoria de evidencias com pendencias; confira analysis/evidence-audit.log"
+fi
 cat > "$OUT/notes.md" <<EOF
 # Notas da execucao ${RUN_ID}
 - Classificacao final: PENDENTE
