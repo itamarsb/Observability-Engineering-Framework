@@ -194,7 +194,7 @@ def gerar_execucao(base: Path, cen: str, rep: str, t0: float, rng: random.Random
         "expected_digest": DIGEST, "rate_rps": float(c["rate"]), "warmup_s": W, "phase_s": P,
         "intervention": c["int"], "intervention_args": c.get("args", ""),
         "intervention_duration_s": P, "total_s": total, "http_timeout": "2s", "pre_vus": 50, "max_vus": 100,
-        "probe_interval_s": 5.0, "probe_timeout_s": 2.0, "clock_offset_s": off, "compose_project": "tcc2",
+        "probe_schedule_start_utc": iso(t0 - 2), "probe_interval_s": 5.0, "probe_timeout_s": 2.0, "clock_offset_s": off, "compose_project": "tcc2",
         "generator": {"host": "sintetico", "kernel": "-", "k6": "-", "python": "-"},
         "k6_start_utc": iso(t0), "end_utc": iso(t0 + total + 22), "k6_exit_code": 99 if invalida else 0,
         "intervention_rc": 0 if inter else None,
