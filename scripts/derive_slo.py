@@ -59,7 +59,7 @@ def ler_piloto(base: Path, rid: str):
         raise ValueError(f"{rid}: manifesto nao identifica um piloto C0 real")
     if m.get("intervention") != "none" or m.get("k6_exit_code") != 0:
         raise ValueError(f"{rid}: intervencao indevida ou falha do k6")
-    if m.get("intervention_args") != "" or m.get("intervention_duration_s") != 0:
+    if m.get("intervention_args") != "":
         raise ValueError(f"{rid}: parametros de intervencao incompativeis com C0")
     notas = ler_texto(pasta / "notes.md")
     if CLASSIFICACAO.findall(notas) != ["VALIDA"] or "INVALIDA:" in notas:
@@ -82,6 +82,8 @@ def ler_piloto(base: Path, rid: str):
               "probe_interval_s", "probe_timeout_s"):
         numero(m[k], k, positivo=True)
     numero(m["warmup_s"], "warmup_s")
+    # O orquestrador registra a duracao padrao mesmo quando nao ha intervencao.
+    numero(m["intervention_duration_s"], "intervention_duration_s")
     if m["total_s"] != m["warmup_s"] + m["phase_s"]:
         raise ValueError(f"{rid}: duracao inconsistente")
     util = [r for r in ler_csv(pasta / "analysis" / "phases.csv") if r.get("fase") == "util"]
