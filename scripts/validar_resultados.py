@@ -5,6 +5,9 @@ import hashlib
 import math
 from pathlib import Path
 import re
+import subprocess
+import sys
+import tempfile
 
 import protocolo as pr
 import validar_protocolo as vp
@@ -53,6 +56,18 @@ def integrity(path, required):
     require(set(required) <= entries.keys(), f"{path.name}: checksums sem arquivos brutos obrigatorios")
     ok, msg = conferir_checksums(str(path))
     require(ok, f"{path.name}: integridade: {msg}")
+
+
+def verify_derivatives(path):
+    """Recalcula a analise a partir dos brutos sem alterar os originais."""
+    with tempfile.TemporaryDirectory(prefix="tcc2-reanalise-") as tmp:
+        out = Path(tmp) / "analysis"
+        p = subprocess.run([sys.executable, str(Path(__file__).with_name("analyze_run.py")),
+                            str(path), "--output-dir", str(out)], capture_output=True, text=True)
+        require(p.returncode == 0, f"{path.name}: reanalise falhou: {p.stderr[-500:]}")
+        for name in ("phases.csv", "windows.csv", "summary.json"):
+            require((path / "analysis" / name).read_bytes() == (out / name).read_bytes(),
+                    f"{path.name}: derivado divergente dos brutos: {name}; revise/reanalise")
 
 
 def check_phases(path, m):
@@ -144,11 +159,22 @@ def preflight(runs, ramp, slo_path, demo=False, directory=vp.DIR):
                 f"{rid}: tipo de execucao ou k6 invalido")
         required = ["manifest.json", "k6-raw.json", "probe.csv"]
         if not demo:
-            required += ["server-commit.txt", "server/export-report.json"]
+            required += ["server-commit.txt", "server/export-report.json", "server-tools.json"]
+            if pair[0] in ("C4", "C5"):
+                required += ["intervention.log", "server/stress-units.log"]
             if pair[0] not in SCENARIOS[:3]:
                 required += ["events-server.csv"]
         integrity(path, required)
         if not demo:
+            tools = ler_json(path / "server-tools.json")
+            require(str(tools.get("stress_ng_version", "")).startswith("stress-ng")
+                    and set(tools.get("scripts_sha256", {})) ==
+                    {"tcc2-guard.py", "tcc2-cpu.sh", "tcc2-mem.sh", "tcc2-net.sh", "tcc2-apifail.sh"}
+                    and all(re.fullmatch(r"[0-9a-f]{64}", h) for h in tools["scripts_sha256"].values()),
+                    f"{rid}: registro de ferramentas do servidor incompleto")
+            if pair[0] in ("C4", "C5"):
+                require(all((path / f).stat().st_size > 0 for f in ("intervention.log", "server/stress-units.log")),
+                        f"{rid}: registros da intervencao vazios")
             require(m.get("protocol_version") == "v1" and m.get("protocol_seal_sha256") == seal_hash
                     and m.get("git_clean") is True, f"{rid}: protocolo/commit nao selado ou arvore suja")
             commit = m.get("commit", "")
@@ -175,6 +201,7 @@ def preflight(runs, ramp, slo_path, demo=False, directory=vp.DIR):
                     m.get("intervention_duration_s") == int(env.get("INTERVENTION_DURATION_S", common["PHASE_S"]))),
                     f"{rid}: intervencao divergente ou falhou")
         check_phases(path, m)
+        verify_derivatives(path)
         if not demo:
             evidence = audit(path)
             require(bool(evidence["pairs"]), f"{rid}: correlacao Loki/Tempo nao confirmada; revise as evidencias")

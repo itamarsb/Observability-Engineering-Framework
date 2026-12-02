@@ -193,6 +193,25 @@ class PipelineSintetico(unittest.TestCase):
         self.assertIn("RECUSADO:", p.stderr)
         self.assertNotIn("SLO_P95_MS=", p.stdout)
 
+    def test_reanalise_independente_detecta_derivados_alterados(self):
+        from validar_resultados import verify_derivatives
+        with tempfile.TemporaryDirectory() as tmp:
+            src = self.run_dir("SINT-C4-r01")
+            copia = Path(tmp) / src.name
+            shutil.copytree(src, copia)
+            raw = copia / "checksums.sha256"
+            before = raw.read_bytes()
+            verify_derivatives(copia)
+            self.assertEqual(raw.read_bytes(), before)
+            for name in ("phases.csv", "windows.csv", "summary.json"):
+                f = copia / "analysis" / name
+                original = f.read_bytes()
+                f.write_bytes(original + b"\n")
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, "derivado divergente"):
+                    verify_derivatives(copia)
+                self.assertEqual(f.read_bytes(), original + b"\n")
+                f.write_bytes(original)
+
     def test_resultados_recusam_campanha_incompleta(self):
         from validar_resultados import preflight
         with tempfile.TemporaryDirectory() as tmp:

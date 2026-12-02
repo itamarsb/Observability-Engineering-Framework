@@ -53,6 +53,8 @@ Cada figura grava ao lado um arquivo `<figura>.png.fonte.json` com o script, os 
 
 A integridade da pasta de uma execução pode ser conferida com `sha256sum -c checksums.sha256`, executado dentro da pasta.
 
+**Homologação integrada.** Consulte o [roteiro de validação e evidência do Stress-NG](../docs/runbooks/homologacao-integrada.md). A geração verifica também os derivados por reanálise independente dos dados brutos; não use resultados divergentes. A captura de terminal é representativa e não exige executar o estressor novamente.
+
 ## Testes offline
 
 ```bash
