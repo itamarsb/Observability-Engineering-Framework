@@ -22,7 +22,8 @@ Execuções abortadas, inválidas ou **ainda não avaliadas** são preservadas e
 scripts/run_ramp.sh                                   # rampa de capacidade + Figura C10
 python3 scripts/calibrar_taxas.py --aplicar           # taxas de C0, C2, C3 (e R0 para C4–C7) a partir da rampa
 scripts/run_scenario.sh C0 r01 pilot                  # pilotos C0 (r01, r02, r03)
-python3 scripts/derive_slo.py runs/pilot --gravar     # metas P95/P99 -> slo.env e protocol-v1.md
+# Defina C0_R01/C0_R02/C0_R03 com os nomes das pastas selecionadas antes.
+python3 scripts/derive_slo.py runs/pilot --pilotos "$C0_R01" "$C0_R02" "$C0_R03" # previa; repetir com --gravar apos revisar
 
 # Etapa 8 — campanha (3 blocos × 6 cenários = 18 execuções)
 python3 scripts/run_campaign.py --dry-run             # plano, duração estimada e verificação do servidor
@@ -33,6 +34,8 @@ python3 scripts/revisar_execucoes.py                  # propõe VALIDA / INVALID
 python3 scripts/revisar_execucoes.py --aplicar        # grava nos notes.md (com confirmação)
 python3 scripts/gerar_resultados.py                   # consolida, gera as figuras e as tabelas
 ```
+
+Defina `C0_R01`, `C0_R02` e `C0_R03` com os nomes exatos das pastas dos três pilotos C0 reais selecionados (um por repetição). Revise os dados brutos, checksums e critérios de validade; registre a classificação final `VALIDA` em cada `notes.md` somente após aprovação. O comando recusa execuções pendentes, inválidas, sintéticas ou incompatíveis e registra os três run_id no protocolo quando `--gravar` é confirmado. As demais tentativas são preservadas, mas não entram no cálculo.
 
 **Calibração.** O `calibrar_taxas.py` define a capacidade (Cap) como o maior degrau estável antes do joelho e propõe C0 = R0 = 22,5% de Cap, C2 = 45% e C3 = 75% (meio das faixas da [matriz experimental](../experiments/experimental-matrix.md)); os cenários com perturbação usam R0. Ele avisa quando a CPU do gerador indica que o limite medido pode ser do notebook. O `derive_slo.py --gravar` aplica a regra das metas (2 × mediana dos pilotos C0, arredondada para cima em múltiplos de 25 ms). Os dois scripts gravam também as linhas correspondentes do [`protocol-v1.md`](../experiments/scenarios/protocol-v1.md) e se recusam a alterar qualquer coisa depois do congelamento (`PROTOCOL_VERSION` sem `-rascunho`).
 
