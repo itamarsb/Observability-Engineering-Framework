@@ -100,7 +100,6 @@ def avaliar(pasta: str, lim: dict) -> dict:
             inconc.append(f"CPU do gerador {max(cpu_ger):.0f}% > {lim_ger:g}% (o gerador pode ter limitado a carga)")
 
     # --- sonda ---
-    cob_min = float(lim.get("VAL_COBERTURA_SONDA_MIN_PCT") or 100)
     # Nao aprovar analises antigas que usavam somente linhas existentes.
     ruins = []
     for f in fases:
