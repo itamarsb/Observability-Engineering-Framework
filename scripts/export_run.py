@@ -247,7 +247,7 @@ def main() -> int:
                                          "--since", f"@{int(t0)}", "--until", f"@{int(t1) + 1}"],
                                         os.path.join(out, "kernel.log"))
     report["items"]["stress-units.log"] = run(["journalctl", "--no-pager", "-o", "short-iso-precise",
-                                               "-u", "tcc2-cpu", "-u", "tcc2-mem",
+                                               "-u", "tcc2-cpu", "-u", "tcc2-mem", "-u", "tcc2-intervention",
                                                "--since", f"@{int(t0)}", "--until", f"@{int(t1) + 1}"],
                                               os.path.join(out, "stress-units.log"))
     with open(os.path.join(out, "system-snapshot.txt"), "w", encoding="utf-8") as fh:
