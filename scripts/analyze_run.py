@@ -243,6 +243,7 @@ def recovery(stress_end, end, attempts, oks, p95_before, factor, win=30.0, step=
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("run_dir")
+    ap.add_argument("--output-dir", help="diretorio novo para verificacao independente dos derivados")
     ap.add_argument("--recovery-factor", type=float, default=1.2)
     args = ap.parse_args()
     d = args.run_dir
@@ -277,8 +278,11 @@ def main() -> int:
         phases += [("antes", t0 + W, s0), ("durante", s0, s1), ("depois", s1, end)]
 
     rows = [phase_stats(n, a, b, attempts, oks, dropped, probe, anchor, interval) for (n, a, b) in phases]
-    out = os.path.join(d, "analysis")
-    os.makedirs(out, exist_ok=True)
+    out = args.output_dir or os.path.join(d, "analysis")
+    if args.output_dir:
+        os.makedirs(out, exist_ok=False)
+    else:
+        os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "phases.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=["run_id", "cenario", "repeticao"] + list(rows[0].keys()))
         w.writeheader()
