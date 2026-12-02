@@ -19,6 +19,7 @@ set -euo pipefail
 SCEN="${1:?uso: run_scenario.sh C0 r01 [pilot|campaign]}"
 REP="${2:?informe a repeticao, ex.: r01}"
 KIND="${3:-campaign}"
+[[ "$SCEN" =~ ^C[0234567]$ && "$REP" =~ ^r0[123]$ ]] || { echo "cenario ou repeticao invalida"; exit 2; }
 [[ "$KIND" == pilot || "$KIND" == campaign ]] || { echo "tipo deve ser pilot ou campaign"; exit 2; }
 COMMON_ENV="${COMMON_ENV:-experiments/scenarios/common.env}"
 [[ -f "$COMMON_ENV" && -f "experiments/scenarios/${SCEN}.env" ]] \
@@ -29,7 +30,7 @@ if [[ "$KIND" == campaign ]]; then
   python3 scripts/validar_protocolo.py || exit 1
   [[ "$SCEN" =~ ^C[0234567]$ && "$REP" =~ ^r0[123]$ ]] || { echo "ABORTADO: cenario ou repeticao invalida"; exit 1; }
   if [[ "$SCEN" == C7 ]]; then
-    grep -qx 'INCLUIR_C7=true' experiments/scenarios/campaign.env || { echo "ABORTADO: C7 nao habilitado"; exit 1; }
+    python3 -c 'import sys; sys.path.insert(0, "scripts"); import protocolo; sys.exit(protocolo.ler_env("experiments/scenarios/campaign.env").get("INCLUIR_C7") != "true")' || { echo "ABORTADO: C7 nao habilitado"; exit 1; }
   fi
 fi
 set -a
@@ -44,19 +45,30 @@ ts()    { python3 -c 'import datetime as d; print(d.datetime.now(d.timezone.utc)
 stamp() { python3 -c 'import datetime as d; print(d.datetime.now(d.timezone.utc).strftime("%Y%m%dT%H%M%SZ"))'; }
 RUN_ID="${SCEN}-${REP}-$(stamp)"
 OUT="${RUNS_DIR}/${KIND}/${RUN_ID}"
-mkdir -p "$OUT"
+mkdir -p "$(dirname "$OUT")"
+mkdir "$OUT"  # jamais reutiliza uma pasta de execucao
 log() { echo "[$(ts)] $*" | tee -a "$OUT/orchestrator.log"; }
 log "inicio RUN_ID=${RUN_ID} tipo=${KIND} protocolo=${PROTOCOL_VERSION}"
-abort() {
-  log "INTERROMPIDO pelo operador (Ctrl+C) - execucao deve ser marcada como INVALIDA"
+# Um erro antes do manifesto tambem deixa uma tentativa classificada.
+on_exit() {
+  local rc=$?
+  trap - EXIT INT TERM
+  if [[ "$rc" -eq 0 ]]; then return 0; fi
   if [[ "${INTERVENTION_STARTED:-0}" == 1 ]]; then
     timeout 45 ssh -o BatchMode=yes "$SERVER" "sudo -n /usr/local/sbin/tcc2-guard.py stop $TEMP_MAX_C" >> "$OUT/intervention.log" 2>&1 || log "ATENCAO: confirme limpeza local no servidor"
   fi
   kill "${INTERVENTION_SSH_PID:-}" "${K6_PID:-}" "${PROBE_PID:-}" "${PING_PID:-}" "${VMSTAT_PID:-}" 2>/dev/null || true
-  echo "INVALIDA: interrompida pelo operador em $(ts)" >> "$OUT/notes.md"
-  echo ">> No servidor, confira/pare estressores:  sudo systemctl stop tcc2-cpu tcc2-mem  (netem: ver manual)"
-  exit 130
+  if [[ ! -f "$OUT/notes.md" ]]; then
+    printf '# Notas da execucao %s\n- Classificacao final: INVALIDA\n' "$RUN_ID" > "$OUT/notes.md"
+  else
+    sed -i 's/^- Classificacao final: PENDENTE$/- Classificacao final: INVALIDA/' "$OUT/notes.md"
+  fi
+  echo "INVALIDA: encerramento antecipado rc=$rc em $(ts)" >> "$OUT/notes.md"
+  log "ABORTADO: tentativa preservada; confirme limpeza local antes de retomar"
+  exit "$rc"
 }
+trap on_exit EXIT
+abort() { exit 130; }
 trap abort INT TERM
 
 # ---------- 1. pre-condicoes ----------
@@ -94,6 +106,9 @@ ssh -o BatchMode=yes "$SERVER" "date -u; uptime; free -m; df -h /; (sensors 2>/d
   docker ps --format '{{.Names}} {{.Status}}'; \
   systemctl is-active tcc2-cpu tcc2-mem 2>/dev/null || true" > "$OUT/server-precheck.txt" 2>&1
 if grep -qx active "$OUT/server-precheck.txt"; then log "ABORTADO: estressor ainda ativo no servidor"; exit 1; fi
+
+python3 scripts/verificar_ferramentas.py "$SERVER" > "$OUT/server-tools.json" 2> "$OUT/server-tools.log" \
+  || { log "ABORTADO: ferramentas do servidor divergentes; confira server-tools.log"; exit 1; }
 
 # Limite termico deve ser escolhido e registrado antes de qualquer ensaio C0-C7.
 TEMP_MAX_C=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); import protocolo; print(protocolo.ler_env("experiments/scenarios/campaign.env").get("TEMP_MAX_C", ""))')
