@@ -1,4 +1,4 @@
-# Integrated validation — Round 07
+# Integrated validation of the experimental environment
 
 Run `python3 -m unittest discover -s tests -v` from the repository root. Offline fixtures and fake commands do not exercise the physical server. Before the definitive campaign, synchronize both checkouts, reinstall the root-owned scripts, verify sensor readings and the hardware-specific temperature limit, clock alignment, resources and telemetry; run the capacity ramp under direct operator supervision (continuous thermal supervision is not provided for the ramp), three valid C0 pilots and separate C4/C5/C6 pilots. Verify cleanup and recovery before sealing the protocol. The real campaign requires complete valid runs and independently recalculated phases.csv, windows.csv and summary.json matching the existing derived files.
 
