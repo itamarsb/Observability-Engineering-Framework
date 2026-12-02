@@ -141,7 +141,12 @@ def preflight(runs, ramp, slo_path, demo=False, directory=vp.DIR):
         require(pair not in selected, f"{rid}: repeticao valida duplicada: {pair}")
         require(m.get("kind") == ("synthetic" if demo else "campaign") and m.get("k6_exit_code") == 0,
                 f"{rid}: tipo de execucao ou k6 invalido")
-        integrity(path, ("manifest.json", "k6-raw.json", "probe.csv"))
+        required = ["manifest.json", "k6-raw.json", "probe.csv"]
+        if not demo:
+            required += ["server-commit.txt", "server/export-report.json"]
+            if pair[0] not in SCENARIOS[:3]:
+                required += ["events-server.csv"]
+        integrity(path, required)
         if not demo:
             require(m.get("protocol_version") == "v1" and m.get("protocol_seal_sha256") == seal_hash
                     and m.get("git_clean") is True, f"{rid}: protocolo/commit nao selado ou arvore suja")
@@ -150,6 +155,10 @@ def preflight(runs, ramp, slo_path, demo=False, directory=vp.DIR):
                     and ler_texto(path / "server-commit.txt").strip() == commit,
                     f"{rid}: commit do servidor diverge")
             commits.add(commit)
+            report = ler_json(path / "server" / "export-report.json")
+            require(report.get("run_id") == rid and bool(report.get("items")), f"{rid}: exportacao sem identidade ou itens")
+            require(not any(isinstance(v, dict) and ("error" in v or v.get("rc") not in (None, 0))
+                            for v in report["items"].values()), f"{rid}: exportacao com erro")
             env = pr.ler_env(directory / f"{pair[0]}.env")
             for mk, value in (("rate_rps", env["RATE"]), ("n", common["N"]),
                               ("warmup_s", common["WARMUP_S"]), ("phase_s", common["PHASE_S"]),
