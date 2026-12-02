@@ -28,6 +28,7 @@ import csv
 import datetime as dt
 import glob
 import json
+import math
 import os
 import re
 import shutil
@@ -168,8 +169,10 @@ def avaliar_estabilidade(saida: str, cfg: dict) -> tuple[bool, list[str], dict]:
         motivos.append("disco livre desconhecido")
     elif val["disco_livre_bytes"] / GIB < lim("DISCO_LIVRE_MIN_GIB", 20):
         motivos.append(f"disco livre {val['disco_livre_bytes'] / GIB:.1f} GiB < {lim('DISCO_LIVRE_MIN_GIB', 20):g} GiB")
-    if cfg.get("TEMP_MAX_C", "") != "":
-        if val.get("temp_max_c") is None:
+    if not cfg.get("TEMP_MAX_C", ""):
+        motivos.append("TEMP_MAX_C obrigatorio; definir antes dos ensaios")
+    else:
+        if val.get("temp_max_c") is None or not math.isfinite(val["temp_max_c"]):
             motivos.append("temperatura sem dados")
         elif val["temp_max_c"] >= float(cfg["TEMP_MAX_C"]):
             motivos.append(f"temperatura {val['temp_max_c']:.1f} C >= {cfg['TEMP_MAX_C']} C")
@@ -189,7 +192,21 @@ def checar_servidor(servidor: str, cfg: dict) -> tuple[bool, list[str], dict]:
         return False, [f"SSH falhou: {exc!r}"], {}
     if p.returncode != 0 and not p.stdout:
         return False, [f"SSH rc={p.returncode}: {p.stderr.strip()[:200]}"], {}
-    return avaliar_estabilidade(p.stdout, cfg)
+    est, motivos, val = avaliar_estabilidade(p.stdout, cfg)
+    if not est:
+        return est, motivos, val
+    try:
+        temp = float(cfg["TEMP_MAX_C"])
+        if not math.isfinite(temp) or not 0 < temp <= 100:
+            raise ValueError("TEMP_MAX_C invalido")
+        guard = subprocess.run(["ssh", "-o", "BatchMode=yes", servidor,
+                                f"sudo -n /usr/local/sbin/tcc2-guard.py check {temp:g}"],
+                               capture_output=True, text=True, timeout=30)
+        if guard.returncode != 0:
+            motivos.append(f"supervisor recusou bancada: {guard.stderr.strip()[:250]}")
+    except (KeyError, ValueError, OSError, subprocess.SubprocessError) as exc:
+        motivos.append(f"supervisor indisponivel: {exc}")
+    return not motivos, motivos, val
 
 
 # ---------------- execucao ----------------
@@ -301,7 +318,8 @@ def main() -> int:
             log(f"servidor: {'ESTAVEL' if est else 'NAO ESTAVEL'} {val}" + (f" -> {motivos}" if motivos else ""))
             ok = ok and est
             if cfg.get("TEMP_MAX_C", "") == "":
-                log("AVISO: TEMP_MAX_C vazio em campaign.env - temperatura nao sera verificada")
+                log("FALTA: TEMP_MAX_C vazio em campaign.env - ensaio bloqueado")
+                ok = False
         log("dry-run concluido: " + ("pronto para a campanha" if ok else "corrija os itens acima"))
         return 0 if ok else 1
 
