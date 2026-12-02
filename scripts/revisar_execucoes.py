@@ -28,10 +28,10 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import protocolo as pr  # noqa: E402
-from analyze_run import parse_ts  # noqa: E402
+from analyze_run import SONDA_METODO, parse_ts  # noqa: E402
 from run_context import Execucao, ler_csv, ler_json, ler_texto  # noqa: E402
 
-VERSION = "revisar_execucoes/1.0"
+VERSION = "revisar_execucoes/1.1"
 RE_CLASSE = re.compile(r"(?im)^\s*-\s*Classificacao final:\s*(VALIDA|INVALIDA|PENDENTE)\s*$")
 MARCA = "- Revisao automatica:"
 
@@ -100,14 +100,29 @@ def avaliar(pasta: str, lim: dict) -> dict:
             inconc.append(f"CPU do gerador {max(cpu_ger):.0f}% > {lim_ger:g}% (o gerador pode ter limitado a carga)")
 
     # --- sonda ---
-    cob_min = float(lim.get("VAL_COBERTURA_SONDA_MIN_PCT") or 100)
-    cobs = [(f, linhas[f]["cobertura_pct"]) for f in fases if f in linhas]
-    ruins = [f"{f}={c or 'sem amostras'}" for f, c in cobs if c in ("", "None") or float(c) < cob_min]
+    # Nao aprovar analises antigas que usavam somente linhas existentes.
+    ruins = []
+    for f in fases:
+        r = linhas.get(f, {})
+        try:
+            if r.get("sonda_metodo") != SONDA_METODO:
+                raise ValueError("reanalise exigida (metodo de cobertura antigo)")
+            prev = int(r["sondas_previstas"])
+            exe = int(r["sondas_executadas"])
+            ok = int(r["sondas_corretas"])
+            if not (0 <= ok <= exe <= prev) or prev <= 0:
+                raise ValueError("contagens invalidas ou sem oportunidades")
+            if exe != prev:
+                raise ValueError(f"{exe}/{prev} oportunidades executadas")
+        except (KeyError, ValueError, TypeError) as exc:
+            ruins.append(f"{f}: {exc}")
+    if not fases:
+        ruins.append("sem fases uteis")
     if ruins:
-        inval.append(f"cobertura da sonda abaixo de {cob_min:g}% ({', '.join(ruins)})")
-        dim["sonda"].append("cobertura incompleta: " + ", ".join(ruins))
+        inval.append(f"cobertura da sonda incompleta ({'; '.join(ruins)})")
+        dim["sonda"].append("cobertura incompleta: " + "; ".join(ruins))
     else:
-        dim["sonda"].append(f"cobertura {cob_min:g}% em {', '.join(fases)}")
+        dim["sonda"].append(f"cobertura 100% em {', '.join(fases)}")
 
     # --- telemetria ---
     rep = os.path.join(pasta, "server", "export-report.json")

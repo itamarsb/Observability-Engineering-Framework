@@ -42,7 +42,8 @@ class CalibracaoSLO(unittest.TestCase):
             encoding="utf-8")
         (p / "notes.md").write_text(f"- Classificacao final: {classe}\n", encoding="utf-8")
         row = dict(run_id=rid, cenario="C0", repeticao=rid.split("-")[1], fase="util",
-                   respostas_corretas=2880, dropped_iterations=0, p95_ms=p95, p99_ms=p99)
+                   respostas_corretas=2880, dropped_iterations=0, p95_ms=p95, p99_ms=p99,
+                   sonda_metodo="agenda_v1", sondas_previstas=36, sondas_executadas=36)
         with (p / "analysis" / "phases.csv").open("w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(row))
             w.writeheader()
@@ -95,6 +96,22 @@ class CalibracaoSLO(unittest.TestCase):
         p.write_text(p.read_text() + "\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "integridade"):
             derivar(self.base, self.ids)
+
+    def test_cobertura_sonda_incompleta_ou_antiga(self):
+        csv_path = self.base / self.ids[0] / "analysis" / "phases.csv"
+        original = csv_path.read_text(encoding="utf-8")
+        for antigo in (False, True):
+            with csv_path.open(newline="", encoding="utf-8") as fh:
+                rows = list(csv.DictReader(fh))
+            rows[0]["sondas_executadas"] = "36" if antigo else "12"
+            rows[0]["sonda_metodo"] = "antigo" if antigo else "agenda_v1"
+            with csv_path.open("w", newline="", encoding="utf-8") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+                w.writeheader()
+                w.writerows(rows)
+            with self.subTest(antigo=antigo), self.assertRaisesRegex(ValueError, "cobertura temporal"):
+                derivar(self.base, self.ids)
+            csv_path.write_text(original, encoding="utf-8")
 
     def test_falha_k6(self):
         self.piloto(self.ids[0], k6_exit_code=1)

@@ -28,7 +28,7 @@ import sys
 import time
 import urllib.parse
 
-VERSION = "probe/1.0"
+VERSION = "probe/1.1"
 HEADER = [
     "run_id", "seq", "scheduled_utc", "started_utc", "finished_utc", "duration_ms",
     "http_status", "body_ok", "success", "transport_error", "missed", "lateness_ms",
@@ -77,6 +77,7 @@ def main() -> int:
     ap.add_argument("--expected-digest", required=True)
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--schedule-start-utc", help="ancora UTC definida pelo orquestrador antes da coleta")
     ap.add_argument("--interval", type=float, default=5.0)
     ap.add_argument("--timeout", type=float, default=2.0)
     ap.add_argument("--duration", type=float, default=0.0, help="segundos; 0 = ate Ctrl+C/SIGTERM")
@@ -91,8 +92,16 @@ def main() -> int:
     signal.signal(signal.SIGTERM, _handle_stop)
     signal.signal(signal.SIGINT, _handle_stop)
 
-    t0_mono = time.monotonic()
-    t0_wall = time.time()
+    if not (0 < args.timeout < args.interval) or args.tolerance < 0 or args.duration < 0:
+        ap.error("intervalo, timeout, tolerancia ou duracao invalidos")
+    now_mono, now_wall = time.monotonic(), time.time()
+    t0_wall = now_wall
+    if args.schedule_start_utc:
+        anchor = dt.datetime.fromisoformat(args.schedule_start_utc.replace("Z", "+00:00"))
+        if anchor.tzinfo is None:
+            ap.error("schedule-start-utc exige fuso")
+        t0_wall = anchor.timestamp()
+    t0_mono = now_mono + (t0_wall - now_wall)
     with open(args.out, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(HEADER)

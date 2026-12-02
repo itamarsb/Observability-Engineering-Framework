@@ -94,6 +94,35 @@ class PipelineSintetico(unittest.TestCase):
             self.assertEqual(r["proposta"], "INVALIDA")
             self.assertTrue(any("integridade" in m for m in r["invalidos"]))
 
+    def test_revisao_detecta_sonda_interrompida(self):
+        with tempfile.TemporaryDirectory() as d:
+            copia = Path(d) / "run"
+            shutil.copytree(self.run_dir("SINT-C0-r01"), copia)
+            probe = copia / "probe.csv"
+            linhas = probe.read_text(encoding="utf-8").splitlines()
+            # Preserva o cabecalho e apenas o inicio da coleta.
+            probe.write_text("\n".join(linhas[:5]) + "\n", encoding="utf-8")
+            synthetic_runs.escrever_checksums(copia)
+            p = py(ROOT / "scripts/analyze_run.py", copia)
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            fase = next(r for r in ler_csv(copia / "analysis" / "phases.csv") if r["fase"] == "util")
+            self.assertGreater(int(fase["sondas_previstas"]), 0)
+            self.assertLess(int(fase["sondas_executadas"]), int(fase["sondas_previstas"]))
+            r = revisar_execucoes.avaliar(str(copia), {})
+            self.assertEqual(r["proposta"], "INVALIDA")
+            self.assertTrue(any("cobertura da sonda" in m for m in r["invalidos"]))
+
+    def test_revisao_recusa_metodo_antigo_de_cobertura(self):
+        with tempfile.TemporaryDirectory() as d:
+            copia = Path(d) / "run"
+            shutil.copytree(self.run_dir("SINT-C0-r01"), copia)
+            p = copia / "analysis" / "phases.csv"
+            p.write_text(p.read_text(encoding="utf-8").replace("agenda_v1", "antigo"),
+                         encoding="utf-8")
+            r = revisar_execucoes.avaliar(str(copia), {})
+            self.assertEqual(r["proposta"], "INVALIDA")
+            self.assertTrue(any("metodo de cobertura antigo" in m for m in r["invalidos"]))
+
     def test_consolidacao_tem_taxa_e_tipo(self):
         rows = ler_csv(self.resumo)
         self.assertTrue(all(r["taxa_ofertada_rps"] for r in rows))

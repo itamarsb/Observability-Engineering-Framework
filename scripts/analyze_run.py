@@ -18,7 +18,8 @@ Regras (congelar no protocolo antes da campanha):
   - P95/P99 pelo metodo do posto mais proximo: x_(ceil(p*N)), N = respostas corretas.
   - Erro composto = 100 * falhas / tentativas (falha = status != 200 ou corpo incorreto,
     incluindo timeout e erro de conexao).
-  - Disponibilidade amostrada so e comparada a meta se a cobertura da sonda = 100%.
+  - Sonda: oportunidades agendadas em toda a fase (inclusive linhas ausentes),
+    atribuidas pelo horario agendado; disponibilidade comparavel so com cobertura 100%.
 Uso: python3 scripts/analyze_run.py <pasta_da_execucao> [--recovery-factor 1.2]
 """
 
@@ -32,7 +33,7 @@ import math
 import os
 import sys
 
-VERSION = "analyze_run/1.0"
+VERSION = "analyze_run/1.1"
 
 
 def parse_ts(s: str) -> float:
@@ -89,18 +90,63 @@ def load_k6(path: str):
     return attempts, oks, dropped
 
 
-def load_probe(path: str):
-    rows = []
+SONDA_METODO = "agenda_v1"
+
+
+def micros(t: float) -> int:
+    return round(t * 1_000_000)
+
+
+def load_probe(path: str, anchor: float, interval: float, run_id: str):
+    """Carrega uma linha por oportunidade; rejeita identidade/agenda invalidas."""
+    start, step = micros(anchor), micros(interval)
+    if step <= 0:
+        raise ValueError("intervalo da sonda invalido")
+    rows = {}
     if not os.path.exists(path):
         return rows
-    with open(path, encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            rows.append({
-                "t": parse_ts(r["scheduled_utc"]),
-                "missed": r["missed"] == "true",
-                "success": r["success"] == "true",
-            })
+    with open(path, encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        required = {"run_id", "seq", "scheduled_utc", "started_utc", "finished_utc",
+                    "missed", "success"}
+        if not required.issubset(reader.fieldnames or []):
+            raise ValueError("cabecalho de probe.csv incompleto")
+        for r in reader:
+            seq = int(r["seq"])
+            if seq < 0 or seq in rows or r["run_id"] != run_id:
+                raise ValueError("sonda: seq duplicada/invalida ou run_id divergente")
+            expected = start + seq * step
+            if abs(micros(parse_ts(r["scheduled_utc"])) - expected) > 2:
+                raise ValueError("sonda: horario agendado divergente da agenda")
+            if r["missed"] not in ("true", "false") or r["success"] not in ("true", "false"):
+                raise ValueError("sonda: marcadores booleanos invalidos")
+            missed, success = r["missed"] == "true", r["success"] == "true"
+            if missed and success:
+                raise ValueError("sonda: oportunidade perdida nao pode ser sucesso")
+            if not missed:
+                if not r["started_utc"] or not r["finished_utc"]:
+                    raise ValueError("sonda: tentativa sem timestamps")
+                if parse_ts(r["finished_utc"]) < parse_ts(r["started_utc"]):
+                    raise ValueError("sonda: timestamps invertidos")
+            rows[seq] = (missed, success)
     return rows
+
+
+def probe_counts(a, b, rows, anchor, interval):
+    """Conta os slots de toda a fase [a,b), inclusive os sem qualquer linha."""
+    start, step = micros(anchor), micros(interval)
+    if step <= 0 or b <= a or micros(a) < start:
+        raise ValueError("sonda: fase ou agenda invalida")
+    ceildiv = lambda n, d: -(-n // d)
+    first = ceildiv(micros(a) - start, step)
+    end = ceildiv(micros(b) - start, step)
+    n_prev = end - first
+    n_exec = n_ok = 0
+    for seq, (missed, success) in rows.items():
+        if first <= seq < end and not missed:
+            n_exec += 1
+            n_ok += int(success)
+    return n_prev, n_exec, n_ok
 
 
 def load_events(path: str, offset_s: float) -> dict:
@@ -114,15 +160,12 @@ def load_events(path: str, offset_s: float) -> dict:
     return ev
 
 
-def phase_stats(name, a, b, attempts, oks, dropped, probe):
+def phase_stats(name, a, b, attempts, oks, dropped, probe, anchor, interval):
     dur = b - a
     att = [f for (t, f) in attempts if a <= t < b]
     lat = [ms for (t, ms) in oks if a <= t < b]
     drp = sum(n for (t, n) in dropped if a <= t < b)
-    pr = [r for r in probe if a <= r["t"] < b]
-    n_prev = len(pr)
-    n_exec = sum(1 for r in pr if not r["missed"])
-    n_ok = sum(1 for r in pr if r["success"])
+    n_prev, n_exec, n_ok = probe_counts(a, b, probe, anchor, interval)
     n_att, n_fail = len(att), sum(att)
     return {
         "fase": name,
@@ -138,6 +181,7 @@ def phase_stats(name, a, b, attempts, oks, dropped, probe):
         "vazao_observada_rps": _r(n_att / dur if dur > 0 else None),
         "vazao_sucesso_rps": _r(len(lat) / dur if dur > 0 else None),
         "dropped_iterations": int(drp),
+        "sonda_metodo": SONDA_METODO,
         "sondas_previstas": n_prev,
         "sondas_executadas": n_exec,
         "sondas_corretas": n_ok,
@@ -207,7 +251,15 @@ def main() -> int:
     t0 = parse_ts(man["k6_start_utc"])
     W, P = float(man["warmup_s"]), float(man["phase_s"])
     attempts, oks, dropped = load_k6(os.path.join(d, "k6-raw.json"))
-    probe = load_probe(os.path.join(d, "probe.csv"))
+    try:
+        anchor = parse_ts(man["probe_schedule_start_utc"])
+        interval = float(man["probe_interval_s"])
+        if not math.isfinite(interval) or interval <= 0 or anchor > t0:
+            raise ValueError("agenda ausente/invalida ou posterior ao inicio do k6")
+        probe = load_probe(os.path.join(d, "probe.csv"), anchor, interval, man["run_id"])
+    except (KeyError, ValueError, TypeError, OSError) as exc:
+        print(f"ERRO: agenda/CSV da sonda: {exc}", file=sys.stderr)
+        return 2
     ev = load_events(os.path.join(d, "events-server.csv"), offset)
     k6_end = max([t for t, _ in attempts] + [t0 + W + P])
 
@@ -224,7 +276,7 @@ def main() -> int:
         end = min(s1 + P, k6_end)
         phases += [("antes", t0 + W, s0), ("durante", s0, s1), ("depois", s1, end)]
 
-    rows = [phase_stats(n, a, b, attempts, oks, dropped, probe) for (n, a, b) in phases]
+    rows = [phase_stats(n, a, b, attempts, oks, dropped, probe, anchor, interval) for (n, a, b) in phases]
     out = os.path.join(d, "analysis")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "phases.csv"), "w", newline="", encoding="utf-8") as fh:

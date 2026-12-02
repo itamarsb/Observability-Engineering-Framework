@@ -55,7 +55,7 @@ C7, if retained, is run at the end of each block because it restarts the API.
 - P95 and P99 latency of correct responses (nearest-rank method).
 - Composite error rate (status ≠ 200, incorrect response body, timeout, or connection error).
 - Successful throughput and observed throughput.
-- Sampled availability measured by the external probe (only when probe coverage is 100%).
+- Sampled availability measured by the external probe (only when probe coverage is 100%). Coverage is executed scheduled opportunities divided by all opportunities in the complete phase window, including missing CSV rows. The schedule is anchored by `probe_schedule_start_utc` in the manifest and `probe_interval_s`; each opportunity belongs to a phase by its scheduled timestamp. HTTP/transport failures count as executed but unsuccessful; missed or absent opportunities do not count as HTTP failures. Old analyses without the independent schedule are not valid for the campaign.
 - For C4–C7: change in P95 relative to the *before* phase and recovery time — the first 30 s window with P95 ≤ 1.2 × the P95 of the *before* phase and no failures, sustained for 60 s.
 - Resource context: host CPU, available memory, network traffic, and temperature; items accepted, refused, and queued by the Collector.
 

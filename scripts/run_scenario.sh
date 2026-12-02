@@ -121,7 +121,8 @@ HOST=$(python3 -c "import urllib.parse,sys; print(urllib.parse.urlsplit('$BASE_U
 ping -D -i 1 "$HOST" > "$OUT/ping.txt" 2>&1 & PING_PID=$!
 # -t com TZ=UTC: cada linha leva o horario UTC (CPU do gerador alinhavel as fases)
 TZ=UTC vmstat -n -t 5 > "$OUT/notebook-vmstat.txt" 2>&1 & VMSTAT_PID=$!
-python3 scripts/probe.py --base-url "$BASE_URL" --n "$N" --expected-digest "$EXPECTED_DIGEST" \
+PROBE_START=$(ts)
+python3 scripts/probe.py --schedule-start-utc "$PROBE_START" --base-url "$BASE_URL" --n "$N" --expected-digest "$EXPECTED_DIGEST" \
   --run-id "$RUN_ID" --out "$OUT/probe.csv" --interval "$PROBE_INTERVAL_S" \
   --timeout "$PROBE_TIMEOUT_S" --duration "$((TOTAL_S + 20))" 2> "$OUT/probe.log" & PROBE_PID=$!
 sleep 2
@@ -166,11 +167,11 @@ if [[ "$EXPORT_RC" -ne 0 ]]; then log "AVISO: exportacao incompleta (rc=$EXPORT_
 if [[ "$SCP_RC" -ne 0 ]]; then log "AVISO: falha no scp (rc=$SCP_RC)"; fi
 
 # ---------- 6. manifesto final, hashes e analise preliminar ----------
-python3 - "$OUT/manifest.json" "$K6_START" "$END_TS" "$K6_EXIT" "${INT_RC}" <<'PY'
+python3 - "$OUT/manifest.json" "$K6_START" "$END_TS" "$K6_EXIT" "${INT_RC}" "$PROBE_START" <<'PY'
 import json, sys
-p, k6s, end, k6x, irc = sys.argv[1:6]
+p, k6s, end, k6x, irc, probe_start = sys.argv[1:7]
 m = json.load(open(p))
-m.update({"k6_start_utc": k6s, "end_utc": end, "k6_exit_code": int(k6x),
+m.update({"probe_schedule_start_utc": probe_start, "k6_start_utc": k6s, "end_utc": end, "k6_exit_code": int(k6x),
           "intervention_rc": None if irc == "" else int(irc)})
 json.dump(m, open(p, "w"), indent=2, ensure_ascii=False)
 PY

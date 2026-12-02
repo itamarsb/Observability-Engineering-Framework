@@ -21,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import protocolo as pr  # noqa: E402
 from run_context import ler_csv, ler_json, ler_texto  # noqa: E402
+from analyze_run import SONDA_METODO  # noqa: E402
 from revisar_execucoes import conferir_checksums  # noqa: E402
 
 RUN_ID = re.compile(r"C0-(r0[123])-\d{8}T\d{6}Z")
@@ -95,6 +96,10 @@ def ler_piloto(base: Path, rid: str):
     numero(r.get("respostas_corretas"), "respostas_corretas", positivo=True)
     if numero(r.get("dropped_iterations"), "dropped_iterations") != 0:
         raise ValueError(f"{rid}: dropped_iterations deve ser zero para calibracao")
+    prev = numero(r.get("sondas_previstas"), "sondas_previstas", positivo=True)
+    exe = numero(r.get("sondas_executadas"), "sondas_executadas")
+    if r.get("sonda_metodo") != SONDA_METODO or exe != prev:
+        raise ValueError(f"{rid}: cobertura temporal da sonda incompleta ou analise antiga")
     p95 = numero(r.get("p95_ms"), "P95")
     p99 = numero(r.get("p99_ms"), "P99")
     if p99 < p95 or p95 == 0:
