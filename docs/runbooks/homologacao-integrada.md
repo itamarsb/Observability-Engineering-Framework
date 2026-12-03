@@ -7,7 +7,7 @@ Na raiz do repositório, execute `python3 -m unittest discover -s tests -v`. Os 
 ## Gate de bancada — ainda pendente
 
 | Passo | Ação | Critério para avançar |
-|---|---|---|
+|:---:|:---:|:---:|
 | 1 | Sincronizar notebook e servidor; reinstalar scripts pelo runbook de implantação | Mesma revisão do código; scripts instalados conferidos pelo verificador |
 | 2 | Confirmar sensores, limite térmico documentado, memória, disco, relógios e alvos do Prometheus | Nenhuma pendência de segurança; limite térmico ainda não definido |
 | 3 | Testar aplicação, sonda e os três sinais de telemetria | Digest correto; correlação Loki/Tempo confirmada |
