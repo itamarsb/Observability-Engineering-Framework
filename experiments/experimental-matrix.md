@@ -39,7 +39,7 @@ O início e o fim das perturbações são registrados pelo próprio servidor e a
 ## Ordem dos blocos
 
 | Bloco | Ordem |
-|---|---|
+|:---:|:---:|
 | 1 | C0, C2, C3, C4, C5, C6 |
 | 2 | C2, C4, C6, C3, C0, C5 |
 | 3 | C5, C3, C6, C0, C2, C4 |
