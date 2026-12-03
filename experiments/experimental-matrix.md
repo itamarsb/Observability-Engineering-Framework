@@ -23,7 +23,7 @@
 ## Cenários
 
 | ID | Cenário | Demanda | Perturbação | Script / parâmetros |
-|---|---|---|---|---|
+|:---:|:---:|:---:|:---:|:---:|
 | C0 | Referência (baseline) | R0 ≈ 20–25% da capacidade | Nenhuma | [`C0.env`](scenarios/C0.env) |
 | C2 | Média carga | ≈ 40–50% da capacidade | Nenhuma | [`C2.env`](scenarios/C2.env) |
 | C3 | Alta carga | ≈ 70–80% da capacidade | Nenhuma | [`C3.env`](scenarios/C3.env) |
