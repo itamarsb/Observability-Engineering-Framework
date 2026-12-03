@@ -7,7 +7,7 @@
 ## Condições comuns
 
 | Item | Definição |
-|---|---|
+|:---:|:---:|
 | Operação | `GET /work?n=20000` por meio do NGINX (porta 8080) |
 | Sucesso | HTTP 200 **e** `n` e `digest` corretos no corpo da resposta |
 | Modelo de carga | k6 `constant-arrival-rate`, uma requisição por iteração, timeout de 2 s, sem novas tentativas e sem redirecionamentos |
