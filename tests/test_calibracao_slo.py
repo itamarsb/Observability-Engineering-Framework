@@ -22,7 +22,7 @@ class CalibracaoSLO(unittest.TestCase):
         for i, rid in enumerate(self.ids):
             self.piloto(rid, p95=(12, 13, 14)[i], p99=(24, 25, 27)[i])
 
-    def piloto(self, rid, p95=13, p99=25, *, classe="VALIDA", **alteracoes):
+    def piloto(self, rid, p95=13, p99=25, *, classe="VALIDA", erro=0, disp=100, vazao=16, **alteracoes):
         p = self.base / rid
         (p / "analysis").mkdir(parents=True, exist_ok=True)
         m = dict(run_id=rid, scenario="C0", repetition=rid.split("-")[1],
@@ -43,17 +43,33 @@ class CalibracaoSLO(unittest.TestCase):
         (p / "notes.md").write_text(f"- Classificacao final: {classe}\n", encoding="utf-8")
         row = dict(run_id=rid, cenario="C0", repeticao=rid.split("-")[1], fase="util",
                    respostas_corretas=2880, dropped_iterations=0, p95_ms=p95, p99_ms=p99,
-                   sonda_metodo="agenda_v1", sondas_previstas=36, sondas_executadas=36)
+                   sonda_metodo="agenda_v1", sondas_previstas=36, sondas_executadas=36,
+                   sondas_corretas=36 if disp == 100 else 35, erro_composto_pct=erro,
+                   disponibilidade_pct=disp, vazao_sucesso_rps=vazao)
         with (p / "analysis" / "phases.csv").open("w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(row))
             w.writeheader()
             w.writerow(row)
 
-    def test_regra_arredondamento_e_selecao_explicita(self):
+    def test_limites_empiricos_e_selecao_explicita(self):
         # Piloto adicional nao selecionado nao entra na mediana.
         self.piloto("C0-r01-20261121T120001Z", p95=500, p99=700)
-        _, med95, med99, m95, m99 = derivar(self.base, self.ids)
-        self.assertEqual((med95, med99, m95, m99), (13, 25, 50, 50))
+        _, med95, med99, metas = derivar(self.base, self.ids)
+        self.assertEqual((med95, med99), (13, 25))
+        self.assertEqual(metas, dict(SLO_P95_MS=14, SLO_P99_MS=27,
+                                    SLO_ERRO_MAX_PCT=0, SLO_SONDA_MIN_PCT=100,
+                                    SLO_VAZAO_MIN_FRACAO=1))
+
+    def test_limites_com_variacao_e_decimais(self):
+        from decimal import Decimal
+        self.piloto(self.ids[0], p95="14.125", p99="27.75",
+                    erro="0.25", disp="97.222", vazao="15.5")
+        _, _, _, metas = derivar(self.base, self.ids)
+        self.assertEqual(metas, dict(SLO_P95_MS=Decimal("14.125"),
+                                    SLO_P99_MS=Decimal("27.75"),
+                                    SLO_ERRO_MAX_PCT=Decimal("0.25"),
+                                    SLO_SONDA_MIN_PCT=Decimal("97.222"),
+                                    SLO_VAZAO_MIN_FRACAO=Decimal("0.96875")))
 
     def test_quantidade_e_duplicatas(self):
         for ids in (self.ids[:2], self.ids + [self.ids[0]], [self.ids[0]] * 3):
@@ -122,8 +138,8 @@ class CalibracaoSLO(unittest.TestCase):
         slo = self.base / "slo.env"
         protocolo = self.base / "protocol-v1.md"
         common = self.base / "common.env"
-        slo.write_text("SLO_P95_MS=\nSLO_P99_MS=\nSLO_ERRO_MAX_PCT=1\n")
-        protocolo.write_text("| Metas (SLO) | P95 <= ____; P99 <= ____ (regra: 2x piloto C0, multiplo de 25 ms); erro <= 1% |\n")
+        slo.write_text("SLO_P95_MS=\nSLO_P99_MS=\nSLO_ERRO_MAX_PCT=\nSLO_SONDA_MIN_PCT=\nSLO_VAZAO_MIN_FRACAO=\n")
+        protocolo.write_text("| Metas (SLO) | P95 <= ____; P99 <= ____ (regra: limite menos favoravel dos pilotos C0); erro <= ____% |\n")
         common.write_text("PROTOCOL_VERSION=v1-rascunho\n")
         cmd = [sys.executable, str(ROOT / "scripts/derive_slo.py"), str(self.base),
                "--pilotos", *self.ids, "--slo", str(slo), "--protocolo", str(protocolo),
@@ -134,12 +150,14 @@ class CalibracaoSLO(unittest.TestCase):
         self.assertEqual((slo.read_bytes(), protocolo.read_bytes()), antes)
         r = subprocess.run(cmd + ["--gravar", "--sim"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("SLO_P95_MS=50", slo.read_text())
-        self.assertIn("SLO_P99_MS=50", slo.read_text())
-        self.assertIn("SLO_ERRO_MAX_PCT=1", slo.read_text())
+        self.assertIn("SLO_P95_MS=14", slo.read_text())
+        self.assertIn("SLO_P99_MS=27", slo.read_text())
+        self.assertIn("SLO_ERRO_MAX_PCT=0", slo.read_text())
+        self.assertIn("SLO_SONDA_MIN_PCT=100", slo.read_text())
+        self.assertIn("SLO_VAZAO_MIN_FRACAO=1", slo.read_text())
         for rid in self.ids:
             self.assertIn(rid, protocolo.read_text())
-        self.assertIn("erro <= 1%", protocolo.read_text())
+        self.assertIn("erro <= 0%", protocolo.read_text())
         depois = (slo.read_bytes(), protocolo.read_bytes())
         common.write_text("PROTOCOL_VERSION=v1\n")
         r = subprocess.run(cmd + ["--gravar", "--sim"], capture_output=True, text=True)

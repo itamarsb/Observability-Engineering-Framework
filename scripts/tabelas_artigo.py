@@ -217,8 +217,8 @@ def main() -> int:
         v = slo.get(k, "")
         return float(v) if v not in ("", None) else None
     m95, m99 = meta("SLO_P95_MS"), meta("SLO_P99_MS")
-    merr, mfr = meta("SLO_ERRO_MAX_PCT") or 1.0, meta("SLO_VAZAO_MIN_FRACAO") or 0.95
-    msd, mcob = meta("SLO_SONDA_MIN_PCT") or 99.0, meta("SLO_COBERTURA_PCT") or 100.0
+    merr, mfr = meta("SLO_ERRO_MAX_PCT"), meta("SLO_VAZAO_MIN_FRACAO")
+    msd, mcob = meta("SLO_SONDA_MIN_PCT"), 100.0
     crit = ["P95 cliente", "P99 cliente", "Erro composto", "Vazão / demanda", "Sonda independente"]
     por_exec, linhasA3 = [], []
     ordem_runs = sorted(por_run.items(), key=lambda kv: (kv[1]["cenario"], kv[1]["rep"]))
@@ -234,8 +234,8 @@ def main() -> int:
             return None if v is None or m is None else v <= m
         r = {
             "P95 cliente": le(p95, m95), "P99 cliente": le(p99, m99), "Erro composto": le(err, merr),
-            "Vazão / demanda": None if vaz is None or not e["oferta"] else (vaz >= mfr * e["oferta"] and drp == 0),
-            "Sonda independente": None if cob is None or cob < mcob or disp is None else disp >= msd,
+            "Vazão / demanda": None if vaz is None or not e["oferta"] or mfr is None else vaz / e["oferta"] >= mfr,
+            "Sonda independente": None if cob is None or cob < mcob or disp is None or msd is None else disp >= msd,
         }
         vals = list(r.values())
         r["Conjunto dos critérios"] = False if False in vals else (None if None in vals else True)
@@ -245,12 +245,16 @@ def main() -> int:
                          br(p95), br(p99), br(err, 2),
                          f"{br(vaz)}/{br(e['oferta'], 0)}", f"{br(disp)}% ({br(cob, 0)}%)",
                          s(r["Conjunto dos critérios"])])
+    def limite(chave, sinal, unidade):
+        valor = slo.get(chave, "")
+        return f"{sinal} {valor.replace('.', ',')}{unidade}" if valor else "meta não congelada"
+
     metas_txt = {
-        "P95 cliente": f"≤ {br(m95, 0)} ms" if m95 is not None else "meta não congelada",
-        "P99 cliente": f"≤ {br(m99, 0)} ms" if m99 is not None else "meta não congelada",
-        "Erro composto": f"≤ {br(merr, 0)}%",
-        "Vazão / demanda": f"≥ {br(mfr * 100, 0)}%, dropped = 0",
-        "Sonda independente": f"≥ {br(msd, 0)}% corretas; {br(mcob, 0)}% cobertura",
+        "P95 cliente": limite("SLO_P95_MS", "≤", " ms"),
+        "P99 cliente": limite("SLO_P99_MS", "≤", " ms"),
+        "Erro composto": limite("SLO_ERRO_MAX_PCT", "≤", "%"),
+        "Vazão / demanda": limite("SLO_VAZAO_MIN_FRACAO", "≥", " (fração)"),
+        "Sonda independente": limite("SLO_SONDA_MIN_PCT", "≥", "%"),
         "Conjunto dos critérios": "Todos acima simultaneamente",
     }
     linhas = []
@@ -259,14 +263,14 @@ def main() -> int:
         ok = sum(1 for r in por_exec if r[k] is True)
         ind = sum(1 for r in por_exec if r[k] is None)
         txt = f"{ok}/{N}" + (f" (indef.: {ind})" if ind else "")
-        if k in ("P95 cliente", "P99 cliente") and metas_txt[k] == "meta não congelada":
+        if metas_txt[k] == "meta não congelada":
             txt = "—"
         linhas.append([k, metas_txt[k], txt])
     tabelas.append(Tabela("quadro3-sli-slo", f"Quadro 3 - Critérios SLI × SLO e atendimentos ({N} execuções)",
                           ["Indicador", "Meta do protocolo", "Conformidade"], linhas, tipo="Quadro",
                           nota=f"Fase avaliada: {FASE_TXT.get(fase_carga, fase_carga)} (C0–C3) e "
                                f"{FASE_TXT.get(fase_pert, fase_pert)} (C4–C7). "
-                               "indef. = sem amostras válidas ou cobertura da sonda incompleta."))
+                               "indef. = sem meta ou amostras válidas; a sonda exige cobertura de 100%. " "Metas experimentais da referência C0, não garantias de produção."))
 
     # ---- Tabela A1 ----
     linhas = []
@@ -351,8 +355,8 @@ def main() -> int:
         json.dump(fonte, fh, indent=2, ensure_ascii=False)
     print(f"{len(tabelas)} tabelas em {a.saida} (CSV, MD{', DOCX' if docx_ok else ''})"
           + ("  [SINTETICO]" if sintetico else ""))
-    if m95 is None or m99 is None:
-        print("AVISO: SLO_P95_MS/SLO_P99_MS vazios em slo.env - Quadro 3 sem veredito de latencia")
+    if None in (m95, m99, merr, mfr, msd):
+        print("AVISO: metas ausentes em slo.env - Quadro 3 sem veredito para indicadores sem meta")
     return 0
 
 

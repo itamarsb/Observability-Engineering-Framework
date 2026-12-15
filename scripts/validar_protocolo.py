@@ -89,18 +89,26 @@ def validate(directory=DIR):
     temp = number(camp, "TEMP_MAX_C", 0.01, 100)
     match = re.search(r"temperatura\s*<\s*(\d+(?:\.\d+)?)\s*C", fields["Seguranca"])
     require(match and float(match[1]) == temp, "TEMP_MAX_C diverge da linha Seguranca")
-    p95 = number(slo, "SLO_P95_MS", 25, 100000, True)
-    p99 = number(slo, "SLO_P99_MS", p95, 100000, True)
-    require(p95 % 25 == p99 % 25 == 0, "metas de latencia devem ser multiplos de 25 ms")
-    for name, value in (("P95", p95), ("P99", p99)):
-        match = re.search(rf"{name}\s*<=\s*(\d+)\s*ms", fields["Metas (SLO)"])
-        require(match and float(match[1]) == value, f"SLO {name} diverge do protocolo")
+    p95 = number(slo, "SLO_P95_MS", 0, 100000)
+    require(p95 > 0, "SLO P95 deve ser positivo")
+    p99 = number(slo, "SLO_P99_MS", p95, 100000)
+    erro = number(slo, "SLO_ERRO_MAX_PCT", 0, 100)
+    disp = number(slo, "SLO_SONDA_MIN_PCT", 0, 100)
+    fracao = number(slo, "SLO_VAZAO_MIN_FRACAO", 0, math.inf)
+    require(fracao > 0, "SLO de vazao deve ser positivo")
+    for pattern, value in (
+        (r"P95\s*<=\s*(\d+(?:\.\d+)?)\s*ms", p95),
+        (r"P99\s*<=\s*(\d+(?:\.\d+)?)\s*ms", p99),
+        (r"erro\s*<=\s*(\d+(?:\.\d+)?)\s*%", erro),
+        (r"disponibilidade\s*>=\s*(\d+(?:\.\d+)?)\s*%", disp),
+        (r"vazao/oferta\s*>=\s*(\d+(?:\.\d+)?)\s*\(fracao\)", fracao),
+    ):
+        match = re.search(pattern, fields["Metas (SLO)"])
+        require(match and float(match[1]) == value, f"SLO diverge do protocolo: {pattern}")
     ids = re.findall(r"C0-r0[123]-\d{8}T\d{6}Z", fields["Metas (SLO)"])
     require(len(ids) == 3 and {i.split("-")[1] for i in ids} == {"r01","r02","r03"},
             "registre os tres run_id da calibracao")
-    for key, expected in {"SLO_ERRO_MAX_PCT": 1, "SLO_VAZAO_MIN_FRACAO": .95,
-                          "SLO_SONDA_MIN_PCT": 99, "SLO_COBERTURA_PCT": 100}.items():
-        number(slo, key, expected, expected)
+    number(slo, "SLO_COBERTURA_PCT", 100, 100)
     require(slo.get("SLO_FASE_CARGA") == "util" and slo.get("SLO_FASE_PERTURBACAO") == "durante",
             "fases de SLO divergentes")
     for key, expected in {"VAL_COBERTURA_SONDA_MIN_PCT":100, "VAL_DROPPED_MAX":0,
