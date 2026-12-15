@@ -283,7 +283,9 @@ For the capacity ramp (pilot runs) and the complete campaign, including figures 
 ```bash
 scripts/run_ramp.sh                              # ramp + Figure C10
 python3 scripts/calibrar_taxas.py --aplicar      # scenario arrival rates based on the ramp
-python3 scripts/derive_slo.py runs/pilot --gravar  # targets based on C0 pilots
+# Set C0_R01/C0_R02/C0_R03 to the full IDs of the valid C0 pilots.
+python3 scripts/derive_slo.py runs/pilot --pilotos "$C0_R01" "$C0_R02" "$C0_R03"
+# Repeat with --gravar after reviewing the preview.
 python3 scripts/run_campaign.py                  # 3 blocks × 6 scenarios, resumable
 python3 scripts/revisar_execucoes.py --aplicar   # classification against protocol criteria
 python3 scripts/gerar_resultados.py              # figures and tables for the paper

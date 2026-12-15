@@ -283,7 +283,9 @@ Rampa de capacidade (pilotos) e campanha completa, com figuras e tabelas geradas
 ```bash
 scripts/run_ramp.sh                              # rampa + Figura C10
 python3 scripts/calibrar_taxas.py --aplicar      # taxas dos cenários a partir da rampa
-python3 scripts/derive_slo.py runs/pilot --gravar  # metas a partir dos pilotos C0
+# Defina C0_R01/C0_R02/C0_R03 com os IDs completos dos pilotos C0 validos.
+python3 scripts/derive_slo.py runs/pilot --pilotos "$C0_R01" "$C0_R02" "$C0_R03"
+# Repita o comando com --gravar apos conferir a previa.
 python3 scripts/run_campaign.py                  # 3 blocos × 6 cenários, retomável
 python3 scripts/revisar_execucoes.py --aplicar   # classificação pelos critérios do protocolo
 python3 scripts/gerar_resultados.py              # figuras e tabelas do artigo
