@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Deriva P95/P99 de exatamente tres pilotos C0 validos e comparaveis.
+"""Deriva as cinco metas de exatamente tres pilotos C0 validos e comparaveis.
 
-Selecionar os run_id explicitamente (r01, r02, r03). A meta de cada percentil
-e 2 x a mediana da fase util, arredondada para cima ao multiplo de 25 ms.
+Selecionar os run_id explicitamente (r01, r02, r03). As metas correspondem ao
+limite menos favoravel observado na fase util: maximo de P95, P99 e erro;
+minimo da disponibilidade amostrada e da fracao de vazao correta/oferta.
 Sem --gravar, apenas imprime. Dados sinteticos nunca calibram metas reais.
 A gravacao exige protocolo em rascunho e confirmacao do operador.
 
@@ -11,7 +12,7 @@ Uso: python3 scripts/derive_slo.py runs/pilot --pilotos ID1 ID2 ID3 [--gravar]
 from __future__ import annotations
 
 import argparse
-from decimal import Decimal, InvalidOperation, ROUND_CEILING
+from decimal import Decimal, InvalidOperation
 import os
 from pathlib import Path
 import re
@@ -104,25 +105,38 @@ def ler_piloto(base: Path, rid: str):
     p99 = numero(r.get("p99_ms"), "P99")
     if p99 < p95 or p95 == 0:
         raise ValueError(f"{rid}: percentis inconsistentes")
-    return m, p95, p99
+    erro = numero(r.get("erro_composto_pct"), "erro_composto_pct")
+    disp = numero(r.get("disponibilidade_pct"), "disponibilidade_pct")
+    vaz = numero(r.get("vazao_sucesso_rps"), "vazao_sucesso_rps", positivo=True)
+    corretas = numero(r.get("sondas_corretas"), "sondas_corretas")
+    if erro > 100 or disp > 100 or corretas > exe:
+        raise ValueError(f"{rid}: indicadores fora do dominio")
+    # A mesma divisao de ponto flutuante e utilizada na avaliacao das metas.
+    fracao = Decimal(str(float(vaz) / float(m["rate_rps"])))
+    return m, p95, p99, erro, disp, fracao
 
 
 def derivar(base: Path, ids: list[str]):
     if len(ids) != 3 or len(set(ids)) != 3:
         raise ValueError("selecione exatamente tres run_id distintos")
     pilotos = [ler_piloto(base, rid) for rid in ids]
-    if {m["repetition"] for m, _, _ in pilotos} != {"r01", "r02", "r03"}:
+    if {p[0]["repetition"] for p in pilotos} != {"r01", "r02", "r03"}:
         raise ValueError("selecione uma execucao de cada repeticao r01, r02 e r03")
     ref = pilotos[0][0]
-    for m, _, _ in pilotos[1:]:
+    for m, *_ in pilotos[1:]:
         dif = [k for k in COMPATIVEIS if m[k] != ref[k]]
         if dif:
             raise ValueError(f"{m['run_id']}: parametros divergentes: {', '.join(dif)}")
-    med95 = statistics.median([p95 for _, p95, _ in pilotos])
-    med99 = statistics.median([p99 for _, _, p99 in pilotos])
-    def arredondar(v):
-        return int((2 * v / 25).to_integral_value(rounding=ROUND_CEILING) * 25)
-    return pilotos, med95, med99, arredondar(med95), arredondar(med99)
+    med95 = statistics.median([p[1] for p in pilotos])
+    med99 = statistics.median([p[2] for p in pilotos])
+    metas = {
+        "SLO_P95_MS": max(p[1] for p in pilotos),
+        "SLO_P99_MS": max(p[2] for p in pilotos),
+        "SLO_ERRO_MAX_PCT": max(p[3] for p in pilotos),
+        "SLO_SONDA_MIN_PCT": min(p[4] for p in pilotos),
+        "SLO_VAZAO_MIN_FRACAO": min(p[5] for p in pilotos),
+    }
+    return pilotos, med95, med99, metas
 
 
 def main() -> int:
@@ -136,17 +150,19 @@ def main() -> int:
     ap.add_argument("--common", default=pr.COMMON)
     a = ap.parse_args()
     try:
-        pilotos, med95, med99, m95, m99 = derivar(Path(a.pasta), a.pilotos)
-        for m, p95, p99 in pilotos:
-            print(f"  {m['run_id']}: P95={p95} ms P99={p99} ms")
+        pilotos, med95, med99, metas = derivar(Path(a.pasta), a.pilotos)
+        for m, p95, p99, erro, disp, fracao in pilotos:
+            print(f"  {m['run_id']}: P95={p95} ms P99={p99} ms "
+                  f"erro={erro}% disponibilidade={disp}% vazao/oferta={fracao}")
         print(f"\nmediana P95={med95} ms; mediana P99={med99} ms")
-        print(f"SLO_P95_MS={m95}\nSLO_P99_MS={m99}")
+        for chave, valor in metas.items():
+            print(f"{chave}={valor:f}")
         if not a.gravar:
             print("Nada foi gravado. Revise os pilotos antes de repetir com --gravar.")
             return 0
         versao = pr.ler_env(a.common).get("PROTOCOL_VERSION", "")
         if not versao.endswith("-rascunho") or any(
-                m["protocol_version"] != versao for m, _, _ in pilotos):
+                m["protocol_version"] != versao for m, *_ in pilotos):
             print("RECUSADO: protocolo ausente, congelado ou divergente dos pilotos.", file=sys.stderr)
             return 3
         atual = pr.linha_protocolo(a.protocolo, "Metas (SLO)")
@@ -154,15 +170,19 @@ def main() -> int:
             raise ValueError("slo.env ou linha Metas (SLO) do protocolo ausente/incompleta")
         if Path(a.slo).resolve() == Path(a.protocolo).resolve():
             raise ValueError("arquivos de destino devem ser distintos")
-        resto = atual.split("regra:", 1)[1]
-        ids = ", ".join(m["run_id"] for m, _, _ in pilotos)
-        linha = (f"P95 <= {m95} ms; P99 <= {m99} ms (medianas dos 3 pilotos C0: "
-                 f"P95 {med95} ms e P99 {med99} ms; run_id: {ids}; regra:{resto}")
-        if not pr.confirmar(f"Gravar P95 <= {m95} ms e P99 <= {m99} ms?", a.sim):
+        ids = ", ".join(m["run_id"] for m, *_ in pilotos)
+        linha = (f"P95 <= {metas['SLO_P95_MS']:f} ms; "
+                 f"P99 <= {metas['SLO_P99_MS']:f} ms; "
+                 f"erro <= {metas['SLO_ERRO_MAX_PCT']:f}%; "
+                 f"disponibilidade >= {metas['SLO_SONDA_MIN_PCT']:f}%; "
+                 f"vazao/oferta >= {metas['SLO_VAZAO_MIN_FRACAO']:f} (fracao); "
+                 f"run_id: {ids}; regra: limite menos favoravel dos tres pilotos C0 validos; "
+                 "fase util (C0, C2, C3) e fase durante (C4-C7)")
+        if not pr.confirmar("Gravar as cinco metas empiricas?", a.sim):
             print("Nada foi gravado.")
             return 0
-        pr.gravar_env(a.slo, "SLO_P95_MS", str(m95))
-        pr.gravar_env(a.slo, "SLO_P99_MS", str(m99))
+        for chave, valor in metas.items():
+            pr.gravar_env(a.slo, chave, f"{valor:f}")
         pr.definir_linha_protocolo(a.protocolo, "Metas (SLO)", linha)
         print(f"Gravado: {a.slo} e Metas (SLO) de {a.protocolo}")
         return 0

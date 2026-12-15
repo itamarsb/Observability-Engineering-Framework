@@ -173,13 +173,18 @@ class PipelineSintetico(unittest.TestCase):
 
     def test_tabelas_com_metas(self):
         slo = self.base / "slo.env"
-        slo.write_text("SLO_P95_MS=75\nSLO_P99_MS=100\n", encoding="utf-8")
+        slo.write_text("SLO_P95_MS=75.125\nSLO_P99_MS=100.5\nSLO_ERRO_MAX_PCT=0\nSLO_SONDA_MIN_PCT=100\nSLO_VAZAO_MIN_FRACAO=0.96875\n", encoding="utf-8")
         saida = self.base / "tab"
         p = py(ROOT / "scripts/tabelas_artigo.py", "--resumo", self.resumo, "--runs", self.r["campanha"],
                "--slo", slo, "--saida", saida)
         self.assertEqual(p.returncode, 0, p.stderr)
         with open(saida / "SINTETICO_quadro3-sli-slo.csv", encoding="utf-8") as fh:
-            q = {li[0]: li[2] for li in csv.reader(fh)}
+            linhas = list(csv.reader(fh))
+        q = {li[0]: li[2] for li in linhas}
+        metas = {li[0]: li[1] for li in linhas}
+        self.assertEqual(metas["Erro composto"], "≤ 0%")
+        self.assertEqual(metas["P95 cliente"], "≤ 75,125 ms")
+        self.assertEqual(metas["Vazão / demanda"], "≥ 0,96875 (fração)")
         self.assertTrue(q["Conjunto dos critérios"].endswith("/18"))
         a2 = ler_csv(saida / "SINTETICO_apendiceA2-auditoria.csv")
         self.assertEqual(len(a2), 19)  # inclui a execucao invalida
@@ -274,7 +279,7 @@ class PipelineSintetico(unittest.TestCase):
         d = self.base / "resultados"
         slo = d / "slo.env"
         d.mkdir()
-        slo.write_text("SLO_P95_MS=75\nSLO_P99_MS=100\n", encoding="utf-8")
+        slo.write_text("SLO_P95_MS=75\nSLO_P99_MS=100\nSLO_ERRO_MAX_PCT=1\nSLO_SONDA_MIN_PCT=99\nSLO_VAZAO_MIN_FRACAO=0.95\n", encoding="utf-8")
         p = py(ROOT / "scripts/gerar_resultados.py", "--sintetico", "--runs", self.r["campanha"], "--rampa", self.r["rampa"],
                "--processados", d / "processed", "--figuras", d / "charts", "--slo", slo,
                "--copiar-para", d / "windows")

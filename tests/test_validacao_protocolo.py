@@ -26,13 +26,16 @@ class ValidacaoProtocolo(unittest.TestCase):
     def ready(self):
         self.env("common.env", "PROTOCOL_VERSION", "v1")
         self.env("campaign.env", "TEMP_MAX_C", 75)
-        self.env("slo.env", "SLO_P95_MS", 75)
-        self.env("slo.env", "SLO_P99_MS", 100)
+        self.env("slo.env", "SLO_P95_MS", 14.125)
+        self.env("slo.env", "SLO_P99_MS", 27.75)
+        self.env("slo.env", "SLO_ERRO_MAX_PCT", 0)
+        self.env("slo.env", "SLO_SONDA_MIN_PCT", 100)
+        self.env("slo.env", "SLO_VAZAO_MIN_FRACAO", 0.96875)
         self.p.write_text(self.p.read_text().replace("____", "TESTE"), encoding="utf-8")
         for field, value in {
             "Demandas": "C0 = R0 = 16 RPS; C2 = 35 RPS; C3 = 60 RPS; C4-C7 = R0",
             "Perturbacoes": "C4: --cpu-load 90; C5: --vm-bytes 4G MemoryMax 5G; C6: netem delay 100 ms",
-            "Metas (SLO)": "P95 <= 75 ms; P99 <= 100 ms; run_id: C0-r01-20261120T120001Z, C0-r02-20261120T120002Z, C0-r03-20261120T120003Z",
+            "Metas (SLO)": "P95 <= 14.125 ms; P99 <= 27.75 ms; erro <= 0%; disponibilidade >= 100%; vazao/oferta >= 0.96875 (fracao); run_id: C0-r01-20261120T120001Z, C0-r02-20261120T120002Z, C0-r03-20261120T120003Z",
             "Seguranca": "MemAvailable >= 2 GiB; disco livre >= 20 GiB; temperatura < 75 C; abortar e registrar",
         }.items():
             pr.definir_linha_protocolo(self.p, field, value)
@@ -72,6 +75,9 @@ class ValidacaoProtocolo(unittest.TestCase):
             ("C6.env", "INTERVENTION_ARGS", '"200"'),
             ("campaign.env", "TEMP_MAX_C", 80),
             ("slo.env", "SLO_P99_MS", 125),
+            ("slo.env", "SLO_ERRO_MAX_PCT", 1),
+            ("slo.env", "SLO_SONDA_MIN_PCT", 99),
+            ("slo.env", "SLO_VAZAO_MIN_FRACAO", 0.95),
             ("slo.env", "SLO_COBERTURA_PCT", 99),
         ):
             with self.subTest(file=file, key=key):

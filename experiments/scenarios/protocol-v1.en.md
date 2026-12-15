@@ -19,7 +19,7 @@ document the reason, and repeat the affected scenarios. Do not change targets af
 | Probe | /work every 5 s; 2 s timeout; success = 200 + digest; minimum coverage 100% |
 | Analysis | nearest-rank method; latency SLI population = correct responses; composite error rate; Delta P95; recovery (30 s / 1.2x / 60 s) |
 | Validity | criteria applied by scripts/revisar_execucoes.py using the limits in validade.env. Load: k6 exit code 0, dropped_iterations = 0, and load generator CPU <= 85%; probe: 100% coverage; telemetry: export without errors, CPU and memory time series containing samples, no containers restarted or marked OOMKilled; intervention (C4-C7): start and end recorded by the server and exit code 0; integrity: checksums.sha256 verified. Technical failure = INVALIDA (invalid); dropped > 0 or load generator CPU above the limit = inconclusive (operator decision recorded in notes.md) |
-| Targets (SLO) | P95 <= ____ ms; P99 <= ____ ms (rule: 2x C0 pilot, multiple of 25 ms); error rate <= 1%; availability >= 99%; successful throughput >= 95% of offered throughput; applied to the measurement phase (C0, C2, C3) and the during phase (C4-C7) |
+| Targets (SLO) | P95 <= ____ ms; P99 <= ____ ms; error rate <= ____%; sampled availability >= ____%; successful throughput/offered rate >= ____ (ratio); run_id: ____; rule: least favorable observed limit of three valid C0 pilots (max P95, P99 and error; min availability and throughput ratio); measurement phase (C0, C2, C3) and during phase (C4-C7) |
 | Order | block 1: C0 C2 C3 C4 C5 C6; block 2: C2 C4 C6 C3 C0 C5; block 3: C5 C3 C6 C0 C2 C4; interval >= 2 min + 60 s stable (campaign.env) |
 | Safety | MemAvailable >= 2 GiB; free disk space >= 20 GiB; temperature < ____ C; abort and record |
 
