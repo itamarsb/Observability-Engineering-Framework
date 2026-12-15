@@ -174,10 +174,14 @@ O cálculo é determinístico: o digest esperado é calculado fora do servidor (
 
 As metas são registradas em [`experiments/scenarios/protocol-v1.md`](experiments/scenarios/protocol-v1.md) **antes** da campanha e não são alteradas depois que os resultados são conhecidos:
 
-- taxa de erro composta ≤ 1%;
-- disponibilidade amostrada ≥ 99% em cada janela de medição;
-- vazão com sucesso ≥ 95% da taxa oferecida;
-- latência P95 e P99 derivadas do piloto do cenário C0 (regra proposta: o dobro do valor medido no piloto, arredondado para cima até o múltiplo de 25 ms seguinte).
+As cinco metas são derivadas de três pilotos C0 reais, válidos e comparáveis, considerando a fase útil:
+
+- latência P95 e P99: maior valor observado de cada percentil;
+- taxa de erro composta: maior valor observado;
+- disponibilidade amostrada: menor valor observado;
+- fração da vazão com sucesso em relação à taxa oferecida: menor valor observado.
+
+A cobertura integral da sonda permanece um critério de validade da medição. Os limites são referências experimentais empíricas, não garantias de produção nem intervalos de confiança.
 
 O uso de CPU e de memória é tratado como métrica de recurso, que ajuda a explicar os resultados, e não como SLO. Os percentis calculados no servidor a partir dos histogramas do Prometheus são estimativas; a fonte principal de latência é o cliente.
 

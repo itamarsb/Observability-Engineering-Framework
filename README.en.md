@@ -174,10 +174,14 @@ The computation is deterministic: the expected digest is calculated outside the 
 
 Targets are recorded in [the authoritative protocol (`experiments/scenarios/protocol-v1.md`)](experiments/scenarios/protocol-v1.md) ([English reference translation](experiments/scenarios/protocol-v1.en.md)) **before** the campaign and are not changed after the results are known:
 
-- composite error rate ≤ 1%;
-- sampled availability ≥ 99% in each measurement window;
-- successful throughput ≥ 95% of the offered arrival rate;
-- P95 and P99 latency targets derived from the C0 pilot (proposed rule: twice the value measured during the pilot, rounded up to the next multiple of 25 ms).
+All five targets are derived from three real, valid and comparable C0 pilot runs, using the measurement phase:
+
+- P95 and P99 latency: highest observed value of each percentile;
+- composite error rate: highest observed value;
+- sampled availability: lowest observed value;
+- ratio of successful throughput to offered arrival rate: lowest observed value.
+
+Full probe coverage remains a measurement validity criterion. These limits are empirical experimental references, not production guarantees or confidence intervals.
 
 CPU and memory utilization are treated as resource metrics that help explain the results, rather than as SLOs. Server-side percentiles calculated from Prometheus histograms are estimates; the client is the primary source of latency measurements.
 
