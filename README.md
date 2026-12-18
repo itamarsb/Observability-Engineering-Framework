@@ -25,28 +25,15 @@ O objetivo é projetar, implementar e avaliar um ambiente de observabilidade con
 
 O sistema observado é uma API desenvolvida em FastAPI e publicada por meio do NGINX. Métricas, logs e traces são produzidos com OpenTelemetry e tratados pelo OpenTelemetry Collector, Prometheus, Loki, Tempo e Grafana. Todos os serviços são executados com Docker Compose em um único servidor de laboratório. Um notebook separado gera a carga com o k6 e mede o serviço externamente.
 
-> Este repositório está em desenvolvimento. Itens marcados como *pendentes* ou *planejados* ainda não estão operacionais e nenhum resultado experimental foi publicado até o momento.
+> **[Resultados e apêndices do TCC](results/tcc2-v1/)** · [Protocolo v1](experiments/scenarios/protocol-v1.md) · [API](app/) · [Testes k6](experiments/k6/) · [Scripts de análise](scripts/)
+>
+> [A.1 Execuções](results/tcc2-v1/tabelas/apendiceA1-execucoes.csv) · [A.2 Auditoria](results/tcc2-v1/tabelas/apendiceA2-auditoria.csv) · [A.3 SLIs × SLOs](results/tcc2-v1/tabelas/apendiceA3-sli-slo.csv)
 
 ---
 
 ## Situação atual
 
-*Última atualização: 16/10/2026.*
-
-| Item | Situação |
-|:---:|:---:|
-| Ubuntu Server 26.04 LTS instalado no servidor do laboratório | Concluído |
-| Rede Wi-Fi, IP fixo e acesso SSH | Concluído |
-| Atualizações do sistema | Concluído |
-| Rede cabeada dedicada entre o notebook e o servidor | Em andamento |
-| Docker Engine e Docker Compose no servidor | Pendente |
-| Aplicação, NGINX e stack de observabilidade (código e configuração) | Versionado; validação no servidor pendente |
-| Fontes de dados e painéis do Grafana (provisionados como código) | Versionado; validação no servidor pendente |
-| Cargas do k6 e scripts de perturbação | Versionado; pilotos pendentes |
-| Scripts de orquestração, exportação e análise | Versionado; pilotos pendentes |
-| Pilotos e congelamento do protocolo | Planejado |
-| Campanha experimental | Planejado |
-| Análise e documentação final | Planejado |
+18 de dezembro de 2026 · **12 execuções válidas** em quatro cenários, com três repetições por cenário. A auditoria identificou 114 pares de logs e traces distribuídos pelas 12 execuções. A revisão da aplicação é `ae90e5b` e a do protocolo na bancada é `8836691`. O [protocolo publicado](https://github.com/itamarsb/Observability-Engineering-Framework/commit/212f58cb34cd83dec4b10f08522c5812adf95590) tem a mesma árvore Git.
 
 ---
 
@@ -191,7 +178,7 @@ São metas experimentais para um ambiente de laboratório, e não garantias de p
 
 ## Desenho experimental
 
-Os cenários experimentais são identificados de C0 a C7 (o C1, de baixa carga, foi retirado do escopo). A mesma numeração é usada nos arquivos de parâmetros ([`experiments/scenarios/`](experiments/scenarios/)), nos identificadores das execuções e nas tabelas de resultados.
+A tabela apresenta o desenho original. A campanha selada incluiu C0 (4 RPS), C2 (9 RPS), C3 (15 RPS) e C6 (4 RPS com atraso de 100 ms por 180 s via NetEm). C4 e C5 ficaram restritos aos pilotos. C1 e C7 ficaram fora da campanha.
 
 | ID | Cenário | Demanda | Perturbação |
 |:---:|:---:|:---:|:---:|
@@ -286,12 +273,12 @@ python3 scripts/calibrar_taxas.py --aplicar      # taxas dos cenários a partir 
 # Defina C0_R01/C0_R02/C0_R03 com os IDs completos dos pilotos C0 validos.
 python3 scripts/derive_slo.py runs/pilot --pilotos "$C0_R01" "$C0_R02" "$C0_R03"
 # Repita o comando com --gravar apos conferir a previa.
-python3 scripts/run_campaign.py                  # 3 blocos × 6 cenários, retomável
+python3 scripts/run_campaign.py --cenarios C0,C2,C3,C6
 python3 scripts/revisar_execucoes.py --aplicar   # classificação pelos critérios do protocolo
 python3 scripts/gerar_resultados.py              # figuras e tabelas do artigo
 ```
 
-> Os procedimentos acima estão em validação no servidor do laboratório e podem ser ajustados durante os pilotos.
+> Preserve os arquivos selados. Para recalibrar, use uma cópia separada e uma nova versão do protocolo.
 
 ---
 
@@ -341,26 +328,16 @@ Observability-Engineering-Framework/
 - [x] Versionar a aplicação, a stack em Docker Compose, as configurações, as cargas e os scripts de análise.
 - [x] Alinhar a documentação ao desenho com Docker Compose.
 
-### Etapas de implementação e avaliação
-
-- [ ] **Etapa 0** — Verificação de acesso, inventário do servidor e do notebook, backup.
-- [ ] **Etapa 1** — Rede cabeada dedicada, relógio em UTC com chrony, Docker Engine e Compose.
-- [ ] **Etapa 2** — Mesmo commit no servidor e no gerador de carga; `.env` local.
-- [ ] **Etapa 3** — API atrás do NGINX; testes funcionais; lock das dependências.
-- [ ] **Etapa 4A** — Instrumentação comprovada com o exporter de depuração do Collector.
-- [ ] **Etapa 4B** — Prometheus, Loki, Tempo e Grafana integrados; prova de correlação entre log e trace.
-- [ ] **Etapa 5** — Painéis, consultas e exportação de dados conferidos.
-- [ ] **Etapa 6** — Pilotos: rampa de capacidade, calibração das cargas, metas e limites seguros das perturbações.
-- [ ] **Etapa 7** — Congelamento do protocolo v1 (commit e tag `protocolo-v1`).
-- [ ] **Etapa 8** — Campanha: cenários C0 e C2 a C6 (e C7, se mantido), três repetições cada.
-- [ ] **Etapa 9** — Análise: SLIs em relação aos SLOs, tabelas, figuras e investigação.
-- [ ] **Etapa 10** — Índice de evidências, figuras finais e tag de versão.
+- [x] Validar a rede dedicada, a API e a coleta de telemetria.
+- [x] Calibrar as cargas e as metas e congelar o protocolo v1.
+- [x] Executar três blocos de quatro cenários e auditar as 12 execuções.
+- [x] Publicar dados consolidados, figuras e apêndices.
 
 ---
 
 ## Resultados
 
-Nenhum resultado experimental foi publicado até o momento. A organização dos dados das execuções, dos resumos e das evidências está descrita em [`results/README.md`](results/README.md).
+[Resultados, figuras e apêndices](results/tcc2-v1/) · [Organização dos dados](results/README.md). Apenas C0-r01 atingiu as cinco metas simultaneamente. Em C6, a mediana do P95 do cliente passou de 59,292 ms antes da intervenção para 247,705 ms durante o atraso de rede, com disponibilidade de 100% na sonda.
 
 ---
 
@@ -376,7 +353,7 @@ Nenhum resultado experimental foi publicado até o momento. A organização dos 
 
 ## Notas de segurança
 
-- O NGINX é a única porta HTTP de aplicação publicada intencionalmente na rede dedicada. **Exceção a validar:** o Node Exporter usa `network_mode: host` e pode escutar na porta `9100` em interfaces físicas. Verifique firewall/escuta antes de utilizar redes externas. As interfaces Grafana, Prometheus, Loki e Tempo ficam restritas a `127.0.0.1` e são acessadas por túnel SSH.
+- O NGINX é a única porta HTTP de aplicação publicada intencionalmente na rede dedicada. Na bancada, o Node Exporter escutou em `172.17.0.1:9100` conforme o [override](compose.override.yaml). As interfaces Grafana, Prometheus, Loki e Tempo ficam restritas a `127.0.0.1` e são acessadas por túnel SSH.
 - O arquivo `.env`, chaves, dados brutos das execuções e volumes de telemetria não são versionados.
 - Logs e atributos de spans não contêm dados pessoais ou sensíveis.
 

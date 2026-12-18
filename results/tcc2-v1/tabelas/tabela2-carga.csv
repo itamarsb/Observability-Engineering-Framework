@@ -1,0 +1,4 @@
+cenario,n,oferta_rps,p95_ms_mediana,p95_ms_min,p95_ms_max,p99_ms_mediana,p99_ms_min,p99_ms_max,erro_pct_mediana,erro_pct_min,erro_pct_max,vazao_rps_mediana,vazao_rps_min,vazao_rps_max,dropped_soma
+C0,3,4.0,57.834,47.864,63.988,89.527,53.304,89.619,0.0,0.0,0.0,4.0,4.0,4.0,0
+C2,3,9.0,49.686,48.43,51.764,87.55,73.512,91.356,0.0,0.0,0.0,9.0,9.0,9.0,0
+C3,3,15.0,50.915,50.478,51.873,108.652,73.606,108.901,0.0,0.0,0.0,15.0,15.0,15.006,0

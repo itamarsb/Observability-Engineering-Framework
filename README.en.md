@@ -25,28 +25,15 @@ The objective is to design, implement, and evaluate an observability environment
 
 The system under observation is an API developed with FastAPI and exposed through NGINX. Metrics, logs, and traces are produced with OpenTelemetry and handled by the OpenTelemetry Collector, Prometheus, Loki, Tempo, and Grafana. All services run with Docker Compose on a single laboratory server. A separate laptop generates workloads with k6 and measures the service externally.
 
-> This repository is under development. Items marked as *pending* or *planned* are not yet operational, and no experimental results have been published to date.
+> **[Capstone results and appendices](results/tcc2-v1/)** · [Protocol v1](experiments/scenarios/protocol-v1.md) · [API](app/) · [k6 tests](experiments/k6/) · [Analysis scripts](scripts/)
+>
+> [A.1 Runs](results/tcc2-v1/tabelas/apendiceA1-execucoes.csv) · [A.2 Audit](results/tcc2-v1/tabelas/apendiceA2-auditoria.csv) · [A.3 SLIs × SLOs](results/tcc2-v1/tabelas/apendiceA3-sli-slo.csv)
 
 ---
 
 ## Current Status
 
-*Last updated: October 16, 2026.*
-
-| Item | Status |
-|:---:|:---:|
-| Ubuntu Server 26.04 LTS installed on the laboratory server | Completed |
-| Wi-Fi network, static IP address, and SSH access | Completed |
-| System updates | Completed |
-| Dedicated wired network between the laptop and server | In progress |
-| Docker Engine and Docker Compose on the server | Pending |
-| Application, NGINX, and observability stack (code and configuration) | Version-controlled; server validation pending |
-| Grafana data sources and dashboards (provisioned as code) | Version-controlled; server validation pending |
-| k6 workloads and perturbation scripts | Version-controlled; pilot runs pending |
-| Orchestration, export, and analysis scripts | Version-controlled; pilot runs pending |
-| Pilot runs and protocol freeze | Planned |
-| Experimental campaign | Planned |
-| Analysis and final documentation | Planned |
+18 December 2026 · **12 valid runs** across four scenarios, with three repetitions each. The audit identified 114 log–trace pairs across all 12 runs. Application revision `ae90e5b`. Lab revision `8836691` and [published protocol](https://github.com/itamarsb/Observability-Engineering-Framework/commit/212f58cb34cd83dec4b10f08522c5812adf95590) have identical Git trees.
 
 ---
 
@@ -191,7 +178,7 @@ These are experimental targets for a laboratory environment, not production guar
 
 ## Experimental Design
 
-Experimental scenarios are identified as C0 through C7 (C1, the low-load scenario, was removed from the scope). The same numbering is used in parameter files ([`experiments/scenarios/`](experiments/scenarios/)), run identifiers, and result tables.
+The table lists the original design. The sealed campaign included C0 (4 RPS), C2 (9 RPS), C3 (15 RPS) and C6 (4 RPS with a 100 ms NetEm delay for 180 s). C4 and C5 were limited to pilots. C1 and C7 were excluded.
 
 | ID | Scenario | Offered Load | Perturbation |
 |:---:|:---:|:---:|:---:|
@@ -286,12 +273,12 @@ python3 scripts/calibrar_taxas.py --aplicar      # scenario arrival rates based 
 # Set C0_R01/C0_R02/C0_R03 to the full IDs of the valid C0 pilots.
 python3 scripts/derive_slo.py runs/pilot --pilotos "$C0_R01" "$C0_R02" "$C0_R03"
 # Repeat with --gravar after reviewing the preview.
-python3 scripts/run_campaign.py                  # 3 blocks × 6 scenarios, resumable
+python3 scripts/run_campaign.py --cenarios C0,C2,C3,C6
 python3 scripts/revisar_execucoes.py --aplicar   # classification against protocol criteria
 python3 scripts/gerar_resultados.py              # figures and tables for the paper
 ```
 
-> The procedures above are undergoing validation on the laboratory server and may be adjusted during the pilot runs.
+> Preserve the sealed files. Use a separate copy and a new protocol version for any recalibration.
 
 ---
 
@@ -343,26 +330,16 @@ Observability-Engineering-Framework/
 - [x] Place the application, Docker Compose stack, configurations, workloads, and analysis scripts under version control.
 - [x] Align the documentation with the Docker Compose design.
 
-### Implementation and Evaluation Stages
-
-- [ ] **Stage 0** — Access verification, server and laptop inventory, backup.
-- [ ] **Stage 1** — Dedicated wired network, UTC clock with chrony, Docker Engine and Compose.
-- [ ] **Stage 2** — Same commit on the server and load generator; local `.env` file.
-- [ ] **Stage 3** — API behind NGINX; functional tests; dependency lock file.
-- [ ] **Stage 4A** — Instrumentation verified using the Collector debug exporter.
-- [ ] **Stage 4B** — Prometheus, Loki, Tempo, and Grafana integrated; log-to-trace correlation verified.
-- [ ] **Stage 5** — Dashboards, queries, and data export verified.
-- [ ] **Stage 6** — Pilot runs: capacity ramp, workload calibration, targets, and safe perturbation limits.
-- [ ] **Stage 7** — Freeze protocol v1 (commit and `protocolo-v1` tag).
-- [ ] **Stage 8** — Campaign: scenarios C0 and C2 through C6 (and C7, if retained), three repetitions each.
-- [ ] **Stage 9** — Analysis: SLIs against SLOs, tables, figures, and investigation.
-- [ ] **Stage 10** — Evidence index, final figures, and release tag.
+- [x] Validate the wired testbed, API and telemetry pipeline.
+- [x] Calibrate the workload and service objectives and freeze protocol v1.
+- [x] Run three blocks of four scenarios and audit all 12 runs.
+- [x] Publish consolidated data, figures and appendices.
 
 ---
 
 ## Results
 
-No experimental results have been published to date. The organization of run data, summaries, and evidence is described in [`results/README.en.md`](results/README.en.md).
+[Results, figures and appendices](results/tcc2-v1/) · [Data organization](results/README.en.md). Only C0-r01 met all five targets. During C6, the median client P95 rose from 59.292 ms to 247.705 ms while probe availability remained at 100%.
 
 ---
 
@@ -378,7 +355,7 @@ No experimental results have been published to date. The organization of run dat
 
 ## Security Notes
 
-- NGINX is the only application HTTP port intentionally exposed on the dedicated network. **Exception to verify:** Node Exporter uses `network_mode: host` and may listen on port `9100` on physical interfaces. Verify firewall and listening settings before using external networks. The Grafana, Prometheus, Loki, and Tempo interfaces are restricted to `127.0.0.1` and accessed through an SSH tunnel.
+- NGINX is the only application HTTP port intentionally exposed on the dedicated network. The lab [override](compose.override.yaml) bound Node Exporter to `172.17.0.1:9100`. The Grafana, Prometheus, Loki, and Tempo interfaces are restricted to `127.0.0.1` and accessed through an SSH tunnel.
 - The `.env` file, keys, raw run data, and telemetry volumes are not committed to version control.
 - Logs and span attributes do not contain personal or sensitive data.
 

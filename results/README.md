@@ -2,7 +2,7 @@
 
 **Idioma:** **Português (Brasil)** | [English (US)](README.en.md)
 
-Nenhum resultado experimental foi publicado até o momento. Os pilotos servem apenas para calibrar parâmetros e não são apresentados como resultados.
+[Dados, figuras e apêndices da campanha](tcc2-v1/) abrangem 12 execuções válidas em três blocos. Os pilotos permanecem separados.
 
 ## Organização dos dados
 
@@ -25,9 +25,9 @@ scripts/run_scenario.sh C0 r01 pilot                  # pilotos C0 (r01, r02, r0
 # Defina C0_R01/C0_R02/C0_R03 com os nomes das pastas selecionadas antes.
 python3 scripts/derive_slo.py runs/pilot --pilotos "$C0_R01" "$C0_R02" "$C0_R03" # previa; repetir com --gravar apos revisar
 
-# Etapa 8 — campanha (3 blocos × 6 cenários = 18 execuções)
-python3 scripts/run_campaign.py --dry-run             # plano, duração estimada e verificação do servidor
-python3 scripts/run_campaign.py                       # executa (ou retoma)
+# Etapa 8 — 3 blocos × 4 cenários = 12 execuções
+python3 scripts/run_campaign.py --cenarios C0,C2,C3,C6 --dry-run             # plano, duração estimada e verificação do servidor
+python3 scripts/run_campaign.py --cenarios C0,C2,C3,C6                       # executa (ou retoma)
 
 # Etapa 9 — revisão e resultados
 python3 scripts/revisar_execucoes.py                  # propõe VALIDA / INVALIDA / INCONCLUSIVA
@@ -45,7 +45,7 @@ Defina `C0_R01`, `C0_R02` e `C0_R03` com os nomes exatos das pastas dos três pi
 
 **Revisão.** O `revisar_execucoes.py` aplica os critérios da linha *Validade* do protocolo, com os limites de [`validade.env`](../experiments/scenarios/validade.env): carga (k6, `dropped_iterations`, CPU do gerador), sonda (cobertura), telemetria (exportação, séries, reinícios e OOM), intervenção (eventos e código de retorno) e integridade (`checksums.sha256`). Falha técnica resulta em `INVALIDA`; casos que exigem julgamento (por exemplo, `dropped_iterations > 0`) ficam `INCONCLUSIVA`, continuam `PENDENTE` e recebem os motivos no `notes.md` para a decisão do operador. Cada revisão grava um relatório em `runs/campaign-logs/`.
 
-**Resultados.** O `gerar_resultados.py` exige três execuções válidas (r01–r03) para cada um dos seis cenários previstos (18; 21 apenas se C7 estiver habilitado no protocolo selado), ausência de classificações pendentes, configuração selada e commits compatíveis, checksums dos dados brutos, fases completas e cobertura integral da sonda. A rampa é selecionada pelo ID registrado em `protocol-v1.md`, nunca por ser a mais recente. Cada chamada cria uma nova pasta `results/pacote-<UTC>/` com `processed/`, `charts/` e relatório; destinos explícitos e de cópia para Windows devem estar vazios ou ser novos. Falha na validação inicial não gera resultados; falha posterior deixa arquivos locais parciais, sem relatório de sucesso ou cópia para Windows. Indicadores obrigatórios indefinidos bloqueiam a geração para revisão metodológica, sem imputação. Apenas o pacote completo aprovado destina-se ao artigo; scripts individuais servem para inspeção, sem certificar a completude da campanha. Use `--sintetico --rampa <rampa-sintetica>` exclusivamente em testes offline; relatórios e pacotes padrão sintéticos são explicitamente marcados.
+**Resultados.** O `gerar_resultados.py` exige três execuções válidas (r01–r03) para cada um dos quatro cenários do protocolo v1 (12 execuções), ausência de classificações pendentes, configuração selada e commits compatíveis, checksums dos dados brutos, fases completas e cobertura integral da sonda. A rampa é selecionada pelo ID registrado em `protocol-v1.md`, nunca por ser a mais recente. Cada chamada cria uma nova pasta `results/pacote-<UTC>/` com `processed/`, `charts/` e relatório; destinos explícitos e de cópia para Windows devem estar vazios ou ser novos. Falha na validação inicial não gera resultados; falha posterior deixa arquivos locais parciais, sem relatório de sucesso ou cópia para Windows. Indicadores obrigatórios indefinidos bloqueiam a geração para revisão metodológica, sem imputação. Apenas o pacote completo aprovado destina-se ao artigo; scripts individuais servem para inspeção, sem certificar a completude da campanha. Use `--sintetico --rampa <rampa-sintetica>` exclusivamente em testes offline; relatórios e pacotes padrão sintéticos são explicitamente marcados.
 
 **Evidências.** Consulte o [roteiro de coleta e correlação](../docs/runbooks/evidencias.md). O pacote definitivo exige um par Loki/Tempo confirmado por execução e inclui auditoria consolidada; métricas são agregados alinhados no tempo. Capture manualmente apenas as imagens ilustrativas do Grafana e registre-as no índice de evidências.
 

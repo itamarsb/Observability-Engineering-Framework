@@ -1,0 +1,2 @@
+cenario,intervencao,n,p95_antes_mediana,p95_antes_min,p95_antes_max,p95_durante_mediana,p95_durante_min,p95_durante_max,p95_depois_mediana,p95_depois_min,p95_depois_max,indicio
+C6,net,3,59.292,56.861,62.947,247.705,247.23,249.056,72.049,59.036,80.185,"P95 interno: 54,4 → 43,2 ms; upstream NGINX P95: 57,0 → 145,0 ms"

@@ -1,0 +1,5207 @@
+{
+  "dados_sinteticos": false,
+  "runs": [
+    {
+      "script": "auditar_evidencias/1.0",
+      "run_id": "C0-r01-20261218T175726Z",
+      "dados_sinteticos": false,
+      "status": "CORRELACAO_CONFIRMADA",
+      "limites": "Amostras de consulta Prometheus nao provam completude dos scrapes; correlacao por trace_id somente entre log e trace.",
+      "clock_offset_s": 0.0454,
+      "windows_server_epoch": [
+        [
+          "util",
+          1797616712.7284,
+          1797616892.7284
+        ]
+      ],
+      "metrics": {
+        "cpu_host_pct": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797616712.729,
+              "last_epoch": 1797616887.729,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "mem_available_bytes": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797616712.729,
+              "last_epoch": 1797616887.729,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "rps_work": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797616712.729,
+              "last_epoch": 1797616887.729,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p95_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797616712.729,
+              "last_epoch": 1797616887.729,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p99_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797616712.729,
+              "last_epoch": 1797616887.729,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "up": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797616712.729,
+              "last_epoch": 1797616887.729,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797616712.729,
+              "last_epoch": 1797616887.729,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797616712.729,
+              "last_epoch": 1797616887.729,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 36,
+              "first_epoch": 1797616712.729,
+              "last_epoch": 1797616887.729,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 36,
+              "first_epoch": 1797616712.729,
+              "last_epoch": 1797616887.729,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 36,
+              "first_epoch": 1797616712.729,
+              "last_epoch": 1797616887.729,
+              "max_gap_s": 5.0
+            }
+          ]
+        }
+      },
+      "loki_request_completed": 719,
+      "loki_trace_ids": 719,
+      "pairs": [
+        {
+          "trace_id": "0200bb8ae53fa78b49e0533172ad08d9",
+          "ts_ns": 1797616718437034132,
+          "run_id": "C0-r01-20261218T175726Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.271",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r01-20261218T175726Z",
+          "trace_file": "server/traces/0200bb8ae53fa78b49e0533172ad08d9.json"
+        },
+        {
+          "trace_id": "027cdd5e5013f7cd4576358891dc4543",
+          "ts_ns": 1797616724451559734,
+          "run_id": "C0-r01-20261218T175726Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.655",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r01-20261218T175726Z",
+          "trace_file": "server/traces/027cdd5e5013f7cd4576358891dc4543.json"
+        },
+        {
+          "trace_id": "26a12e206daf307a3ee8e098c12cc03a",
+          "ts_ns": 1797616772721411335,
+          "run_id": "C0-r01-20261218T175726Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.753",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r01-20261218T175726Z",
+          "trace_file": "server/traces/26a12e206daf307a3ee8e098c12cc03a.json"
+        }
+      ],
+      "issues": [],
+      "inputs": [
+        {
+          "path": "manifest.json",
+          "sha256": "d57f14cf3b2a138323a8575f014d5f0be549f7cc66a0ed14804bf29e744eb17f"
+        },
+        {
+          "path": "analysis/phases.csv",
+          "sha256": "e1b7f7a08979aa595ba6be26e47734e0f8d42452af266f625ef2373f2c8457b2"
+        },
+        {
+          "path": "server/prom-cpu_host_pct.json",
+          "sha256": "c6ac423b8a236fdcd506c97aa222cb907f7f3862148b5e3581bf985aa489e721"
+        },
+        {
+          "path": "server/prom-mem_available_bytes.json",
+          "sha256": "0da83cd1801043f07c03d94ed2902f9020617304ebff61bda96a08cb574a1c91"
+        },
+        {
+          "path": "server/prom-rps_work.json",
+          "sha256": "afb07bac36a7a0f2c709eb546621250ca11811bcd236e92a0f3f319d3dc6db9d"
+        },
+        {
+          "path": "server/prom-p95_server_ms.json",
+          "sha256": "63ce704292d3416888bf4faae55e55285e0d71785ca44bc95de2f22881185af2"
+        },
+        {
+          "path": "server/prom-p99_server_ms.json",
+          "sha256": "73dc877cc5ecbf8c4892f2979089cf359728e7329c9aedde8f2454d3d3ef3512"
+        },
+        {
+          "path": "server/prom-up.json",
+          "sha256": "617384d2b0d7c91570a6d11deb2bd0cfbc055e21153050d855ba9c625fd90459"
+        },
+        {
+          "path": "server/loki-api.jsonl",
+          "sha256": "a226143d1120d87962ccb547083c8dbdc5776885dceed7ff6679c0c67c51ce35"
+        },
+        {
+          "path": "server/traces/0200bb8ae53fa78b49e0533172ad08d9.json",
+          "sha256": "ecfb779de62a4789b4f23c698c38c6c35d32a0c0742f262360e4b6d65adb02b4"
+        },
+        {
+          "path": "server/traces/027cdd5e5013f7cd4576358891dc4543.json",
+          "sha256": "ae6fd02ad8120c2c47da5cd0ecb01cfcb1fd5f393fc78884cee392c740439fe1"
+        },
+        {
+          "path": "server/traces/26a12e206daf307a3ee8e098c12cc03a.json",
+          "sha256": "f7d35dceb8e553a802bbb2761d4e5fceda885ca6978d3fefcb073e1ec3a41f23"
+        }
+      ]
+    },
+    {
+      "script": "auditar_evidencias/1.0",
+      "run_id": "C0-r02-20261218T185530Z",
+      "dados_sinteticos": false,
+      "status": "CORRELACAO_CONFIRMADA",
+      "limites": "Amostras de consulta Prometheus nao provam completude dos scrapes; correlacao por trace_id somente entre log e trace.",
+      "clock_offset_s": 0.0791,
+      "windows_server_epoch": [
+        [
+          "util",
+          1797620198.9840999,
+          1797620378.9840999
+        ]
+      ],
+      "metrics": {
+        "cpu_host_pct": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797620198.985,
+              "last_epoch": 1797620373.985,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "mem_available_bytes": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797620198.985,
+              "last_epoch": 1797620373.985,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "rps_work": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797620198.985,
+              "last_epoch": 1797620373.985,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p95_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797620198.985,
+              "last_epoch": 1797620373.985,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p99_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797620198.985,
+              "last_epoch": 1797620373.985,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "up": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797620198.985,
+              "last_epoch": 1797620373.985,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797620198.985,
+              "last_epoch": 1797620373.985,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797620198.985,
+              "last_epoch": 1797620373.985,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 36,
+              "first_epoch": 1797620198.985,
+              "last_epoch": 1797620373.985,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 36,
+              "first_epoch": 1797620198.985,
+              "last_epoch": 1797620373.985,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 36,
+              "first_epoch": 1797620198.985,
+              "last_epoch": 1797620373.985,
+              "max_gap_s": 5.0
+            }
+          ]
+        }
+      },
+      "loki_request_completed": 720,
+      "loki_trace_ids": 720,
+      "pairs": [
+        {
+          "trace_id": "04046dfb79446c25c6708940aa317f91",
+          "ts_ns": 1797620359745812168,
+          "run_id": "C0-r02-20261218T185530Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.488",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r02-20261218T185530Z",
+          "trace_file": "server/traces/04046dfb79446c25c6708940aa317f91.json"
+        },
+        {
+          "trace_id": "0408aacef96d9e50b5b1f751c93396ac",
+          "ts_ns": 1797620362732911836,
+          "run_id": "C0-r02-20261218T185530Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.288",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r02-20261218T185530Z",
+          "trace_file": "server/traces/0408aacef96d9e50b5b1f751c93396ac.json"
+        },
+        {
+          "trace_id": "0a98bf68f0fa9227d48cc273e3cbc502",
+          "ts_ns": 1797620357255238442,
+          "run_id": "C0-r02-20261218T185530Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.708",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r02-20261218T185530Z",
+          "trace_file": "server/traces/0a98bf68f0fa9227d48cc273e3cbc502.json"
+        },
+        {
+          "trace_id": "0e67aa17ed2326936ed77f82b21e5e79",
+          "ts_ns": 1797620360493132973,
+          "run_id": "C0-r02-20261218T185530Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.384",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r02-20261218T185530Z",
+          "trace_file": "server/traces/0e67aa17ed2326936ed77f82b21e5e79.json"
+        },
+        {
+          "trace_id": "0fd233a4cbb179919a1541a4909c85ff",
+          "ts_ns": 1797620362235849995,
+          "run_id": "C0-r02-20261218T185530Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.514",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r02-20261218T185530Z",
+          "trace_file": "server/traces/0fd233a4cbb179919a1541a4909c85ff.json"
+        },
+        {
+          "trace_id": "10891a8ef014c007c305465948bcd3a9",
+          "ts_ns": 1797620368207464115,
+          "run_id": "C0-r02-20261218T185530Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.485",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r02-20261218T185530Z",
+          "trace_file": "server/traces/10891a8ef014c007c305465948bcd3a9.json"
+        },
+        {
+          "trace_id": "14b699f4e09c0357c5a009ef09e83f59",
+          "ts_ns": 1797620364227440884,
+          "run_id": "C0-r02-20261218T185530Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.896",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r02-20261218T185530Z",
+          "trace_file": "server/traces/14b699f4e09c0357c5a009ef09e83f59.json"
+        },
+        {
+          "trace_id": "177f29fcbe9335d86916bac42dbf4aed",
+          "ts_ns": 1797620355759316669,
+          "run_id": "C0-r02-20261218T185530Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.683",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r02-20261218T185530Z",
+          "trace_file": "server/traces/177f29fcbe9335d86916bac42dbf4aed.json"
+        },
+        {
+          "trace_id": "18ff895ebdd68c8d051d25ddc9208d44",
+          "ts_ns": 1797620361781646160,
+          "run_id": "C0-r02-20261218T185530Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "85.455",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r02-20261218T185530Z",
+          "trace_file": "server/traces/18ff895ebdd68c8d051d25ddc9208d44.json"
+        },
+        {
+          "trace_id": "192a77fa0e555ce76e183f8ae143249d",
+          "ts_ns": 1797620351266188125,
+          "run_id": "C0-r02-20261218T185530Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "42.355",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r02-20261218T185530Z",
+          "trace_file": "server/traces/192a77fa0e555ce76e183f8ae143249d.json"
+        },
+        {
+          "trace_id": "2414026bec95fa39e7047423ceffc349",
+          "ts_ns": 1797620259021083087,
+          "run_id": "C0-r02-20261218T185530Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.523",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r02-20261218T185530Z",
+          "trace_file": "server/traces/2414026bec95fa39e7047423ceffc349.json"
+        }
+      ],
+      "issues": [],
+      "inputs": [
+        {
+          "path": "manifest.json",
+          "sha256": "26393f1710a0221680f42771e5c79abedb3c3276231e9e966c8418c35d35a738"
+        },
+        {
+          "path": "analysis/phases.csv",
+          "sha256": "a0b7cda77544877d4f420e015f58392d77f5d96aa9b8810c782fe5f4526ee9a8"
+        },
+        {
+          "path": "server/prom-cpu_host_pct.json",
+          "sha256": "5c992fb30b3a0e1f26b9f5def86542c7edabfd7b965b692e980f217d62e4413f"
+        },
+        {
+          "path": "server/prom-mem_available_bytes.json",
+          "sha256": "3ada7c6ffe54e96443ac007a89e7064f975856bcc48fbf0e63676d5c497fc0f4"
+        },
+        {
+          "path": "server/prom-rps_work.json",
+          "sha256": "6f8728358581f75f71e45b7ad88e84d9f46fd322350bb4cd68f410a5c95fd9f7"
+        },
+        {
+          "path": "server/prom-p95_server_ms.json",
+          "sha256": "e7c7a03b1c30939a9abd97872431f063023d2088e67dac33efe2666bfbb2e861"
+        },
+        {
+          "path": "server/prom-p99_server_ms.json",
+          "sha256": "6a65ad86e35f9908029b9f1e3eba3d10829b30f892ecff6c190d04dfa9257f32"
+        },
+        {
+          "path": "server/prom-up.json",
+          "sha256": "5988fea03552bd38d938c941a73dba31b039e9e3c2f8f2fab07a41a5a605d63a"
+        },
+        {
+          "path": "server/loki-api.jsonl",
+          "sha256": "c334ddbb860aa0ac387ee6a5f220cccb9111343c2c8a5b2812edcb5a97aefd54"
+        },
+        {
+          "path": "server/traces/04046dfb79446c25c6708940aa317f91.json",
+          "sha256": "1dfd14dc2063eb101ff7024acc592bfba7b0c431cd40c0ae38a2ee4eecdf4f67"
+        },
+        {
+          "path": "server/traces/0408aacef96d9e50b5b1f751c93396ac.json",
+          "sha256": "59e2a51283d9b418f665218e7d64f81c3655ed3068afd1aeb033cb7fc8069229"
+        },
+        {
+          "path": "server/traces/0a98bf68f0fa9227d48cc273e3cbc502.json",
+          "sha256": "bcba5cdaa8f23e5053be3ca9b21c0562b1c8447a1619e3090ce88378685b45db"
+        },
+        {
+          "path": "server/traces/0e67aa17ed2326936ed77f82b21e5e79.json",
+          "sha256": "0f2b24dfe5e9fa279e2764358fab7fe7ccea48be06d3bd59432c0b4fa3750c33"
+        },
+        {
+          "path": "server/traces/0fd233a4cbb179919a1541a4909c85ff.json",
+          "sha256": "8f05803b94e3d4c29ab1f5933aa3c9931b4758db495fab899b792a87fa865770"
+        },
+        {
+          "path": "server/traces/10891a8ef014c007c305465948bcd3a9.json",
+          "sha256": "2d0f781c89249da2f236d81f31374deffb768377e5f185c5f132dc287afe1e80"
+        },
+        {
+          "path": "server/traces/14b699f4e09c0357c5a009ef09e83f59.json",
+          "sha256": "77f0991a96299ab559e8920ca5e29a81471cd9ba7cf887e76f8c35068d36b1e6"
+        },
+        {
+          "path": "server/traces/177f29fcbe9335d86916bac42dbf4aed.json",
+          "sha256": "fb565e4d775105458ea5087e12c9e78272b6ea722621d84dc06bee8517e72d32"
+        },
+        {
+          "path": "server/traces/18ff895ebdd68c8d051d25ddc9208d44.json",
+          "sha256": "aefed61943092980858146532871adbc6aeef3ba55b0b2bd3598520288ee8816"
+        },
+        {
+          "path": "server/traces/192a77fa0e555ce76e183f8ae143249d.json",
+          "sha256": "7e49d798e935caf07419fcf96596a02f89beaa229b8dc6f41a3d7a58b4e1b862"
+        },
+        {
+          "path": "server/traces/2414026bec95fa39e7047423ceffc349.json",
+          "sha256": "24c4eebb3821779468dc06ceea9f5e95eec7b80bf1c7b4054687cc4032c63318"
+        }
+      ]
+    },
+    {
+      "script": "auditar_evidencias/1.0",
+      "run_id": "C0-r03-20261218T192115Z",
+      "dados_sinteticos": false,
+      "status": "CORRELACAO_CONFIRMADA",
+      "limites": "Amostras de consulta Prometheus nao provam completude dos scrapes; correlacao por trace_id somente entre log e trace.",
+      "clock_offset_s": 0.1066,
+      "windows_server_epoch": [
+        [
+          "util",
+          1797621744.0836,
+          1797621924.0836
+        ]
+      ],
+      "metrics": {
+        "cpu_host_pct": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797621744.084,
+              "last_epoch": 1797621919.084,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "mem_available_bytes": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797621744.084,
+              "last_epoch": 1797621919.084,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "rps_work": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797621744.084,
+              "last_epoch": 1797621919.084,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p95_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797621744.084,
+              "last_epoch": 1797621919.084,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p99_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797621744.084,
+              "last_epoch": 1797621919.084,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "up": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797621744.084,
+              "last_epoch": 1797621919.084,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797621744.084,
+              "last_epoch": 1797621919.084,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797621744.084,
+              "last_epoch": 1797621919.084,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 36,
+              "first_epoch": 1797621744.084,
+              "last_epoch": 1797621919.084,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 36,
+              "first_epoch": 1797621744.084,
+              "last_epoch": 1797621919.084,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 36,
+              "first_epoch": 1797621744.084,
+              "last_epoch": 1797621919.084,
+              "max_gap_s": 5.0
+            }
+          ]
+        }
+      },
+      "loki_request_completed": 720,
+      "loki_trace_ids": 720,
+      "pairs": [
+        {
+          "trace_id": "010a68203a9ff04446079f5ba593da6c",
+          "ts_ns": 1797621911346500185,
+          "run_id": "C0-r03-20261218T192115Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "42.02",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r03-20261218T192115Z",
+          "trace_file": "server/traces/010a68203a9ff04446079f5ba593da6c.json"
+        },
+        {
+          "trace_id": "02082fddd6d00652c3ab2eabe26df3e8",
+          "ts_ns": 1797621914835639002,
+          "run_id": "C0-r03-20261218T192115Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "42.632",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r03-20261218T192115Z",
+          "trace_file": "server/traces/02082fddd6d00652c3ab2eabe26df3e8.json"
+        },
+        {
+          "trace_id": "037cd4f95aa2e6882d92074760675f93",
+          "ts_ns": 1797621894859547976,
+          "run_id": "C0-r03-20261218T192115Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.409",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r03-20261218T192115Z",
+          "trace_file": "server/traces/037cd4f95aa2e6882d92074760675f93.json"
+        },
+        {
+          "trace_id": "0399674dfa1a2c8823be0027612a9eb1",
+          "ts_ns": 1797621897366436357,
+          "run_id": "C0-r03-20261218T192115Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.123",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r03-20261218T192115Z",
+          "trace_file": "server/traces/0399674dfa1a2c8823be0027612a9eb1.json"
+        },
+        {
+          "trace_id": "0493af72feff6e81afff3935d5810229",
+          "ts_ns": 1797621902118171654,
+          "run_id": "C0-r03-20261218T192115Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.859",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r03-20261218T192115Z",
+          "trace_file": "server/traces/0493af72feff6e81afff3935d5810229.json"
+        },
+        {
+          "trace_id": "0c2aaf0d8188cff15d85bebcaff5bdff",
+          "ts_ns": 1797621894609323766,
+          "run_id": "C0-r03-20261218T192115Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.613",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r03-20261218T192115Z",
+          "trace_file": "server/traces/0c2aaf0d8188cff15d85bebcaff5bdff.json"
+        },
+        {
+          "trace_id": "0d2295a4674b97059aaebeb03c66a7b3",
+          "ts_ns": 1797621904612967896,
+          "run_id": "C0-r03-20261218T192115Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.248",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r03-20261218T192115Z",
+          "trace_file": "server/traces/0d2295a4674b97059aaebeb03c66a7b3.json"
+        },
+        {
+          "trace_id": "126d03fc67b8cc56508bd3427e766cde",
+          "ts_ns": 1797621910846895578,
+          "run_id": "C0-r03-20261218T192115Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.477",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r03-20261218T192115Z",
+          "trace_file": "server/traces/126d03fc67b8cc56508bd3427e766cde.json"
+        },
+        {
+          "trace_id": "13820a67514466f4c1ebbe5394fde95c",
+          "ts_ns": 1797621902616682044,
+          "run_id": "C0-r03-20261218T192115Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.998",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r03-20261218T192115Z",
+          "trace_file": "server/traces/13820a67514466f4c1ebbe5394fde95c.json"
+        },
+        {
+          "trace_id": "1503e0cc459dbf86eccc43fd11d40243",
+          "ts_ns": 1797621909850324835,
+          "run_id": "C0-r03-20261218T192115Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.427",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r03-20261218T192115Z",
+          "trace_file": "server/traces/1503e0cc459dbf86eccc43fd11d40243.json"
+        },
+        {
+          "trace_id": "d0224e16748368c13a87bc83fe68525e",
+          "ts_ns": 1797621804116170210,
+          "run_id": "C0-r03-20261218T192115Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "36.81",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C0-r03-20261218T192115Z",
+          "trace_file": "server/traces/d0224e16748368c13a87bc83fe68525e.json"
+        }
+      ],
+      "issues": [],
+      "inputs": [
+        {
+          "path": "manifest.json",
+          "sha256": "0dc4a560ed2c56bdadd507407055ef64345e82b3a50c0837c39839322ca8782f"
+        },
+        {
+          "path": "analysis/phases.csv",
+          "sha256": "6c0b9869560ab78e39b40aa19933096dcb8bd9744bb148e3ddc8db907582bfb2"
+        },
+        {
+          "path": "server/prom-cpu_host_pct.json",
+          "sha256": "610cc31c7b0308be25150652353f45d2bc797ba61017ae7d98a2f64607fc3dff"
+        },
+        {
+          "path": "server/prom-mem_available_bytes.json",
+          "sha256": "1a33d967f43984e1fbb71b703402653f04165ae22be3c85e25001e2aa1f6c986"
+        },
+        {
+          "path": "server/prom-rps_work.json",
+          "sha256": "5f69620d63839c2f542f03cc48f7d72f99b3c8da97ef471a793c2fa9cfa01756"
+        },
+        {
+          "path": "server/prom-p95_server_ms.json",
+          "sha256": "b208566a256a01f37dbe249e2be56f30af94857f4d502f585f510a5b72fc23c8"
+        },
+        {
+          "path": "server/prom-p99_server_ms.json",
+          "sha256": "4c9373d61f8db41bcedb8a4b7552e2dcd5cbed4cb44f65b544f207d4d7b83362"
+        },
+        {
+          "path": "server/prom-up.json",
+          "sha256": "39a50e28e85b055c5dae9e16f7eba146b24b8ffac40447d34d269846cc6841db"
+        },
+        {
+          "path": "server/loki-api.jsonl",
+          "sha256": "dff3bedb40b7f1a552c0fa0858b2ae7d4ce35c05c3959eb94f72182117dc2b53"
+        },
+        {
+          "path": "server/traces/010a68203a9ff04446079f5ba593da6c.json",
+          "sha256": "30ed07a461affb30024b6a6b061bb69b8e5aae1282053669a001328336dde43e"
+        },
+        {
+          "path": "server/traces/02082fddd6d00652c3ab2eabe26df3e8.json",
+          "sha256": "f11566fb4448ba70acc4d5ed4585a888772c7af7af875b0a34e54e17dc9e27f3"
+        },
+        {
+          "path": "server/traces/037cd4f95aa2e6882d92074760675f93.json",
+          "sha256": "c04d38bfd5bc4642187a6c39aa73de1045c42013b917ebc4f5eb90d699c281ad"
+        },
+        {
+          "path": "server/traces/0399674dfa1a2c8823be0027612a9eb1.json",
+          "sha256": "2300a11f24a12be2804c297e7fe6ecaba6d7d4dfc8028781d99f117f43adad18"
+        },
+        {
+          "path": "server/traces/0493af72feff6e81afff3935d5810229.json",
+          "sha256": "3a66d3153a15878966d433db4f7a42398453e61c7693b2152604a287ccca53df"
+        },
+        {
+          "path": "server/traces/0c2aaf0d8188cff15d85bebcaff5bdff.json",
+          "sha256": "ff8311573e8db580f9fdcc3f55ef88ed5d652f1317fdaf66840fe4d108eeb90f"
+        },
+        {
+          "path": "server/traces/0d2295a4674b97059aaebeb03c66a7b3.json",
+          "sha256": "98a30205158a89c18d9b0b2bfc99692c19acf3009a2706389397eee9e87697fb"
+        },
+        {
+          "path": "server/traces/126d03fc67b8cc56508bd3427e766cde.json",
+          "sha256": "5d9c52cc5add4cc2ef0c3a60b903246b68e7709e8029103613d8b5487190c53c"
+        },
+        {
+          "path": "server/traces/13820a67514466f4c1ebbe5394fde95c.json",
+          "sha256": "7a361b4b2e060183377b06ebe0f5b5c7ce2c77ca1f1d101c5a829ca0a4ef5ddc"
+        },
+        {
+          "path": "server/traces/1503e0cc459dbf86eccc43fd11d40243.json",
+          "sha256": "ae49f58ecc93a1be9a7e2f5906cde306b37c70888de21a0beb200e46b6a57ecf"
+        },
+        {
+          "path": "server/traces/d0224e16748368c13a87bc83fe68525e.json",
+          "sha256": "40836e33362a99b4d753fcacb7ae8ad32b8de66b62df35f424e71bd0f704b2d1"
+        }
+      ]
+    },
+    {
+      "script": "auditar_evidencias/1.0",
+      "run_id": "C2-r01-20261218T180358Z",
+      "dados_sinteticos": false,
+      "status": "CORRELACAO_CONFIRMADA",
+      "limites": "Amostras de consulta Prometheus nao provam completude dos scrapes; correlacao por trace_id somente entre log e trace.",
+      "clock_offset_s": 0.0811,
+      "windows_server_epoch": [
+        [
+          "util",
+          1797617107.3591,
+          1797617287.3591
+        ]
+      ],
+      "metrics": {
+        "cpu_host_pct": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797617107.36,
+              "last_epoch": 1797617282.36,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "mem_available_bytes": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797617107.36,
+              "last_epoch": 1797617282.36,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "rps_work": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797617107.36,
+              "last_epoch": 1797617282.36,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p95_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797617107.36,
+              "last_epoch": 1797617282.36,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p99_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797617107.36,
+              "last_epoch": 1797617282.36,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "up": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797617107.36,
+              "last_epoch": 1797617282.36,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797617107.36,
+              "last_epoch": 1797617282.36,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797617107.36,
+              "last_epoch": 1797617282.36,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 36,
+              "first_epoch": 1797617107.36,
+              "last_epoch": 1797617282.36,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 36,
+              "first_epoch": 1797617107.36,
+              "last_epoch": 1797617282.36,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 36,
+              "first_epoch": 1797617107.36,
+              "last_epoch": 1797617282.36,
+              "max_gap_s": 5.0
+            }
+          ]
+        }
+      },
+      "loki_request_completed": 1620,
+      "loki_trace_ids": 1620,
+      "pairs": [
+        {
+          "trace_id": "03c033b3bbea36d9ac696f555c14e103",
+          "ts_ns": 1797617167373748473,
+          "run_id": "C2-r01-20261218T180358Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.772",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r01-20261218T180358Z",
+          "trace_file": "server/traces/03c033b3bbea36d9ac696f555c14e103.json"
+        },
+        {
+          "trace_id": "1638ba2afa5bf2246edb850ebd2dfb7e",
+          "ts_ns": 1797617110012105296,
+          "run_id": "C2-r01-20261218T180358Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "85.886",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r01-20261218T180358Z",
+          "trace_file": "server/traces/1638ba2afa5bf2246edb850ebd2dfb7e.json"
+        },
+        {
+          "trace_id": "25507d58a1a49f8cf716dc7dc5ad10a4",
+          "ts_ns": 1797617110017833980,
+          "run_id": "C2-r01-20261218T180358Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "103.736",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r01-20261218T180358Z",
+          "trace_file": "server/traces/25507d58a1a49f8cf716dc7dc5ad10a4.json"
+        },
+        {
+          "trace_id": "f7873d0cba8a73222dc11e5f89b5f433",
+          "ts_ns": 1797617287287903657,
+          "run_id": "C2-r01-20261218T180358Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.951",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r01-20261218T180358Z",
+          "trace_file": "server/traces/f7873d0cba8a73222dc11e5f89b5f433.json"
+        }
+      ],
+      "issues": [],
+      "inputs": [
+        {
+          "path": "manifest.json",
+          "sha256": "43bd5e92428ac6fd77e0e36403c28a762b92602a6684466ee2c00b3ccfa26d46"
+        },
+        {
+          "path": "analysis/phases.csv",
+          "sha256": "62adca7846414f5e619d595da82c2a67c1e1a6f0fd41c607ae4847b7a9ba9114"
+        },
+        {
+          "path": "server/prom-cpu_host_pct.json",
+          "sha256": "c40824df188c50abdc473d1e9dd5ea65b98fd41eb388bd163fed95d8354e67e7"
+        },
+        {
+          "path": "server/prom-mem_available_bytes.json",
+          "sha256": "04f24fa43363fa9fa414db335f7a45878c1c1087a553f5c0fc9a757ef3d0ed95"
+        },
+        {
+          "path": "server/prom-rps_work.json",
+          "sha256": "b8f6b1fa392d76385f00f7df91f03b58f926128cfd949bd44cf504ce0565a945"
+        },
+        {
+          "path": "server/prom-p95_server_ms.json",
+          "sha256": "0af17e07c53babb1b241b403b5f39b5cb852b7a1570f1835bcaa1ba0053ff75c"
+        },
+        {
+          "path": "server/prom-p99_server_ms.json",
+          "sha256": "1692b463eb496edbda899df284052e967f1d958afc2da9f8aa3165eb0def83e2"
+        },
+        {
+          "path": "server/prom-up.json",
+          "sha256": "13e36b8458b18dc01ad3675978ed0b5cd138879603e1a0de49484d83bee3cc74"
+        },
+        {
+          "path": "server/loki-api.jsonl",
+          "sha256": "55816fbde8c47fab14412caa15f678c6d4d80d012e737f692a3773b982618872"
+        },
+        {
+          "path": "server/traces/03c033b3bbea36d9ac696f555c14e103.json",
+          "sha256": "744cc56388815295d23741526897ac182292f51edeced627e269a1ce2b0ecdc7"
+        },
+        {
+          "path": "server/traces/1638ba2afa5bf2246edb850ebd2dfb7e.json",
+          "sha256": "6c9403a44e80b3ea7ad41359ce95a07d889c0beec9e46c0d612e9e3c10e4e5f4"
+        },
+        {
+          "path": "server/traces/25507d58a1a49f8cf716dc7dc5ad10a4.json",
+          "sha256": "3ad710d46eab493024af4fe12c6808dca580b630afe11e2ae3babd470174452e"
+        },
+        {
+          "path": "server/traces/f7873d0cba8a73222dc11e5f89b5f433.json",
+          "sha256": "569455cb45046036a2d58a92e460ae878dbeef2193824fc4f8dd8167bf1918ce"
+        }
+      ]
+    },
+    {
+      "script": "auditar_evidencias/1.0",
+      "run_id": "C2-r02-20261218T182944Z",
+      "dados_sinteticos": false,
+      "status": "CORRELACAO_CONFIRMADA",
+      "limites": "Amostras de consulta Prometheus nao provam completude dos scrapes; correlacao por trace_id somente entre log e trace.",
+      "clock_offset_s": 0.0563,
+      "windows_server_epoch": [
+        [
+          "util",
+          1797618652.8932998,
+          1797618832.8932998
+        ]
+      ],
+      "metrics": {
+        "cpu_host_pct": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797618652.894,
+              "last_epoch": 1797618827.894,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "mem_available_bytes": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797618652.894,
+              "last_epoch": 1797618827.894,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "rps_work": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797618652.894,
+              "last_epoch": 1797618827.894,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p95_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797618652.894,
+              "last_epoch": 1797618827.894,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p99_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797618652.894,
+              "last_epoch": 1797618827.894,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "up": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797618652.894,
+              "last_epoch": 1797618827.894,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797618652.894,
+              "last_epoch": 1797618827.894,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797618652.894,
+              "last_epoch": 1797618827.894,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 36,
+              "first_epoch": 1797618652.894,
+              "last_epoch": 1797618827.894,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 36,
+              "first_epoch": 1797618652.894,
+              "last_epoch": 1797618827.894,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 36,
+              "first_epoch": 1797618652.894,
+              "last_epoch": 1797618827.894,
+              "max_gap_s": 5.0
+            }
+          ]
+        }
+      },
+      "loki_request_completed": 1620,
+      "loki_trace_ids": 1620,
+      "pairs": [
+        {
+          "trace_id": "00cfff4cd8e03deedddf8f61bbfdb6a8",
+          "ts_ns": 1797618742388991580,
+          "run_id": "C2-r02-20261218T182944Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.838",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r02-20261218T182944Z",
+          "trace_file": "server/traces/00cfff4cd8e03deedddf8f61bbfdb6a8.json"
+        },
+        {
+          "trace_id": "014b87accdbeb3c48a4889aa5a331a81",
+          "ts_ns": 1797618747592020977,
+          "run_id": "C2-r02-20261218T182944Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.242",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r02-20261218T182944Z",
+          "trace_file": "server/traces/014b87accdbeb3c48a4889aa5a331a81.json"
+        },
+        {
+          "trace_id": "027598d39c14c53cf3e3f142cf716d95",
+          "ts_ns": 1797618743827310061,
+          "run_id": "C2-r02-20261218T182944Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.138",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r02-20261218T182944Z",
+          "trace_file": "server/traces/027598d39c14c53cf3e3f142cf716d95.json"
+        },
+        {
+          "trace_id": "03c88c1cdbb98bbdfacd8467dcfe9863",
+          "ts_ns": 1797618732954408668,
+          "run_id": "C2-r02-20261218T182944Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.552",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r02-20261218T182944Z",
+          "trace_file": "server/traces/03c88c1cdbb98bbdfacd8467dcfe9863.json"
+        },
+        {
+          "trace_id": "03cfe19b7cf10be0ce4e7605f01aac80",
+          "ts_ns": 1797618748699410669,
+          "run_id": "C2-r02-20261218T182944Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.919",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r02-20261218T182944Z",
+          "trace_file": "server/traces/03cfe19b7cf10be0ce4e7605f01aac80.json"
+        },
+        {
+          "trace_id": "03d0735e2326836565473d15ac5deee3",
+          "ts_ns": 1797618731617332012,
+          "run_id": "C2-r02-20261218T182944Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.911",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r02-20261218T182944Z",
+          "trace_file": "server/traces/03d0735e2326836565473d15ac5deee3.json"
+        },
+        {
+          "trace_id": "0421ee7e68cb242565859efa77bb6d95",
+          "ts_ns": 1797618754563923619,
+          "run_id": "C2-r02-20261218T182944Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "42.232",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r02-20261218T182944Z",
+          "trace_file": "server/traces/0421ee7e68cb242565859efa77bb6d95.json"
+        },
+        {
+          "trace_id": "04614fcc0b2f06c6fc3ca57521656f78",
+          "ts_ns": 1797618727033859523,
+          "run_id": "C2-r02-20261218T182944Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.211",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r02-20261218T182944Z",
+          "trace_file": "server/traces/04614fcc0b2f06c6fc3ca57521656f78.json"
+        },
+        {
+          "trace_id": "05a7e6deea96559f3b96bb1ee23e2174",
+          "ts_ns": 1797618755115542232,
+          "run_id": "C2-r02-20261218T182944Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.003",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r02-20261218T182944Z",
+          "trace_file": "server/traces/05a7e6deea96559f3b96bb1ee23e2174.json"
+        },
+        {
+          "trace_id": "08f03ba265be19e33d2c044738c0d22a",
+          "ts_ns": 1797618754453112950,
+          "run_id": "C2-r02-20261218T182944Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "42.776",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r02-20261218T182944Z",
+          "trace_file": "server/traces/08f03ba265be19e33d2c044738c0d22a.json"
+        },
+        {
+          "trace_id": "24a53b4ecae3c0fe62658dea11f8286e",
+          "ts_ns": 1797618712948416106,
+          "run_id": "C2-r02-20261218T182944Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "42.068",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r02-20261218T182944Z",
+          "trace_file": "server/traces/24a53b4ecae3c0fe62658dea11f8286e.json"
+        }
+      ],
+      "issues": [],
+      "inputs": [
+        {
+          "path": "manifest.json",
+          "sha256": "8ef1eff41f737622a824d8e16ac614bceb5a16ca0146bcb6006b1a1116d0b6b5"
+        },
+        {
+          "path": "analysis/phases.csv",
+          "sha256": "904531cb5c76788f7d574c7107bf4b3d5fa3cbbfb232ea86119ad9734ce2d726"
+        },
+        {
+          "path": "server/prom-cpu_host_pct.json",
+          "sha256": "f4c17169f3bf58323cc1a613d0dfad571d948225fa94db87944524af9ce1fdc8"
+        },
+        {
+          "path": "server/prom-mem_available_bytes.json",
+          "sha256": "2c7b4e11893f57334cd482bd0c87c7448493ad5ff6a4846aeec6f7bd407ad620"
+        },
+        {
+          "path": "server/prom-rps_work.json",
+          "sha256": "867b7a74a2f70d580ddffcbd3c557fed1647fb94ec6f5a309239acb69ae0682f"
+        },
+        {
+          "path": "server/prom-p95_server_ms.json",
+          "sha256": "1e45761088f1b8fd9a265b6c49cb913c56d390e4d12cae105442da67a848e5f5"
+        },
+        {
+          "path": "server/prom-p99_server_ms.json",
+          "sha256": "9484480ceb610c546d4828b76a9dda98ddecb92a8a565faaf60a09bcd52baa39"
+        },
+        {
+          "path": "server/prom-up.json",
+          "sha256": "058295d0804d8bbfb48a0ba5f47a45a6bf53d1483843407b7651989d26577c74"
+        },
+        {
+          "path": "server/loki-api.jsonl",
+          "sha256": "15714f8dcb5cbfebaad7648c1b280785402e012a5027e0cb878bc437780d07a1"
+        },
+        {
+          "path": "server/traces/00cfff4cd8e03deedddf8f61bbfdb6a8.json",
+          "sha256": "a1985bb8da354ac1783b45bbf1deb22b207859c6508c2ebfdab63e599bf702c2"
+        },
+        {
+          "path": "server/traces/014b87accdbeb3c48a4889aa5a331a81.json",
+          "sha256": "c7ddf342eeb077fd365da8f97654d4cc98133880ecf8bad3e92187b3a0d3531c"
+        },
+        {
+          "path": "server/traces/027598d39c14c53cf3e3f142cf716d95.json",
+          "sha256": "18ba99cb3a2290131a5cd5e1e1a49a0415d3ed4e983b4a9e190b59c1f7b2b2e1"
+        },
+        {
+          "path": "server/traces/03c88c1cdbb98bbdfacd8467dcfe9863.json",
+          "sha256": "233919776003b4f1ca1b3e4aadcbcde9ed47639738bf7f8b050f01afd0c4fd94"
+        },
+        {
+          "path": "server/traces/03cfe19b7cf10be0ce4e7605f01aac80.json",
+          "sha256": "6f8cedd77e548d5dcdc1c438983d83725bf37582747d52184fed150b5e9c25ec"
+        },
+        {
+          "path": "server/traces/03d0735e2326836565473d15ac5deee3.json",
+          "sha256": "9644860ade3524776808b6805f9c31e7a03049f3117db496100e9f472d912afe"
+        },
+        {
+          "path": "server/traces/0421ee7e68cb242565859efa77bb6d95.json",
+          "sha256": "11784493f6b105406ebf8e5f5d21062b726a65d1139217aa7c0c905b94c26213"
+        },
+        {
+          "path": "server/traces/04614fcc0b2f06c6fc3ca57521656f78.json",
+          "sha256": "dc83c1676ce4a36b79a9ed3301f5590d872401b6571935878b57276be4788f3f"
+        },
+        {
+          "path": "server/traces/05a7e6deea96559f3b96bb1ee23e2174.json",
+          "sha256": "19dd140fde37c8a4978294bb3ef873f2bf67dad89664347014231a516f7ffee8"
+        },
+        {
+          "path": "server/traces/08f03ba265be19e33d2c044738c0d22a.json",
+          "sha256": "674cfae861782364e62f1090dba4861b46ee32cf6909767658f9248ff413c0e9"
+        },
+        {
+          "path": "server/traces/24a53b4ecae3c0fe62658dea11f8286e.json",
+          "sha256": "c3c3c195ac602d441b807edf65526bd77ceb836e68ef4d9589fccc3a9d154af2"
+        }
+      ]
+    },
+    {
+      "script": "auditar_evidencias/1.0",
+      "run_id": "C2-r03-20261218T192749Z",
+      "dados_sinteticos": false,
+      "status": "CORRELACAO_CONFIRMADA",
+      "limites": "Amostras de consulta Prometheus nao provam completude dos scrapes; correlacao por trace_id somente entre log e trace.",
+      "clock_offset_s": 0.1365,
+      "windows_server_epoch": [
+        [
+          "util",
+          1797622135.7665,
+          1797622315.7665
+        ]
+      ],
+      "metrics": {
+        "cpu_host_pct": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797622135.767,
+              "last_epoch": 1797622310.767,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "mem_available_bytes": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797622135.767,
+              "last_epoch": 1797622310.767,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "rps_work": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797622135.767,
+              "last_epoch": 1797622310.767,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p95_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797622135.767,
+              "last_epoch": 1797622310.767,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p99_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797622135.767,
+              "last_epoch": 1797622310.767,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "up": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797622135.767,
+              "last_epoch": 1797622310.767,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797622135.767,
+              "last_epoch": 1797622310.767,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797622135.767,
+              "last_epoch": 1797622310.767,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 36,
+              "first_epoch": 1797622135.767,
+              "last_epoch": 1797622310.767,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 36,
+              "first_epoch": 1797622135.767,
+              "last_epoch": 1797622310.767,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 36,
+              "first_epoch": 1797622135.767,
+              "last_epoch": 1797622310.767,
+              "max_gap_s": 5.0
+            }
+          ]
+        }
+      },
+      "loki_request_completed": 1620,
+      "loki_trace_ids": 1620,
+      "pairs": [
+        {
+          "trace_id": "01a757a08fcea9881cd40860929cf278",
+          "ts_ns": 1797622136511148292,
+          "run_id": "C2-r03-20261218T192749Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.062",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r03-20261218T192749Z",
+          "trace_file": "server/traces/01a757a08fcea9881cd40860929cf278.json"
+        },
+        {
+          "trace_id": "02c6f109f729fa193246d16ea9457741",
+          "ts_ns": 1797622139611299787,
+          "run_id": "C2-r03-20261218T192749Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.274",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r03-20261218T192749Z",
+          "trace_file": "server/traces/02c6f109f729fa193246d16ea9457741.json"
+        },
+        {
+          "trace_id": "04ba60bcd66effef5f955481d526e766",
+          "ts_ns": 1797622140383632024,
+          "run_id": "C2-r03-20261218T192749Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.667",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r03-20261218T192749Z",
+          "trace_file": "server/traces/04ba60bcd66effef5f955481d526e766.json"
+        },
+        {
+          "trace_id": "75e5d20626705d73e617dccdfb9d55c7",
+          "ts_ns": 1797622315710928699,
+          "run_id": "C2-r03-20261218T192749Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.433",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r03-20261218T192749Z",
+          "trace_file": "server/traces/75e5d20626705d73e617dccdfb9d55c7.json"
+        },
+        {
+          "trace_id": "be2afb98144261842dd18629cd8b9126",
+          "ts_ns": 1797622195706694486,
+          "run_id": "C2-r03-20261218T192749Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.293",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C2-r03-20261218T192749Z",
+          "trace_file": "server/traces/be2afb98144261842dd18629cd8b9126.json"
+        }
+      ],
+      "issues": [],
+      "inputs": [
+        {
+          "path": "manifest.json",
+          "sha256": "b18b0db359f7bf68dca66b9358779d4983a480f2eeefefd3cda21a963acb80a2"
+        },
+        {
+          "path": "analysis/phases.csv",
+          "sha256": "9534ef77da3fbf731f3dbd5ef9d9fea95be044e494be60a8bdd7b68e7e027ccb"
+        },
+        {
+          "path": "server/prom-cpu_host_pct.json",
+          "sha256": "4d1dd7cc1445274de48d2d61b26d6bc91e64c59aabf5f97dc24664d7f7da3b27"
+        },
+        {
+          "path": "server/prom-mem_available_bytes.json",
+          "sha256": "6bde2155095d74f78d621cbad1a205e9f41ff5ee89bec8b5de07af3900b00771"
+        },
+        {
+          "path": "server/prom-rps_work.json",
+          "sha256": "c1754681bfc7ec571399cb75b8b4949492ea04457ae78f8decd716cd82862b46"
+        },
+        {
+          "path": "server/prom-p95_server_ms.json",
+          "sha256": "3f2be6425d026712ef2983f24a8d9b9e6b37f67c886c653e5741ce729cfa59b2"
+        },
+        {
+          "path": "server/prom-p99_server_ms.json",
+          "sha256": "a87f632ad195a807edf4469a575a53d90a73e4db3fc14778fcfbfe8101d97179"
+        },
+        {
+          "path": "server/prom-up.json",
+          "sha256": "5dc6d0a103016270cdc7c7c63fddfb999d3e90f4f079ca05439664011e91c979"
+        },
+        {
+          "path": "server/loki-api.jsonl",
+          "sha256": "d4f29e781ea994cf7804ce6317680ee260007cb8a82c6d31776e15e10044ad98"
+        },
+        {
+          "path": "server/traces/01a757a08fcea9881cd40860929cf278.json",
+          "sha256": "64bdab38df7b16aca51577b67f8a53b49befd05a5c96b8310cd69c588d8c1a1d"
+        },
+        {
+          "path": "server/traces/02c6f109f729fa193246d16ea9457741.json",
+          "sha256": "76fb73dbccf5fb580293019c7cacda5b1f3b2aedf31a362846f0e618c3501fc8"
+        },
+        {
+          "path": "server/traces/04ba60bcd66effef5f955481d526e766.json",
+          "sha256": "de32baf2d62b3b3dc1d0be9ddfd44c1e4159a52c88775048c2da144d9c0be910"
+        },
+        {
+          "path": "server/traces/75e5d20626705d73e617dccdfb9d55c7.json",
+          "sha256": "55563416c58aa2a3a2718ff89ff6256ef69102e3207de16425c4e6516984b2b7"
+        },
+        {
+          "path": "server/traces/be2afb98144261842dd18629cd8b9126.json",
+          "sha256": "f56dca655f7bf914c8f4a3433896c2d0e2a7a9b94e60fc35488878d1e4324cb7"
+        }
+      ]
+    },
+    {
+      "script": "auditar_evidencias/1.0",
+      "run_id": "C3-r01-20261218T181033Z",
+      "dados_sinteticos": false,
+      "status": "CORRELACAO_CONFIRMADA",
+      "limites": "Amostras de consulta Prometheus nao provam completude dos scrapes; correlacao por trace_id somente entre log e trace.",
+      "clock_offset_s": 0.0642,
+      "windows_server_epoch": [
+        [
+          "util",
+          1797617501.7951999,
+          1797617681.7951999
+        ]
+      ],
+      "metrics": {
+        "cpu_host_pct": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797617501.796,
+              "last_epoch": 1797617676.796,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "mem_available_bytes": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797617501.796,
+              "last_epoch": 1797617676.796,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "rps_work": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797617501.796,
+              "last_epoch": 1797617676.796,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p95_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797617501.796,
+              "last_epoch": 1797617676.796,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p99_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797617501.796,
+              "last_epoch": 1797617676.796,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "up": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797617501.796,
+              "last_epoch": 1797617676.796,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797617501.796,
+              "last_epoch": 1797617676.796,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797617501.796,
+              "last_epoch": 1797617676.796,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 36,
+              "first_epoch": 1797617501.796,
+              "last_epoch": 1797617676.796,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 36,
+              "first_epoch": 1797617501.796,
+              "last_epoch": 1797617676.796,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 36,
+              "first_epoch": 1797617501.796,
+              "last_epoch": 1797617676.796,
+              "max_gap_s": 5.0
+            }
+          ]
+        }
+      },
+      "loki_request_completed": 2700,
+      "loki_trace_ids": 2700,
+      "pairs": [
+        {
+          "trace_id": "01c6e987e1550711274cf58dabd283b7",
+          "ts_ns": 1797617615950316752,
+          "run_id": "C3-r01-20261218T181033Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "34.764",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r01-20261218T181033Z",
+          "trace_file": "server/traces/01c6e987e1550711274cf58dabd283b7.json"
+        },
+        {
+          "trace_id": "020ca079d1ff2d88d6a8634d0bacfd75",
+          "ts_ns": 1797617614561175236,
+          "run_id": "C3-r01-20261218T181033Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.4",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r01-20261218T181033Z",
+          "trace_file": "server/traces/020ca079d1ff2d88d6a8634d0bacfd75.json"
+        },
+        {
+          "trace_id": "0229597a830500e532148cafeff3bdc5",
+          "ts_ns": 1797617611764680898,
+          "run_id": "C3-r01-20261218T181033Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "38.033",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r01-20261218T181033Z",
+          "trace_file": "server/traces/0229597a830500e532148cafeff3bdc5.json"
+        },
+        {
+          "trace_id": "02f66adabd7cc7224015d5aa9374f10d",
+          "ts_ns": 1797617622991711712,
+          "run_id": "C3-r01-20261218T181033Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "34.823",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r01-20261218T181033Z",
+          "trace_file": "server/traces/02f66adabd7cc7224015d5aa9374f10d.json"
+        },
+        {
+          "trace_id": "0455c651042da2c35f1385dc1e5e1f90",
+          "ts_ns": 1797617636907139960,
+          "run_id": "C3-r01-20261218T181033Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "39.996",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r01-20261218T181033Z",
+          "trace_file": "server/traces/0455c651042da2c35f1385dc1e5e1f90.json"
+        },
+        {
+          "trace_id": "04d9200d5bf549f79cab29abfdb5672d",
+          "ts_ns": 1797617640702413731,
+          "run_id": "C3-r01-20261218T181033Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "36.462",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r01-20261218T181033Z",
+          "trace_file": "server/traces/04d9200d5bf549f79cab29abfdb5672d.json"
+        },
+        {
+          "trace_id": "04fa1582e5b90307c1e7fe9e0db4b78c",
+          "ts_ns": 1797617641903347452,
+          "run_id": "C3-r01-20261218T181033Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "39.3",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r01-20261218T181033Z",
+          "trace_file": "server/traces/04fa1582e5b90307c1e7fe9e0db4b78c.json"
+        },
+        {
+          "trace_id": "063856a6549547e2b35a588961ee433c",
+          "ts_ns": 1797617642101758500,
+          "run_id": "C3-r01-20261218T181033Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "38.156",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r01-20261218T181033Z",
+          "trace_file": "server/traces/063856a6549547e2b35a588961ee433c.json"
+        },
+        {
+          "trace_id": "068133fabbafa712aeaf6a61560fc572",
+          "ts_ns": 1797617625245420809,
+          "run_id": "C3-r01-20261218T181033Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "30.487",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r01-20261218T181033Z",
+          "trace_file": "server/traces/068133fabbafa712aeaf6a61560fc572.json"
+        },
+        {
+          "trace_id": "06be4205ab6960603017d510c07bf19e",
+          "ts_ns": 1797617622663740679,
+          "run_id": "C3-r01-20261218T181033Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "39.006",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r01-20261218T181033Z",
+          "trace_file": "server/traces/06be4205ab6960603017d510c07bf19e.json"
+        },
+        {
+          "trace_id": "c1eacb3a388e591828e8b604697a8b28",
+          "ts_ns": 1797617561782835548,
+          "run_id": "C3-r01-20261218T181033Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "33.009",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r01-20261218T181033Z",
+          "trace_file": "server/traces/c1eacb3a388e591828e8b604697a8b28.json"
+        }
+      ],
+      "issues": [],
+      "inputs": [
+        {
+          "path": "manifest.json",
+          "sha256": "1479d0149942831506f5d5f685fcb1f4845047088399b42a19f32c73814fdd76"
+        },
+        {
+          "path": "analysis/phases.csv",
+          "sha256": "1649ebcbd59bcd9ae3798d9e13c0a59a32badc9f390ca0edb6edb786bd406daa"
+        },
+        {
+          "path": "server/prom-cpu_host_pct.json",
+          "sha256": "bc3534bfad129a26cb79fad84b9a1feab61363d1514e18625dcff8d9ecfcacc8"
+        },
+        {
+          "path": "server/prom-mem_available_bytes.json",
+          "sha256": "8a62a8a39de94dec5fcf2cd15877f37d28aa7de6e9322a6493d5aa4810341ded"
+        },
+        {
+          "path": "server/prom-rps_work.json",
+          "sha256": "fde708c6cab3ef143a0265d0280db11f0565e1c42b1362e43b68c2ca45db8316"
+        },
+        {
+          "path": "server/prom-p95_server_ms.json",
+          "sha256": "581d876d75b45c61de3941beecff5792587d6b55c1024829ab502907b7d23157"
+        },
+        {
+          "path": "server/prom-p99_server_ms.json",
+          "sha256": "ae6c2f3cbcefb25836be8925b264fea1a04d114ab8dd61091c7066018e9e6d34"
+        },
+        {
+          "path": "server/prom-up.json",
+          "sha256": "956b2ec768cb9e44ba27d4e6c667f172e253dd8a253ca8378b739e2c195c6bad"
+        },
+        {
+          "path": "server/loki-api.jsonl",
+          "sha256": "dbbd3fc0cebf533abe90f5e51c64f4b7580b612037b34566b2176079a18cfd8d"
+        },
+        {
+          "path": "server/traces/01c6e987e1550711274cf58dabd283b7.json",
+          "sha256": "c46eb5d26b127d80b6a0a7b1ee9e955935fc24e993eb720a9b3011230149dc47"
+        },
+        {
+          "path": "server/traces/020ca079d1ff2d88d6a8634d0bacfd75.json",
+          "sha256": "166a9b31badca74a58ebf15f60aec551accc13aa626e8630a725b230eb7bd076"
+        },
+        {
+          "path": "server/traces/0229597a830500e532148cafeff3bdc5.json",
+          "sha256": "ac35e8a56a10f00ff1807a7631824de87b05c77eed5446f849191eeb3b9da397"
+        },
+        {
+          "path": "server/traces/02f66adabd7cc7224015d5aa9374f10d.json",
+          "sha256": "bee7fc9ca22fba77eb9f35f6158e14d40833fae5c972bb547dc0c14d17aba596"
+        },
+        {
+          "path": "server/traces/0455c651042da2c35f1385dc1e5e1f90.json",
+          "sha256": "f61520f2987ca5b87bb69b61cca74e7ce17edf329d112fe65aab6b6ba66cab52"
+        },
+        {
+          "path": "server/traces/04d9200d5bf549f79cab29abfdb5672d.json",
+          "sha256": "216ce4e6ae872e2eb09b2e671e93890b56680817d5c6b032b4947fd437a99012"
+        },
+        {
+          "path": "server/traces/04fa1582e5b90307c1e7fe9e0db4b78c.json",
+          "sha256": "08f018bdca650f5397232d1a05259b1fc1de9ded1094a68855a6b321f7721ec4"
+        },
+        {
+          "path": "server/traces/063856a6549547e2b35a588961ee433c.json",
+          "sha256": "b153fd16317dc2157d49758ca3de35aede6a1f23080bff3b40d9cc692e5b76d7"
+        },
+        {
+          "path": "server/traces/068133fabbafa712aeaf6a61560fc572.json",
+          "sha256": "d01ee35c07258cddcbc281bbeecbb5b69ee003c2f9ecc3b1c71405957d37ca89"
+        },
+        {
+          "path": "server/traces/06be4205ab6960603017d510c07bf19e.json",
+          "sha256": "0deb1c99385f171ac6e3dfb016c2e2ceef256dc8893ab74997c9cd3266a31456"
+        },
+        {
+          "path": "server/traces/c1eacb3a388e591828e8b604697a8b28.json",
+          "sha256": "05b537ea1d30c0f7bb68674279e7bcfee885013c2813c992fcfe924431d50533"
+        }
+      ]
+    },
+    {
+      "script": "auditar_evidencias/1.0",
+      "run_id": "C3-r02-20261218T184854Z",
+      "dados_sinteticos": false,
+      "status": "CORRELACAO_CONFIRMADA",
+      "limites": "Amostras de consulta Prometheus nao provam completude dos scrapes; correlacao por trace_id somente entre log e trace.",
+      "clock_offset_s": 0.052,
+      "windows_server_epoch": [
+        [
+          "util",
+          1797619803.089,
+          1797619983.089
+        ]
+      ],
+      "metrics": {
+        "cpu_host_pct": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797619803.09,
+              "last_epoch": 1797619978.09,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "mem_available_bytes": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797619803.09,
+              "last_epoch": 1797619978.09,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "rps_work": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797619803.09,
+              "last_epoch": 1797619978.09,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p95_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797619803.09,
+              "last_epoch": 1797619978.09,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p99_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797619803.09,
+              "last_epoch": 1797619978.09,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "up": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797619803.09,
+              "last_epoch": 1797619978.09,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797619803.09,
+              "last_epoch": 1797619978.09,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797619803.09,
+              "last_epoch": 1797619978.09,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 36,
+              "first_epoch": 1797619803.09,
+              "last_epoch": 1797619978.09,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 36,
+              "first_epoch": 1797619803.09,
+              "last_epoch": 1797619978.09,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 36,
+              "first_epoch": 1797619803.09,
+              "last_epoch": 1797619978.09,
+              "max_gap_s": 5.0
+            }
+          ]
+        }
+      },
+      "loki_request_completed": 2700,
+      "loki_trace_ids": 2700,
+      "pairs": [
+        {
+          "trace_id": "01c08118c5b2c07e78ea04dc91b9883f",
+          "ts_ns": 1797619924447508060,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "37.844",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/01c08118c5b2c07e78ea04dc91b9883f.json"
+        },
+        {
+          "trace_id": "01d13c8a735c2c5feab4f585487597ea",
+          "ts_ns": 1797619931007291349,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "106.917",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/01d13c8a735c2c5feab4f585487597ea.json"
+        },
+        {
+          "trace_id": "028ce8ee0609507c5c66e02f83ee40ab",
+          "ts_ns": 1797619929996575345,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "35.05",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/028ce8ee0609507c5c66e02f83ee40ab.json"
+        },
+        {
+          "trace_id": "04cdf68e0e8f5e2ba5992eb8f3ea57ac",
+          "ts_ns": 1797619928665528835,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "38.311",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/04cdf68e0e8f5e2ba5992eb8f3ea57ac.json"
+        },
+        {
+          "trace_id": "05c7c739e751cc8214239bdc16b0b68c",
+          "ts_ns": 1797619924109092693,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "34.602",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/05c7c739e751cc8214239bdc16b0b68c.json"
+        },
+        {
+          "trace_id": "0636c5eb52fc89510f06845b895638d3",
+          "ts_ns": 1797619936457426014,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "36.856",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/0636c5eb52fc89510f06845b895638d3.json"
+        },
+        {
+          "trace_id": "073e767bbaef41334c60dc1cf38f27a3",
+          "ts_ns": 1797619925122777782,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.952",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/073e767bbaef41334c60dc1cf38f27a3.json"
+        },
+        {
+          "trace_id": "07edce0c026fa9e60d32a5a2ee46a5dc",
+          "ts_ns": 1797619910833940475,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "35.334",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/07edce0c026fa9e60d32a5a2ee46a5dc.json"
+        },
+        {
+          "trace_id": "08d1e37bb95633bdcd01e544ef683468",
+          "ts_ns": 1797619938914332717,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "33.937",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/08d1e37bb95633bdcd01e544ef683468.json"
+        },
+        {
+          "trace_id": "099155571d71cee423d3fc4e03c7bfea",
+          "ts_ns": 1797619938741264706,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "55.329",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/099155571d71cee423d3fc4e03c7bfea.json"
+        },
+        {
+          "trace_id": "1399f404fd02c27f7ca39a8f7c8ffc04",
+          "ts_ns": 1797619898207225504,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "113.478",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/1399f404fd02c27f7ca39a8f7c8ffc04.json"
+        },
+        {
+          "trace_id": "39d55eb75ed7933732b35c4be9f173d7",
+          "ts_ns": 1797619983004996681,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "37.613",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/39d55eb75ed7933732b35c4be9f173d7.json"
+        },
+        {
+          "trace_id": "41b9efae36adf8ea525e6ccd5645b6c7",
+          "ts_ns": 1797619890971541050,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "97.189",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/41b9efae36adf8ea525e6ccd5645b6c7.json"
+        },
+        {
+          "trace_id": "47d13b0550bbd5047e8d16fb29e89222",
+          "ts_ns": 1797619896000640009,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "105.212",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/47d13b0550bbd5047e8d16fb29e89222.json"
+        },
+        {
+          "trace_id": "4af8fd07700b88cb047d7588996028fb",
+          "ts_ns": 1797619905984126970,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "97.603",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/4af8fd07700b88cb047d7588996028fb.json"
+        },
+        {
+          "trace_id": "653b06555d944001bb9e973434d65646",
+          "ts_ns": 1797619880958925700,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "91.521",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/653b06555d944001bb9e973434d65646.json"
+        },
+        {
+          "trace_id": "721c85826fce4aa6c9fb89096f1c65b4",
+          "ts_ns": 1797619863124177314,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "34.214",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/721c85826fce4aa6c9fb89096f1c65b4.json"
+        },
+        {
+          "trace_id": "77058a64feaf482da37a6b862f488e97",
+          "ts_ns": 1797619884670795614,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "94.713",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/77058a64feaf482da37a6b862f488e97.json"
+        },
+        {
+          "trace_id": "7fe1811fdde99ad8d2ad0db812fb9049",
+          "ts_ns": 1797619885944297837,
+          "run_id": "C3-r02-20261218T184854Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "102.087",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r02-20261218T184854Z",
+          "trace_file": "server/traces/7fe1811fdde99ad8d2ad0db812fb9049.json"
+        }
+      ],
+      "issues": [],
+      "inputs": [
+        {
+          "path": "manifest.json",
+          "sha256": "1373f6b91718213b7150456eedf330c0cc2bfd3361960b964dd22ffe42b76a41"
+        },
+        {
+          "path": "analysis/phases.csv",
+          "sha256": "15f103348484af2edd80f0097da77815be4a50be6b5a7092d4cd41b69441757a"
+        },
+        {
+          "path": "server/prom-cpu_host_pct.json",
+          "sha256": "3aaad5198ea98858de8dec396260d834885af5d747cabf64d13abdd9f72482ac"
+        },
+        {
+          "path": "server/prom-mem_available_bytes.json",
+          "sha256": "dca93dc19c8c101fa91ab28ff050f303f83e5b8d5018e585c5f59988a40c7f3f"
+        },
+        {
+          "path": "server/prom-rps_work.json",
+          "sha256": "d1b89e10ad3e7538a9d9efcc80cf76934225525376b5e979e63f0b127ec66b85"
+        },
+        {
+          "path": "server/prom-p95_server_ms.json",
+          "sha256": "00d1763f65796ce50626b6bdaabc9bf8718a6c74801ebec968f500a34ff9915d"
+        },
+        {
+          "path": "server/prom-p99_server_ms.json",
+          "sha256": "3967566575ec035b0d05c4607ae96e6de780ee98bdab9551870a920ce3ffdd96"
+        },
+        {
+          "path": "server/prom-up.json",
+          "sha256": "56ee464cb431a8c13db6d69d7d7cdf830ff5112a57b1aa103a749fba5b54dff3"
+        },
+        {
+          "path": "server/loki-api.jsonl",
+          "sha256": "2a119c655c37e2b50a77432d6d160e9b8aaa93482bbad102cdea67efca22ff6a"
+        },
+        {
+          "path": "server/traces/01c08118c5b2c07e78ea04dc91b9883f.json",
+          "sha256": "f1876928430df4796ebedee049d381f3c13bbe06fd9f0cd398acd8f92b6edc14"
+        },
+        {
+          "path": "server/traces/01d13c8a735c2c5feab4f585487597ea.json",
+          "sha256": "1bc0ff9bb3ada33acf29601de10b801b13adfe44abb3547284bec8f543b81964"
+        },
+        {
+          "path": "server/traces/028ce8ee0609507c5c66e02f83ee40ab.json",
+          "sha256": "7f99212d822d1626f5b2e8749ed4339adca9d8676de7ac8b08fad658cd3cee08"
+        },
+        {
+          "path": "server/traces/04cdf68e0e8f5e2ba5992eb8f3ea57ac.json",
+          "sha256": "9bfcb1f834a094a918f672aa01e90620eeb1e171f0869d06b29c19422eb28e60"
+        },
+        {
+          "path": "server/traces/05c7c739e751cc8214239bdc16b0b68c.json",
+          "sha256": "c8682e6c99fa45f2382fdfd59a47dd918aa17f4e986b358e60383243fadd4a0b"
+        },
+        {
+          "path": "server/traces/0636c5eb52fc89510f06845b895638d3.json",
+          "sha256": "b11e7cdc58c58be58ffb91cd897d605ab238430ee5ca2dc36307c9bbc0b7fbb6"
+        },
+        {
+          "path": "server/traces/073e767bbaef41334c60dc1cf38f27a3.json",
+          "sha256": "66ea3d3c14ad290a4d58aa6681aad3fbdbf801e303fa5b808a073e8f286cb040"
+        },
+        {
+          "path": "server/traces/07edce0c026fa9e60d32a5a2ee46a5dc.json",
+          "sha256": "52e524bea081b9b3f1dfcc46a3f7b072645977c7dfd0b315646b3b605f45863b"
+        },
+        {
+          "path": "server/traces/08d1e37bb95633bdcd01e544ef683468.json",
+          "sha256": "eef492e6b5c889ea8494f3303a2baa5ec9780c6851597922eb50f71a9d900160"
+        },
+        {
+          "path": "server/traces/099155571d71cee423d3fc4e03c7bfea.json",
+          "sha256": "4533325c686a23d9521081879aa3cea620d6e80c4a413dc1857566ae31febb1a"
+        },
+        {
+          "path": "server/traces/1399f404fd02c27f7ca39a8f7c8ffc04.json",
+          "sha256": "1a65d57198b29828d9682f2a75173289c4c2760460cac92157c4973be37e8a99"
+        },
+        {
+          "path": "server/traces/39d55eb75ed7933732b35c4be9f173d7.json",
+          "sha256": "ead11a261c915b43a58fded98fa5ba7337255a9cb4e9a1c70ff6e0d27f2d126f"
+        },
+        {
+          "path": "server/traces/41b9efae36adf8ea525e6ccd5645b6c7.json",
+          "sha256": "cb6413da5c3c9f8d38210f71a6a8dfdbf73df0ff6a39ae9aebcb35de392ece1e"
+        },
+        {
+          "path": "server/traces/47d13b0550bbd5047e8d16fb29e89222.json",
+          "sha256": "012123fab1c5c9d4bcdb4f1e21e3f65331a5b5492d6485b74feda7219019e01f"
+        },
+        {
+          "path": "server/traces/4af8fd07700b88cb047d7588996028fb.json",
+          "sha256": "db8164698b5c5ea9443d169e3848acebb25d3bac3dedf862d53321243242d4b9"
+        },
+        {
+          "path": "server/traces/653b06555d944001bb9e973434d65646.json",
+          "sha256": "49150d8fc925a3e05cb32310040d606fe59b7f81320b43d410db17b504234df2"
+        },
+        {
+          "path": "server/traces/721c85826fce4aa6c9fb89096f1c65b4.json",
+          "sha256": "f7b6d6b79c5d5c9a0ef393f23dedcbe51c12ccbc187936f22a0db126b1e4fd31"
+        },
+        {
+          "path": "server/traces/77058a64feaf482da37a6b862f488e97.json",
+          "sha256": "552ac95b4679bf3a67b6c173e67c01036c8f662228eabc688d34db1079a5a6b5"
+        },
+        {
+          "path": "server/traces/7fe1811fdde99ad8d2ad0db812fb9049.json",
+          "sha256": "9919ee1a70d91a7cdbc5e4d776122c2e1449d6295c73f0c41934c969b0bf7037"
+        }
+      ]
+    },
+    {
+      "script": "auditar_evidencias/1.0",
+      "run_id": "C3-r03-20261218T190205Z",
+      "dados_sinteticos": false,
+      "status": "CORRELACAO_CONFIRMADA",
+      "limites": "Amostras de consulta Prometheus nao provam completude dos scrapes; correlacao por trace_id somente entre log e trace.",
+      "clock_offset_s": 0.0301,
+      "windows_server_epoch": [
+        [
+          "util",
+          1797620593.0801,
+          1797620773.0801
+        ]
+      ],
+      "metrics": {
+        "cpu_host_pct": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797620593.081,
+              "last_epoch": 1797620768.081,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "mem_available_bytes": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797620593.081,
+              "last_epoch": 1797620768.081,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "rps_work": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797620593.081,
+              "last_epoch": 1797620768.081,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p95_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797620593.081,
+              "last_epoch": 1797620768.081,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p99_server_ms": {
+          "util": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797620593.081,
+              "last_epoch": 1797620768.081,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "up": {
+          "util": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797620593.081,
+              "last_epoch": 1797620768.081,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797620593.081,
+              "last_epoch": 1797620768.081,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797620593.081,
+              "last_epoch": 1797620768.081,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 36,
+              "first_epoch": 1797620593.081,
+              "last_epoch": 1797620768.081,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 36,
+              "first_epoch": 1797620593.081,
+              "last_epoch": 1797620768.081,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 36,
+              "first_epoch": 1797620593.081,
+              "last_epoch": 1797620768.081,
+              "max_gap_s": 5.0
+            }
+          ]
+        }
+      },
+      "loki_request_completed": 2700,
+      "loki_trace_ids": 2700,
+      "pairs": [
+        {
+          "trace_id": "25197bb4d3d5bf6f44eb2e51f4791332",
+          "ts_ns": 1797620653141705361,
+          "run_id": "C3-r03-20261218T190205Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "43.607",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r03-20261218T190205Z",
+          "trace_file": "server/traces/25197bb4d3d5bf6f44eb2e51f4791332.json"
+        },
+        {
+          "trace_id": "72502f9e0bac85fba0345eb42a66ddb6",
+          "ts_ns": 1797620692334884239,
+          "run_id": "C3-r03-20261218T190205Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "116.459",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r03-20261218T190205Z",
+          "trace_file": "server/traces/72502f9e0bac85fba0345eb42a66ddb6.json"
+        },
+        {
+          "trace_id": "daf3cc929dcf011ae7d3b12da41f14ca",
+          "ts_ns": 1797620737887862311,
+          "run_id": "C3-r03-20261218T190205Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "96.34",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C3-r03-20261218T190205Z",
+          "trace_file": "server/traces/daf3cc929dcf011ae7d3b12da41f14ca.json"
+        }
+      ],
+      "issues": [],
+      "inputs": [
+        {
+          "path": "manifest.json",
+          "sha256": "70a920bf16d2015be5bae2b3264123c9f18d4f4ebd380450f32b479c2eb06be4"
+        },
+        {
+          "path": "analysis/phases.csv",
+          "sha256": "2ecaa33ec87cc68407ccbe3d4b0d4fb42ec8194f614b1a732b815d6931b1c97d"
+        },
+        {
+          "path": "server/prom-cpu_host_pct.json",
+          "sha256": "1943759bb459f206fd7ca7e6198a8f1b9bd774ca36c1dc78d7bbefe112fd1e28"
+        },
+        {
+          "path": "server/prom-mem_available_bytes.json",
+          "sha256": "00bfaf6744216552605ff30b28e975e10abc2b88b96fcb2d4a029baec34b97d2"
+        },
+        {
+          "path": "server/prom-rps_work.json",
+          "sha256": "4a3b12cfd180551eedc87c3b283049e18e3559f6e3cbe8ef04a21c97a07bd8cd"
+        },
+        {
+          "path": "server/prom-p95_server_ms.json",
+          "sha256": "8a834d0c65ed91bcdd99847a3eb94d82e49facec1650520291b49c3180904e7b"
+        },
+        {
+          "path": "server/prom-p99_server_ms.json",
+          "sha256": "2212a8cd13d16756352c6aaa72eaee4c6e11328758b6bd94bbf2579fb837cc26"
+        },
+        {
+          "path": "server/prom-up.json",
+          "sha256": "d351a89749f7bb76ef565fc2c861ebf120490335ab013feec986f15429864580"
+        },
+        {
+          "path": "server/loki-api.jsonl",
+          "sha256": "4132d33e77645db9e785b5c8082ada2c6884a7058fbd9e0a6ec500ae1f405710"
+        },
+        {
+          "path": "server/traces/25197bb4d3d5bf6f44eb2e51f4791332.json",
+          "sha256": "0fdfc35b5ff8071426fb03d931afe5d45ce393cb3062ff7dbc74c11107fcf150"
+        },
+        {
+          "path": "server/traces/72502f9e0bac85fba0345eb42a66ddb6.json",
+          "sha256": "82e12562858ed20e471ebbfa1194288b891a5b2c1729dd3f148ac5b144ba04a4"
+        },
+        {
+          "path": "server/traces/daf3cc929dcf011ae7d3b12da41f14ca.json",
+          "sha256": "22d5686cf6ff954ccea02e70445179a62e2d9914fdf5d21610c49918eecc4ad4"
+        }
+      ]
+    },
+    {
+      "script": "auditar_evidencias/1.0",
+      "run_id": "C6-r01-20261218T181708Z",
+      "dados_sinteticos": false,
+      "status": "CORRELACAO_CONFIRMADA",
+      "limites": "Amostras de consulta Prometheus nao provam completude dos scrapes; correlacao por trace_id somente entre log e trace.",
+      "clock_offset_s": 0.0848,
+      "windows_server_epoch": [
+        [
+          "antes",
+          1797617897.3608,
+          1797618078.3688
+        ],
+        [
+          "durante",
+          1797618078.3688,
+          1797618258.4068
+        ],
+        [
+          "depois",
+          1797618258.4068,
+          1797618437.5788
+        ]
+      ],
+      "metrics": {
+        "cpu_host_pct": {
+          "antes": [
+            {
+              "labels": {},
+              "samples": 37,
+              "first_epoch": 1797617897.362,
+              "last_epoch": 1797618077.362,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797618082.362,
+              "last_epoch": 1797618257.362,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797618262.362,
+              "last_epoch": 1797618437.362,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "mem_available_bytes": {
+          "antes": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 37,
+              "first_epoch": 1797617897.362,
+              "last_epoch": 1797618077.362,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797618082.362,
+              "last_epoch": 1797618257.362,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797618262.362,
+              "last_epoch": 1797618437.362,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "rps_work": {
+          "antes": [
+            {
+              "labels": {},
+              "samples": 37,
+              "first_epoch": 1797617897.362,
+              "last_epoch": 1797618077.362,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797618082.362,
+              "last_epoch": 1797618257.362,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797618262.362,
+              "last_epoch": 1797618437.362,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p95_server_ms": {
+          "antes": [
+            {
+              "labels": {},
+              "samples": 37,
+              "first_epoch": 1797617897.362,
+              "last_epoch": 1797618077.362,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797618082.362,
+              "last_epoch": 1797618257.362,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797618262.362,
+              "last_epoch": 1797618437.362,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p99_server_ms": {
+          "antes": [
+            {
+              "labels": {},
+              "samples": 37,
+              "first_epoch": 1797617897.362,
+              "last_epoch": 1797618077.362,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797618082.362,
+              "last_epoch": 1797618257.362,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797618262.362,
+              "last_epoch": 1797618437.362,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "up": {
+          "antes": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 37,
+              "first_epoch": 1797617897.362,
+              "last_epoch": 1797618077.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 37,
+              "first_epoch": 1797617897.362,
+              "last_epoch": 1797618077.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 37,
+              "first_epoch": 1797617897.362,
+              "last_epoch": 1797618077.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 37,
+              "first_epoch": 1797617897.362,
+              "last_epoch": 1797618077.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 37,
+              "first_epoch": 1797617897.362,
+              "last_epoch": 1797618077.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 37,
+              "first_epoch": 1797617897.362,
+              "last_epoch": 1797618077.362,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797618082.362,
+              "last_epoch": 1797618257.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797618082.362,
+              "last_epoch": 1797618257.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797618082.362,
+              "last_epoch": 1797618257.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 36,
+              "first_epoch": 1797618082.362,
+              "last_epoch": 1797618257.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 36,
+              "first_epoch": 1797618082.362,
+              "last_epoch": 1797618257.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 36,
+              "first_epoch": 1797618082.362,
+              "last_epoch": 1797618257.362,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797618262.362,
+              "last_epoch": 1797618437.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797618262.362,
+              "last_epoch": 1797618437.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797618262.362,
+              "last_epoch": 1797618437.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 36,
+              "first_epoch": 1797618262.362,
+              "last_epoch": 1797618437.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 36,
+              "first_epoch": 1797618262.362,
+              "last_epoch": 1797618437.362,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 36,
+              "first_epoch": 1797618262.362,
+              "last_epoch": 1797618437.362,
+              "max_gap_s": 5.0
+            }
+          ]
+        }
+      },
+      "loki_request_completed": 2161,
+      "loki_trace_ids": 2161,
+      "pairs": [
+        {
+          "trace_id": "003afbd69eae74b4ee7c6744698e6002",
+          "ts_ns": 1797617995410759057,
+          "run_id": "C6-r01-20261218T181708Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "42.12",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r01-20261218T181708Z",
+          "trace_file": "server/traces/003afbd69eae74b4ee7c6744698e6002.json"
+        },
+        {
+          "trace_id": "03174c6923bd2fb3b0976cbaef8ad8cf",
+          "ts_ns": 1797617995910145072,
+          "run_id": "C6-r01-20261218T181708Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.077",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r01-20261218T181708Z",
+          "trace_file": "server/traces/03174c6923bd2fb3b0976cbaef8ad8cf.json"
+        },
+        {
+          "trace_id": "040cac21915075f73a37f21d61fd3378",
+          "ts_ns": 1797618002643245747,
+          "run_id": "C6-r01-20261218T181708Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.966",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r01-20261218T181708Z",
+          "trace_file": "server/traces/040cac21915075f73a37f21d61fd3378.json"
+        },
+        {
+          "trace_id": "05b4e9d361a49d118b75eb37220150de",
+          "ts_ns": 1797618003140190682,
+          "run_id": "C6-r01-20261218T181708Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "40.075",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r01-20261218T181708Z",
+          "trace_file": "server/traces/05b4e9d361a49d118b75eb37220150de.json"
+        },
+        {
+          "trace_id": "080179f96e18261279a571a9e0850b07",
+          "ts_ns": 1797618004131957934,
+          "run_id": "C6-r01-20261218T181708Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "36.369",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r01-20261218T181708Z",
+          "trace_file": "server/traces/080179f96e18261279a571a9e0850b07.json"
+        },
+        {
+          "trace_id": "0a13c621b9e2e55f7eabc89d320dbd35",
+          "ts_ns": 1797618003889250643,
+          "run_id": "C6-r01-20261218T181708Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "42.269",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r01-20261218T181708Z",
+          "trace_file": "server/traces/0a13c621b9e2e55f7eabc89d320dbd35.json"
+        },
+        {
+          "trace_id": "0f22ff8f5cdfd3ce8bae1a875cf0fd95",
+          "ts_ns": 1797617994661725723,
+          "run_id": "C6-r01-20261218T181708Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.617",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r01-20261218T181708Z",
+          "trace_file": "server/traces/0f22ff8f5cdfd3ce8bae1a875cf0fd95.json"
+        },
+        {
+          "trace_id": "112eb808f9ca973ac3c052b5f1693280",
+          "ts_ns": 1797617999901563735,
+          "run_id": "C6-r01-20261218T181708Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.08",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r01-20261218T181708Z",
+          "trace_file": "server/traces/112eb808f9ca973ac3c052b5f1693280.json"
+        },
+        {
+          "trace_id": "119df8fcf38081d823da464c7f6bb651",
+          "ts_ns": 1797618009865164420,
+          "run_id": "C6-r01-20261218T181708Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.17",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r01-20261218T181708Z",
+          "trace_file": "server/traces/119df8fcf38081d823da464c7f6bb651.json"
+        },
+        {
+          "trace_id": "17045f396dd963c5b67d95b970607ce3",
+          "ts_ns": 1797617994411855326,
+          "run_id": "C6-r01-20261218T181708Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "42.249",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r01-20261218T181708Z",
+          "trace_file": "server/traces/17045f396dd963c5b67d95b970607ce3.json"
+        },
+        {
+          "trace_id": "ab279c09761ccffe894a0ec07178d197",
+          "ts_ns": 1797618437366184766,
+          "run_id": "C6-r01-20261218T181708Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.751",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r01-20261218T181708Z",
+          "trace_file": "server/traces/ab279c09761ccffe894a0ec07178d197.json"
+        },
+        {
+          "trace_id": "eb0433f0b10b7439a5310db7427a0af2",
+          "ts_ns": 1797618137464568933,
+          "run_id": "C6-r01-20261218T181708Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "42.047",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r01-20261218T181708Z",
+          "trace_file": "server/traces/eb0433f0b10b7439a5310db7427a0af2.json"
+        }
+      ],
+      "issues": [],
+      "inputs": [
+        {
+          "path": "manifest.json",
+          "sha256": "8ea83ae03914581eb19937c44210efb254d0ece05bf6916f51f14641c4cfbd14"
+        },
+        {
+          "path": "analysis/phases.csv",
+          "sha256": "82df795c38bd37636f1ab18cd7535b3df49dcd8562dde561ef9324270a7b07d3"
+        },
+        {
+          "path": "server/prom-cpu_host_pct.json",
+          "sha256": "c42539c0d8fe0301b036adc30b2e7df39351b5c27ad923d3bf4338bf421f44ea"
+        },
+        {
+          "path": "server/prom-mem_available_bytes.json",
+          "sha256": "dc78780ed1980b2fcb0304cbe5a49fa7dbc062b8071ae0c134543039f8fb35d9"
+        },
+        {
+          "path": "server/prom-rps_work.json",
+          "sha256": "faf7c014955c0f2c019b2967c4b501e5e04c27d9e69ce7ced5439130120af4ad"
+        },
+        {
+          "path": "server/prom-p95_server_ms.json",
+          "sha256": "256907a5dd47124fb7b44626e1458e4108bcaf98ab9d533b7c49af2570d28c74"
+        },
+        {
+          "path": "server/prom-p99_server_ms.json",
+          "sha256": "d6a12c3ec18472f4c9146bd17828f1a4d4ad89b578309b1742f03ed7479c9c69"
+        },
+        {
+          "path": "server/prom-up.json",
+          "sha256": "b3a581a9380d4178db678659ab06b5489e2a348eddd9258326fdbe3d032279de"
+        },
+        {
+          "path": "server/loki-api.jsonl",
+          "sha256": "5714e2a7f0cf94b9132a50d8a7f766cbd87397d0b925e02a804285909dfbb455"
+        },
+        {
+          "path": "server/traces/003afbd69eae74b4ee7c6744698e6002.json",
+          "sha256": "3d1daabe070ff6b1995be1b2aee5cbd92c288189da52f2feba01d8fc4da6e328"
+        },
+        {
+          "path": "server/traces/03174c6923bd2fb3b0976cbaef8ad8cf.json",
+          "sha256": "9c4315c7704aedb8d13533e00704299de5d915cdff7b09ac91a7ae34d8bb45d0"
+        },
+        {
+          "path": "server/traces/040cac21915075f73a37f21d61fd3378.json",
+          "sha256": "994201325bb4955da91212b4c177e0ac460d32672289a6a08ad80c100ef4b54b"
+        },
+        {
+          "path": "server/traces/05b4e9d361a49d118b75eb37220150de.json",
+          "sha256": "61026d8e4e77eebfd7155027758edfbde946edb1ff8badc270ec4371634f41c8"
+        },
+        {
+          "path": "server/traces/080179f96e18261279a571a9e0850b07.json",
+          "sha256": "0a4cf7523c2a144cff20a1e27336343778a29d0fcf95dc7250afeb378eab2912"
+        },
+        {
+          "path": "server/traces/0a13c621b9e2e55f7eabc89d320dbd35.json",
+          "sha256": "c2b3a0461a6819dbcc94085ba64ea71486149c761889129792b7fe6b79e52dcd"
+        },
+        {
+          "path": "server/traces/0f22ff8f5cdfd3ce8bae1a875cf0fd95.json",
+          "sha256": "e8baffaade3c70640da6f36e3e71ad663fdabf96cc1048dcaf2c8ecf2fda0de7"
+        },
+        {
+          "path": "server/traces/112eb808f9ca973ac3c052b5f1693280.json",
+          "sha256": "4549f66cb7c905beb71a3be8204374e4337d61e396bb83f5e5a1c4300cacd813"
+        },
+        {
+          "path": "server/traces/119df8fcf38081d823da464c7f6bb651.json",
+          "sha256": "4f75ab08ffb49cd92d7c6ba92ed2e02780e0d50530d9dd08e3bdd196b970aa19"
+        },
+        {
+          "path": "server/traces/17045f396dd963c5b67d95b970607ce3.json",
+          "sha256": "2e8d580f4d3d115302100ac6c2a106e1dd171196d81fda7f495114ae08bb194d"
+        },
+        {
+          "path": "server/traces/ab279c09761ccffe894a0ec07178d197.json",
+          "sha256": "b8566ac47e9f2f92b666f4013081cba2aa8a45f82dc10cc7d61210e178b22ad3"
+        },
+        {
+          "path": "server/traces/eb0433f0b10b7439a5310db7427a0af2.json",
+          "sha256": "1339b40545e15ac2f47e4a1f3029672e0eca1c9c398e4c5dfc614db946738aed"
+        }
+      ]
+    },
+    {
+      "script": "auditar_evidencias/1.0",
+      "run_id": "C6-r02-20261218T183619Z",
+      "dados_sinteticos": false,
+      "status": "CORRELACAO_CONFIRMADA",
+      "limites": "Amostras de consulta Prometheus nao provam completude dos scrapes; correlacao por trace_id somente entre log e trace.",
+      "clock_offset_s": 0.0078,
+      "windows_server_epoch": [
+        [
+          "antes",
+          1797619047.8228002,
+          1797619228.9388
+        ],
+        [
+          "durante",
+          1797619228.9388,
+          1797619408.9748
+        ],
+        [
+          "depois",
+          1797619408.9748,
+          1797619588.0208
+        ]
+      ],
+      "metrics": {
+        "cpu_host_pct": {
+          "antes": [
+            {
+              "labels": {},
+              "samples": 37,
+              "first_epoch": 1797619047.823,
+              "last_epoch": 1797619227.823,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797619232.823,
+              "last_epoch": 1797619407.823,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797619412.823,
+              "last_epoch": 1797619587.823,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "mem_available_bytes": {
+          "antes": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 37,
+              "first_epoch": 1797619047.823,
+              "last_epoch": 1797619227.823,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797619232.823,
+              "last_epoch": 1797619407.823,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797619412.823,
+              "last_epoch": 1797619587.823,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "rps_work": {
+          "antes": [
+            {
+              "labels": {},
+              "samples": 37,
+              "first_epoch": 1797619047.823,
+              "last_epoch": 1797619227.823,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797619232.823,
+              "last_epoch": 1797619407.823,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797619412.823,
+              "last_epoch": 1797619587.823,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p95_server_ms": {
+          "antes": [
+            {
+              "labels": {},
+              "samples": 37,
+              "first_epoch": 1797619047.823,
+              "last_epoch": 1797619227.823,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797619232.823,
+              "last_epoch": 1797619407.823,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797619412.823,
+              "last_epoch": 1797619587.823,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p99_server_ms": {
+          "antes": [
+            {
+              "labels": {},
+              "samples": 37,
+              "first_epoch": 1797619047.823,
+              "last_epoch": 1797619227.823,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797619232.823,
+              "last_epoch": 1797619407.823,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797619412.823,
+              "last_epoch": 1797619587.823,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "up": {
+          "antes": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 37,
+              "first_epoch": 1797619047.823,
+              "last_epoch": 1797619227.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 37,
+              "first_epoch": 1797619047.823,
+              "last_epoch": 1797619227.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 37,
+              "first_epoch": 1797619047.823,
+              "last_epoch": 1797619227.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 37,
+              "first_epoch": 1797619047.823,
+              "last_epoch": 1797619227.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 37,
+              "first_epoch": 1797619047.823,
+              "last_epoch": 1797619227.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 37,
+              "first_epoch": 1797619047.823,
+              "last_epoch": 1797619227.823,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797619232.823,
+              "last_epoch": 1797619407.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797619232.823,
+              "last_epoch": 1797619407.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797619232.823,
+              "last_epoch": 1797619407.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 36,
+              "first_epoch": 1797619232.823,
+              "last_epoch": 1797619407.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 36,
+              "first_epoch": 1797619232.823,
+              "last_epoch": 1797619407.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 36,
+              "first_epoch": 1797619232.823,
+              "last_epoch": 1797619407.823,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797619412.823,
+              "last_epoch": 1797619587.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797619412.823,
+              "last_epoch": 1797619587.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797619412.823,
+              "last_epoch": 1797619587.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 36,
+              "first_epoch": 1797619412.823,
+              "last_epoch": 1797619587.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 36,
+              "first_epoch": 1797619412.823,
+              "last_epoch": 1797619587.823,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 36,
+              "first_epoch": 1797619412.823,
+              "last_epoch": 1797619587.823,
+              "max_gap_s": 5.0
+            }
+          ]
+        }
+      },
+      "loki_request_completed": 2161,
+      "loki_trace_ids": 2161,
+      "pairs": [
+        {
+          "trace_id": "0340c0478e24ffb254184ef44c6669a2",
+          "ts_ns": 1797619367732130750,
+          "run_id": "C6-r02-20261218T183619Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.077",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r02-20261218T183619Z",
+          "trace_file": "server/traces/0340c0478e24ffb254184ef44c6669a2.json"
+        },
+        {
+          "trace_id": "09f66d082c2b5b4c13d59b89960f7208",
+          "ts_ns": 1797619372738862575,
+          "run_id": "C6-r02-20261218T183619Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.273",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r02-20261218T183619Z",
+          "trace_file": "server/traces/09f66d082c2b5b4c13d59b89960f7208.json"
+        },
+        {
+          "trace_id": "0a797a0d7cb6ba67ee708626e628a724",
+          "ts_ns": 1797619363501267989,
+          "run_id": "C6-r02-20261218T183619Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.735",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r02-20261218T183619Z",
+          "trace_file": "server/traces/0a797a0d7cb6ba67ee708626e628a724.json"
+        },
+        {
+          "trace_id": "0b992656cc1fc99b00d786d2199e3a42",
+          "ts_ns": 1797619370473218929,
+          "run_id": "C6-r02-20261218T183619Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "43.757",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r02-20261218T183619Z",
+          "trace_file": "server/traces/0b992656cc1fc99b00d786d2199e3a42.json"
+        },
+        {
+          "trace_id": "0bee7af690fd1db82a494284eb874f83",
+          "ts_ns": 1797619374001783872,
+          "run_id": "C6-r02-20261218T183619Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.785",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r02-20261218T183619Z",
+          "trace_file": "server/traces/0bee7af690fd1db82a494284eb874f83.json"
+        },
+        {
+          "trace_id": "1698e03903d696b56b34da6882972d28",
+          "ts_ns": 1797619361758607840,
+          "run_id": "C6-r02-20261218T183619Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.79",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r02-20261218T183619Z",
+          "trace_file": "server/traces/1698e03903d696b56b34da6882972d28.json"
+        },
+        {
+          "trace_id": "1e16e0e58bbca3d240e98ec14b86268a",
+          "ts_ns": 1797619371196805570,
+          "run_id": "C6-r02-20261218T183619Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "18.259",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r02-20261218T183619Z",
+          "trace_file": "server/traces/1e16e0e58bbca3d240e98ec14b86268a.json"
+        },
+        {
+          "trace_id": "282fd9000ec2bdeea9c748f9fad4049e",
+          "ts_ns": 1797619368978361079,
+          "run_id": "C6-r02-20261218T183619Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "42.635",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r02-20261218T183619Z",
+          "trace_file": "server/traces/282fd9000ec2bdeea9c748f9fad4049e.json"
+        },
+        {
+          "trace_id": "2a4f95ad196cba1249e489f1931ae6af",
+          "ts_ns": 1797619371475536685,
+          "run_id": "C6-r02-20261218T183619Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "42.063",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r02-20261218T183619Z",
+          "trace_file": "server/traces/2a4f95ad196cba1249e489f1931ae6af.json"
+        },
+        {
+          "trace_id": "2bcddf8d51c4214cecbeefdfaebb26dd",
+          "ts_ns": 1797619369973011819,
+          "run_id": "C6-r02-20261218T183619Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.613",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r02-20261218T183619Z",
+          "trace_file": "server/traces/2bcddf8d51c4214cecbeefdfaebb26dd.json"
+        },
+        {
+          "trace_id": "3bf7d7f1172b82625c97d16355263cb6",
+          "ts_ns": 1797619587891442724,
+          "run_id": "C6-r02-20261218T183619Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.627",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r02-20261218T183619Z",
+          "trace_file": "server/traces/3bf7d7f1172b82625c97d16355263cb6.json"
+        },
+        {
+          "trace_id": "a84f4e93220998cafd772b77f6e32b11",
+          "ts_ns": 1797619288037690716,
+          "run_id": "C6-r02-20261218T183619Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.637",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r02-20261218T183619Z",
+          "trace_file": "server/traces/a84f4e93220998cafd772b77f6e32b11.json"
+        }
+      ],
+      "issues": [],
+      "inputs": [
+        {
+          "path": "manifest.json",
+          "sha256": "0119edf5428bb79dadfafa74d23ad0b393dd176c16f584e1af1a965fe8c14548"
+        },
+        {
+          "path": "analysis/phases.csv",
+          "sha256": "4d9dc50384b9e5e1a4c45429182a86a4228548fb663e99437b25525bb69ad6f3"
+        },
+        {
+          "path": "server/prom-cpu_host_pct.json",
+          "sha256": "0e168d94c9fe3f5b874669223f67e4a555fe8169502949dfa76e06a19364b00a"
+        },
+        {
+          "path": "server/prom-mem_available_bytes.json",
+          "sha256": "623cdfd0a5b775b87e1520e37037935ef35308d8be68fd19c2d944d1c092e28c"
+        },
+        {
+          "path": "server/prom-rps_work.json",
+          "sha256": "55d6f697265100f6de87aaa3fbab3fa2c63f84c9ec816efec0a747352e8837e9"
+        },
+        {
+          "path": "server/prom-p95_server_ms.json",
+          "sha256": "abd4129354b015058781b339c753a17d486a6037ced4701927afc6d29cc87510"
+        },
+        {
+          "path": "server/prom-p99_server_ms.json",
+          "sha256": "6f7449f5666e2f7553b36eb1a1d5ab87fec4a04a1c4c21d4bc49487d180d8b57"
+        },
+        {
+          "path": "server/prom-up.json",
+          "sha256": "25b7892236f218866b489345f7406e8e39dd368c5e5df81cecc21916081c82a7"
+        },
+        {
+          "path": "server/loki-api.jsonl",
+          "sha256": "417b419fa408b003336468bc135e2967d52aa614713d58c85ed53cb0637b636d"
+        },
+        {
+          "path": "server/traces/0340c0478e24ffb254184ef44c6669a2.json",
+          "sha256": "9fa60ea1999427fc1a809af8aad59fdb2c95c0b0aa16447721e9067d722d49ca"
+        },
+        {
+          "path": "server/traces/09f66d082c2b5b4c13d59b89960f7208.json",
+          "sha256": "b2cb447cd2f26c0d06498020254468eef5703e3da9f0aa22597a1278bde52984"
+        },
+        {
+          "path": "server/traces/0a797a0d7cb6ba67ee708626e628a724.json",
+          "sha256": "4694f632686bade1518704c7709d675b2604e7c869a08f7a5bd8eeaeccccd591"
+        },
+        {
+          "path": "server/traces/0b992656cc1fc99b00d786d2199e3a42.json",
+          "sha256": "4803481a0a9158a9260e2901f7f980bf72af446e4d195e7f84ac7ad35358bb68"
+        },
+        {
+          "path": "server/traces/0bee7af690fd1db82a494284eb874f83.json",
+          "sha256": "87556552624e210887f5e650b366b85163edd5572718dfa9414eab842fe2b548"
+        },
+        {
+          "path": "server/traces/1698e03903d696b56b34da6882972d28.json",
+          "sha256": "7e4025473085ebfc1d2f44484bd9e77c9e1af12e9b24de216171c679beb67e9e"
+        },
+        {
+          "path": "server/traces/1e16e0e58bbca3d240e98ec14b86268a.json",
+          "sha256": "e7b2b912b6c8f0cef7d7f752f508642277c32d063fc4a7915c64fd5a45affa5e"
+        },
+        {
+          "path": "server/traces/282fd9000ec2bdeea9c748f9fad4049e.json",
+          "sha256": "80d30454084dd8c8023beabb7566178a4d707c646d314138cb6a36bb212bac80"
+        },
+        {
+          "path": "server/traces/2a4f95ad196cba1249e489f1931ae6af.json",
+          "sha256": "e3c57a15c38ad2b78a23e890e78ac8aba1e7eb38981a27c23caec1c661487695"
+        },
+        {
+          "path": "server/traces/2bcddf8d51c4214cecbeefdfaebb26dd.json",
+          "sha256": "97cedaececf008718230ee4d821e25a1a25f52052bb1c30f26aa6611895ef295"
+        },
+        {
+          "path": "server/traces/3bf7d7f1172b82625c97d16355263cb6.json",
+          "sha256": "338e971dc9ad9df43c82e4729b5b985a3d7a9646ee4329f91d0782ebefbf11be"
+        },
+        {
+          "path": "server/traces/a84f4e93220998cafd772b77f6e32b11.json",
+          "sha256": "f9c5e9092205348d653dbcacff1be2521801e39934e7612f18e9b848c49475aa"
+        }
+      ]
+    },
+    {
+      "script": "auditar_evidencias/1.0",
+      "run_id": "C6-r03-20261218T190840Z",
+      "dados_sinteticos": false,
+      "status": "CORRELACAO_CONFIRMADA",
+      "limites": "Amostras de consulta Prometheus nao provam completude dos scrapes; correlacao por trace_id somente entre log e trace.",
+      "clock_offset_s": 0.0524,
+      "windows_server_epoch": [
+        [
+          "antes",
+          1797620988.7574,
+          1797621169.8294
+        ],
+        [
+          "durante",
+          1797621169.8294,
+          1797621349.8664
+        ],
+        [
+          "depois",
+          1797621349.8664,
+          1797621528.7124002
+        ]
+      ],
+      "metrics": {
+        "cpu_host_pct": {
+          "antes": [
+            {
+              "labels": {},
+              "samples": 37,
+              "first_epoch": 1797620988.758,
+              "last_epoch": 1797621168.758,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797621173.758,
+              "last_epoch": 1797621348.758,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {},
+              "samples": 35,
+              "first_epoch": 1797621353.758,
+              "last_epoch": 1797621523.758,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "mem_available_bytes": {
+          "antes": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 37,
+              "first_epoch": 1797620988.758,
+              "last_epoch": 1797621168.758,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797621173.758,
+              "last_epoch": 1797621348.758,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {
+                "__name__": "node_memory_MemAvailable_bytes",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 35,
+              "first_epoch": 1797621353.758,
+              "last_epoch": 1797621523.758,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "rps_work": {
+          "antes": [
+            {
+              "labels": {},
+              "samples": 37,
+              "first_epoch": 1797620988.758,
+              "last_epoch": 1797621168.758,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797621173.758,
+              "last_epoch": 1797621348.758,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {},
+              "samples": 35,
+              "first_epoch": 1797621353.758,
+              "last_epoch": 1797621523.758,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p95_server_ms": {
+          "antes": [
+            {
+              "labels": {},
+              "samples": 37,
+              "first_epoch": 1797620988.758,
+              "last_epoch": 1797621168.758,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797621173.758,
+              "last_epoch": 1797621348.758,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {},
+              "samples": 35,
+              "first_epoch": 1797621353.758,
+              "last_epoch": 1797621523.758,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "p99_server_ms": {
+          "antes": [
+            {
+              "labels": {},
+              "samples": 37,
+              "first_epoch": 1797620988.758,
+              "last_epoch": 1797621168.758,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {},
+              "samples": 36,
+              "first_epoch": 1797621173.758,
+              "last_epoch": 1797621348.758,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {},
+              "samples": 35,
+              "first_epoch": 1797621353.758,
+              "last_epoch": 1797621523.758,
+              "max_gap_s": 5.0
+            }
+          ]
+        },
+        "up": {
+          "antes": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 37,
+              "first_epoch": 1797620988.758,
+              "last_epoch": 1797621168.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 37,
+              "first_epoch": 1797620988.758,
+              "last_epoch": 1797621168.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 37,
+              "first_epoch": 1797620988.758,
+              "last_epoch": 1797621168.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 37,
+              "first_epoch": 1797620988.758,
+              "last_epoch": 1797621168.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 37,
+              "first_epoch": 1797620988.758,
+              "last_epoch": 1797621168.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 37,
+              "first_epoch": 1797620988.758,
+              "last_epoch": 1797621168.758,
+              "max_gap_s": 5.0
+            }
+          ],
+          "durante": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 36,
+              "first_epoch": 1797621173.758,
+              "last_epoch": 1797621348.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797621173.758,
+              "last_epoch": 1797621348.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 36,
+              "first_epoch": 1797621173.758,
+              "last_epoch": 1797621348.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 36,
+              "first_epoch": 1797621173.758,
+              "last_epoch": 1797621348.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 36,
+              "first_epoch": 1797621173.758,
+              "last_epoch": 1797621348.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 36,
+              "first_epoch": 1797621173.758,
+              "last_epoch": 1797621348.758,
+              "max_gap_s": 5.0
+            }
+          ],
+          "depois": [
+            {
+              "labels": {
+                "__name__": "up",
+                "host": "observabilitylab",
+                "instance": "host.docker.internal:9100",
+                "job": "node"
+              },
+              "samples": 35,
+              "first_epoch": 1797621353.758,
+              "last_epoch": 1797621523.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8888",
+                "job": "otel-collector"
+              },
+              "samples": 35,
+              "first_epoch": 1797621353.758,
+              "last_epoch": 1797621523.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "collector:8889",
+                "job": "app-via-collector"
+              },
+              "samples": 35,
+              "first_epoch": 1797621353.758,
+              "last_epoch": 1797621523.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "localhost:9090",
+                "job": "prometheus"
+              },
+              "samples": 35,
+              "first_epoch": 1797621353.758,
+              "last_epoch": 1797621523.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "loki:3100",
+                "job": "loki"
+              },
+              "samples": 35,
+              "first_epoch": 1797621353.758,
+              "last_epoch": 1797621523.758,
+              "max_gap_s": 5.0
+            },
+            {
+              "labels": {
+                "__name__": "up",
+                "instance": "tempo:3200",
+                "job": "tempo"
+              },
+              "samples": 35,
+              "first_epoch": 1797621353.758,
+              "last_epoch": 1797621523.758,
+              "max_gap_s": 5.0
+            }
+          ]
+        }
+      },
+      "loki_request_completed": 2160,
+      "loki_trace_ids": 2160,
+      "pairs": [
+        {
+          "trace_id": "035daaa0f7554e939d5484ec40e68009",
+          "ts_ns": 1797621144032923367,
+          "run_id": "C6-r03-20261218T190840Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.646",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r03-20261218T190840Z",
+          "trace_file": "server/traces/035daaa0f7554e939d5484ec40e68009.json"
+        },
+        {
+          "trace_id": "042dfd7c1b40e46abd9b3bbf753b0bc9",
+          "ts_ns": 1797621152820048347,
+          "run_id": "C6-r03-20261218T190840Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "42.044",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r03-20261218T190840Z",
+          "trace_file": "server/traces/042dfd7c1b40e46abd9b3bbf753b0bc9.json"
+        },
+        {
+          "trace_id": "049af565dcfca710acdd77f8c97ec8fa",
+          "ts_ns": 1797621144779292886,
+          "run_id": "C6-r03-20261218T190840Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "40.951",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r03-20261218T190840Z",
+          "trace_file": "server/traces/049af565dcfca710acdd77f8c97ec8fa.json"
+        },
+        {
+          "trace_id": "05d5a7c0a67883af5e2f2dc297bca20d",
+          "ts_ns": 1797621134810486132,
+          "run_id": "C6-r03-20261218T190840Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.266",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r03-20261218T190840Z",
+          "trace_file": "server/traces/05d5a7c0a67883af5e2f2dc297bca20d.json"
+        },
+        {
+          "trace_id": "0710971c438a62bfbde4a99ac082daa5",
+          "ts_ns": 1797621155576939041,
+          "run_id": "C6-r03-20261218T190840Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.524",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r03-20261218T190840Z",
+          "trace_file": "server/traces/0710971c438a62bfbde4a99ac082daa5.json"
+        },
+        {
+          "trace_id": "07c587b42f105c74a98739f96ac0dab0",
+          "ts_ns": 1797621157579597931,
+          "run_id": "C6-r03-20261218T190840Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.939",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r03-20261218T190840Z",
+          "trace_file": "server/traces/07c587b42f105c74a98739f96ac0dab0.json"
+        },
+        {
+          "trace_id": "0872af5ea95e7529d158682e87135ab7",
+          "ts_ns": 1797621162800730697,
+          "run_id": "C6-r03-20261218T190840Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "18.79",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r03-20261218T190840Z",
+          "trace_file": "server/traces/0872af5ea95e7529d158682e87135ab7.json"
+        },
+        {
+          "trace_id": "090ec259119005f28b3ddb8cb2ba8303",
+          "ts_ns": 1797621152323267920,
+          "run_id": "C6-r03-20261218T190840Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "47.902",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r03-20261218T190840Z",
+          "trace_file": "server/traces/090ec259119005f28b3ddb8cb2ba8303.json"
+        },
+        {
+          "trace_id": "09e95858fcbe45b68b3e53c33274d714",
+          "ts_ns": 1797621158073094752,
+          "run_id": "C6-r03-20261218T190840Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "36.036",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r03-20261218T190840Z",
+          "trace_file": "server/traces/09e95858fcbe45b68b3e53c33274d714.json"
+        },
+        {
+          "trace_id": "0c82a3dc87fa47878497199424176e2c",
+          "ts_ns": 1797621161562951497,
+          "run_id": "C6-r03-20261218T190840Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "28.961",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r03-20261218T190840Z",
+          "trace_file": "server/traces/0c82a3dc87fa47878497199424176e2c.json"
+        },
+        {
+          "trace_id": "420d01255bbd7dd5180d85f335a4542a",
+          "ts_ns": 1797621228925383396,
+          "run_id": "C6-r03-20261218T190840Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "42.356",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r03-20261218T190840Z",
+          "trace_file": "server/traces/420d01255bbd7dd5180d85f335a4542a.json"
+        },
+        {
+          "trace_id": "cd20db2016e165e9ea06199abe65aaed",
+          "ts_ns": 1797621528582351957,
+          "run_id": "C6-r03-20261218T190840Z",
+          "route": "/work",
+          "status_code": "200",
+          "duration_ms": "41.637",
+          "span_names": [
+            "GET /work",
+            "calcular_hash",
+            "validar_entrada"
+          ],
+          "matching_run_id": "C6-r03-20261218T190840Z",
+          "trace_file": "server/traces/cd20db2016e165e9ea06199abe65aaed.json"
+        }
+      ],
+      "issues": [],
+      "inputs": [
+        {
+          "path": "manifest.json",
+          "sha256": "3543c1305a7530a0ba27d885acd212bdd21ac69ec4e4ea9ad16d52073cbc3df2"
+        },
+        {
+          "path": "analysis/phases.csv",
+          "sha256": "c18a0b32c3277f7547fdb9b2f8860bbcc074662af91a1137983b28987fe29c87"
+        },
+        {
+          "path": "server/prom-cpu_host_pct.json",
+          "sha256": "2665dd35dc5aa118b14a86c7d0bb26f2c683d4876cd4e4e03fe4131c5944d04d"
+        },
+        {
+          "path": "server/prom-mem_available_bytes.json",
+          "sha256": "80f7ba12d989312c0cd889eed228769d0aa3071e3c7b9909cc14731490119f47"
+        },
+        {
+          "path": "server/prom-rps_work.json",
+          "sha256": "565599bbbdccd92c8059c89847df03eeb4c597d559499426e364cd193635a4e1"
+        },
+        {
+          "path": "server/prom-p95_server_ms.json",
+          "sha256": "014e61c34fafa47b83a699f38c55826a1bb8ea3f345e1e78bb63651fa5bdc41f"
+        },
+        {
+          "path": "server/prom-p99_server_ms.json",
+          "sha256": "f18f3f7fa1002578a5009d001655eafa4b76c6a0a220f4d3e4d60585c3b4ff48"
+        },
+        {
+          "path": "server/prom-up.json",
+          "sha256": "57467710925a6ddb1dcc46ef834dd8a7986271422d3e37296f27f31e6e848f71"
+        },
+        {
+          "path": "server/loki-api.jsonl",
+          "sha256": "07d02f332464cc1139f45bff3f3566571d2def191b07542c7f46bf10ff1b30ea"
+        },
+        {
+          "path": "server/traces/035daaa0f7554e939d5484ec40e68009.json",
+          "sha256": "176506370056a9bf76684ee3ef2d3b9dc4f8da3de5b853882fcfe31e50fc9e01"
+        },
+        {
+          "path": "server/traces/042dfd7c1b40e46abd9b3bbf753b0bc9.json",
+          "sha256": "36092449ac418512290e2a35ec06586ce5cac9029510fdd19cb3c96013f87394"
+        },
+        {
+          "path": "server/traces/049af565dcfca710acdd77f8c97ec8fa.json",
+          "sha256": "f2994ed58745f9014b35f7136764679133d4df9b0172172f27573fbad7d14a6e"
+        },
+        {
+          "path": "server/traces/05d5a7c0a67883af5e2f2dc297bca20d.json",
+          "sha256": "3926a57057a29da5bfc295de8a43b0f2585615cbbfea6eb29257cabb10b6ec1c"
+        },
+        {
+          "path": "server/traces/0710971c438a62bfbde4a99ac082daa5.json",
+          "sha256": "2607b249db3ed6ee187e549ff93af6612c728b472a388ad1b3b7a942b73afe90"
+        },
+        {
+          "path": "server/traces/07c587b42f105c74a98739f96ac0dab0.json",
+          "sha256": "661b860ac6ea4e2163b390a619705f557548841237efa16eaa5371a650168838"
+        },
+        {
+          "path": "server/traces/0872af5ea95e7529d158682e87135ab7.json",
+          "sha256": "d9791cc42db9f47248228906988506277dc377537a78c9cac2b9820bbad0ec3e"
+        },
+        {
+          "path": "server/traces/090ec259119005f28b3ddb8cb2ba8303.json",
+          "sha256": "6f92022aa19064cfb1c8c2d6f8b4ac130e602be4e927944b2c15b5df23277151"
+        },
+        {
+          "path": "server/traces/09e95858fcbe45b68b3e53c33274d714.json",
+          "sha256": "18fe7fa4d91aa047e3b42713cd24129d044d753c98f516bea0da0f3ec62707cc"
+        },
+        {
+          "path": "server/traces/0c82a3dc87fa47878497199424176e2c.json",
+          "sha256": "5dbf6b3fcb596b943c01756b4baab57558636c446e315a61310530ccb561ebfd"
+        },
+        {
+          "path": "server/traces/420d01255bbd7dd5180d85f335a4542a.json",
+          "sha256": "c3c5600af035384c903bc354ff872f174ecc515d9b6c33e231d133167ee1f9d2"
+        },
+        {
+          "path": "server/traces/cd20db2016e165e9ea06199abe65aaed.json",
+          "sha256": "18532df831561601792f38f53e815de44f9823f07ec1c2264819b6b198a515bc"
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 **Language:** [Português (Brasil)](README.md) | **English (US)**
 
-No experimental results have been published to date. Pilot runs are used only to calibrate parameters and are not presented as results.
+[Campaign data, figures and appendices](tcc2-v1/) cover 12 valid runs in three blocks. Pilot data are separate.
 
 ## Data organization
 
@@ -27,9 +27,9 @@ scripts/run_scenario.sh C0 r01 pilot                  # C0 pilot runs (r01, r02,
 # Set C0_R01/C0_R02/C0_R03 to the selected folder names first.
 python3 scripts/derive_slo.py runs/pilot --pilotos "$C0_R01" "$C0_R02" "$C0_R03" # preview; repeat with --gravar after review
 
-# Stage 8 — campaign (3 blocks × 6 scenarios = 18 runs)
-python3 scripts/run_campaign.py --dry-run             # plan, estimated duration, and server check
-python3 scripts/run_campaign.py                       # run (or resume)
+# Stage 8 — 3 blocks × 4 scenarios = 12 runs
+python3 scripts/run_campaign.py --cenarios C0,C2,C3,C6 --dry-run             # plan, estimated duration, and server check
+python3 scripts/run_campaign.py --cenarios C0,C2,C3,C6                       # run (or resume)
 
 # Stage 9 — review and results
 python3 scripts/revisar_execucoes.py                  # proposes VALIDA / INVALIDA / INCONCLUSIVA
@@ -47,7 +47,7 @@ Set `C0_R01`, `C0_R02` and `C0_R03` to the exact directory names of the three se
 
 **Review.** `revisar_execucoes.py` applies the criteria in the protocol's *Validade* (Validity) row, using the limits in [`validade.env`](../experiments/scenarios/validade.env): load (k6, `dropped_iterations`, load generator CPU usage), probe (coverage), telemetry (exports, time series, restarts, and OOM), intervention (events and exit code), and integrity (`checksums.sha256`). A technical failure results in `INVALIDA`; cases requiring judgment (for example, `dropped_iterations > 0`) are classified as `INCONCLUSIVA`, remain `PENDENTE`, and have their reasons recorded in `notes.md` for the operator's decision. Each review writes a report to `runs/campaign-logs/`.
 
-**Results.** `gerar_resultados.py` requires three valid runs (r01–r03) for each of the six planned scenarios (18; 21 only if C7 is enabled in the sealed protocol), no unresolved classifications, matching sealed configuration and campaign commits, raw file checksums, complete phases and probe coverage. The capacity ramp is selected by the ID registered in `protocol-v1.md`, never by modification date. Each invocation creates a new `results/pacote-<UTC>/` directory with `processed/`, `charts/` and a report; explicitly supplied output and Windows copy destinations must be empty or new. A failed preflight creates no result files; a later generation error leaves partial local files but no successful report or Windows copy. Undefined required indicators are blocked for methodological review, never imputed. Only the successful complete package is intended for the paper; individual scripts are for inspection and do not certify campaign completeness. Use `--sintetico --rampa <synthetic-ramp>` exclusively for offline pipeline testing; synthetic reports and default packages are explicitly marked.
+**Results.** `gerar_resultados.py` requires three valid runs (r01–r03) for each of the four scenarios in protocol v1 (12 runs), no unresolved classifications, matching sealed configuration and campaign commits, raw file checksums, complete phases and probe coverage. The capacity ramp is selected by the ID registered in `protocol-v1.md`, never by modification date. Each invocation creates a new `results/pacote-<UTC>/` directory with `processed/`, `charts/` and a report; explicitly supplied output and Windows copy destinations must be empty or new. A failed preflight creates no result files; a later generation error leaves partial local files but no successful report or Windows copy. Undefined required indicators are blocked for methodological review, never imputed. Only the successful complete package is intended for the paper; individual scripts are for inspection and do not certify campaign completeness. Use `--sintetico --rampa <synthetic-ramp>` exclusively for offline pipeline testing; synthetic reports and default packages are explicitly marked.
 
 **Evidence.** See the [evidence runbook](../docs/runbooks/evidencias.en.md). The definitive package requires a confirmed Loki/Tempo pair per run and includes a consolidated audit; metrics are time-aligned aggregates. Capture only the illustrative Grafana screenshots manually and register them in the evidence index.
 

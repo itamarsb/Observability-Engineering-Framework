@@ -1,0 +1,7 @@
+Indicador,Meta do protocolo,Conformidade
+P95 cliente,"≤ 48,894 ms",2/12
+P99 cliente,"≤ 58,402 ms",1/12
+Erro composto,"≤ 0,0%",12/12
+Vazão / demanda,"≥ 1,0 (fração)",9/12
+Sonda independente,"≥ 100,0%",12/12
+Conjunto dos critérios,Todos acima simultaneamente,1/12
