@@ -187,6 +187,14 @@ Methodological safeguards:
 | Load generator | Laptop with Windows 11 and WSL2 (Ubuntu), running k6, the probe, and the analysis tools. |
 | Network | Dedicated Ethernet link between the laptop and server (`10.10.10.0/24`, no gateway); Wi-Fi is used only for internet access and updates. |
 
+The server ran the FastAPI application and the observability stack in Docker containers. A separate laptop generated the load and measured availability from the client side.
+
+<p align="center">
+  <a href="docs/lab-notes/servidor-experimental.webp"><img src="docs/lab-notes/servidor-experimental.webp" width="330" alt="Open case with the motherboard, processor fan, drive bay and power supply."></a><br>
+  <em>Internal view of the server used in the observability experiments.</em><br>
+  <sub>Source: Author’s collection (2026).</sub>
+</p>
+
 ### Pinned Versions
 
 | Component | Version | Component | Version |

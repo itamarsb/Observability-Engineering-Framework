@@ -187,6 +187,14 @@ Cuidados metodológicos:
 | Gerador de carga | Notebook com Windows 11 e WSL2 (Ubuntu), executando o k6, a sonda e a análise. |
 | Rede | Enlace Ethernet dedicado entre o notebook e o servidor (`10.10.10.0/24`, sem gateway); Wi-Fi apenas para acesso à internet e atualizações. |
 
+O servidor executou a aplicação FastAPI e as ferramentas de observabilidade em contêineres Docker. O notebook, conectado ao servidor por Ethernet, gerou a carga e mediu a disponibilidade do serviço do ponto de vista do cliente.
+
+<p align="center">
+  <a href="docs/lab-notes/servidor-experimental.webp"><img src="docs/lab-notes/servidor-experimental.webp" width="330" alt="Gabinete aberto com placa-mãe, ventoinha do processador, baia de armazenamento e fonte de alimentação."></a><br>
+  <em>Vista interna do servidor utilizado no ambiente experimental de observabilidade.</em><br>
+  <sub>Fonte: Acervo do autor (2026).</sub>
+</p>
+
 ### Versões fixadas
 
 | Componente | Versão | Componente | Versão |
