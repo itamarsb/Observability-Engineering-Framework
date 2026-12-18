@@ -2,7 +2,9 @@
 
 **Idioma:** **Português (Brasil)** | [English (US)](README.en.md)
 
-Diagramas do framework, escritos em [Mermaid](https://mermaid.js.org/) e renderizados diretamente pelo GitHub. Eles descrevem o desenho planejado e serão atualizados para a configuração efetivamente implantada após a etapa de integração (Etapa 4B).
+![Arquitetura da campanha](campanha-v1.svg)
+
+Os diagramas detalham os quatro cenários do protocolo v1. A intervenção de rede ocorreu em C6. Os pilotos de CPU e memória ficaram fora da campanha.
 
 O diagrama geral está no [README](../../README.md#arquitetura) principal.
 
@@ -36,7 +38,7 @@ flowchart LR
 
     subgraph SRV["Servidor do laboratório · Ubuntu Server 26.04 LTS"]
         SSHD["sshd :22"]
-        PERT["Scripts de perturbação<br/>unidades stress-ng · tc netem"]
+        PERT["C6 · tc netem<br/>NGINX eth0 · 100 ms"]
         NODE["node-exporter<br/>rede do host :9100"]
         subgraph DC["Docker Compose · rede lab 172.30.0.0/24"]
             NGINX["nginx<br/>publicado em 10.10.10.1:8080"]
@@ -151,15 +153,15 @@ flowchart TB
         W1["Aquecimento<br/>60 s<br/>descartado"] --> M1["Fase útil<br/>180 s"]
     end
 
-    subgraph PERT["C4–C7 · cenários de perturbação · 600 s (C7: 480 s)"]
+    subgraph PERT["C6 · atraso de rede · 600 s"]
         direction LR
-        W2["Aquecimento<br/>60 s<br/>descartado"] --> B["Antes<br/>180 s"] --> D["Durante<br/>180 s de perturbação<br/>C7: 60 s com a API parada"] --> A["Depois<br/>180 s<br/>recuperação"]
+        W2["Aquecimento<br/>60 s<br/>descartado"] --> B["Antes<br/>180 s"] --> D["Durante<br/>180 s de perturbação"] --> A["Depois<br/>180 s<br/>recuperação"]
     end
 
     LOAD ~~~ PERT
 ```
 
-As requisições são atribuídas às fases pelo horário de conclusão. Nos cenários C4–C7, o início e o fim da perturbação são registrados pelo próprio servidor e alinhados aos dados do cliente com o deslocamento de relógio medido na execução. A recuperação é atingida na primeira janela de 30 s com P95 ≤ 1,2 × o P95 da fase *antes* e sem falhas, mantida por 60 s.
+As requisições são atribuídas às fases pelo horário de conclusão. Em C6, o início e o fim da perturbação são registrados pelo próprio servidor e alinhados aos dados do cliente com o deslocamento de relógio medido na execução. A recuperação é atingida na primeira janela de 30 s com P95 ≤ 1,2 × o P95 da fase *antes* e sem falhas, mantida por 60 s.
 
 ---
 
@@ -172,7 +174,7 @@ sequenceDiagram
     participant GEN as k6, sonda e medidores
     participant SV as Servidor do laboratório
 
-    OP->>OR: run_scenario.sh C4 r02 campaign
+    OP->>OR: run_scenario.sh C6 r02 campaign
     OR->>OR: confere a árvore Git limpa e registra o commit
     OR->>SV: SSH: relógio, commit do servidor, serviços e estressores ativos
     alt deslocamento acima de 1 s, commits diferentes ou estressor ativo
@@ -181,7 +183,7 @@ sequenceDiagram
     OR->>OR: grava o manifest.json
     OR->>GEN: inicia ping, sonda e amostragem do notebook
     OR->>GEN: inicia o k6 (aquecimento e fases)
-    opt C4 a C7, no início da fase durante
+    opt C6, no início da fase durante
         OR->>SV: SSH sudo script tcc2-cpu / mem / net / apifail
         SV-->>OR: events-server.csv com início e fim no relógio do servidor
     end
@@ -244,7 +246,7 @@ flowchart LR
 
     subgraph MEAS["Medição e análise"]
         direction TB
-        S8["Etapa 8<br/>campanha: C0 e C2–C6 (+C7)<br/>3 blocos, 3 repetições"] --> S9["Etapa 9<br/>análise: SLIs × SLOs"] --> S10["Etapa 10<br/>índice de evidências e figuras finais"]
+        S8["Etapa 8<br/>campanha: C0, C2, C3, C6<br/>3 blocos, 3 repetições"] --> S9["Etapa 9<br/>análise: SLIs × SLOs"] --> S10["Etapa 10<br/>índice de evidências e figuras finais"]
     end
 
     S2 --> S3

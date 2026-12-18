@@ -69,41 +69,11 @@ The framework is considered validated only if verifiable evidence demonstrates t
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph NB["Load generator: laptop, Windows 11 + WSL2"]
-        K6["k6<br/>constant arrival rate"]
-        PROBE["External probe<br/>availability"]
-        ORCH["Run orchestration<br/>and analysis"]
-    end
+![The notebook sends requests through NGINX to FastAPI. Grafana queries Prometheus, Loki and Tempo.](docs/architecture/campanha-v1.en.svg)
 
-    subgraph SRV["Laboratory server: Ubuntu Server 26.04 LTS + Docker Compose"]
-        NGINX["NGINX<br/>reverse proxy :8080"]
-        API["FastAPI + Uvicorn<br/>OpenTelemetry SDK"]
-        COL["OpenTelemetry<br/>Collector"]
-        TEMPO[("Tempo<br/>traces")]
-        LOKI[("Loki<br/>logs")]
-        PROM[("Prometheus<br/>metrics")]
-        NODE["Node Exporter<br/>host metrics"]
-        GRAF["Grafana<br/>dashboards and correlation"]
-        PERT["Perturbations<br/>stress-ng · tc netem · API shutdown"]
-    end
+**Requests.** k6 and the probe share the same path to the API. The orchestrator uses SSH to coordinate runs and export data. Only C6 adds a 100 ms delay to packets leaving the NGINX container through eth0 for 180 seconds. A request can traverse that interface more than once.
 
-    K6 -->|HTTP| NGINX
-    PROBE -->|HTTP| NGINX
-    NGINX -->|"HTTP with keepalive"| API
-    API -->|"OTLP/HTTP: traces, metrics, and logs"| COL
-    COL -->|"traces: OTLP/gRPC"| TEMPO
-    COL -->|"logs: OTLP/HTTP"| LOKI
-    COL -.->|"metrics: scrape :8889"| PROM
-    NODE -.->|"scrape :9100"| PROM
-    TEMPO -->|TraceQL| GRAF
-    LOKI -->|LogQL| GRAF
-    PROM -->|PromQL| GRAF
-    ORCH -->|"SSH: perturbations and data export"| PERT
-```
-
-Solid arrows represent requests and telemetry sent by their producers (HTTP and OTLP), as well as data retrieved by Grafana from each back end (PromQL, LogQL, and TraceQL). Dashed arrows represent metrics collected by Prometheus through scraping. Prometheus does not receive logs or traces. Perturbations affect the host CPU and memory (scenarios C4 and C5), the NGINX container's network (C6), or the API container (C7). These scenarios are described in [Experimental Design](#experimental-design).
+**Telemetry.** Arrows follow the data. The Collector receives application signals over OTLP/HTTP on port 4318. It sends logs to Loki over OTLP/HTTP and traces to Tempo over OTLP/gRPC. Dashed arrows show metrics that Prometheus pulls from the Collector (8889) and Node Exporter (9100). Grafana queries these stores using PromQL, LogQL and TraceQL. The diagram omits internal monitoring targets.
 
 Detailed diagrams of the topology, telemetry pipeline, request flow, run orchestration, and evaluation stages are available in [`docs/architecture/`](docs/architecture/README.en.md).
 

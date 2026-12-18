@@ -69,41 +69,11 @@ O framework só é considerado validado se houver evidências verificáveis de q
 
 ## Arquitetura
 
-```mermaid
-flowchart LR
-    subgraph NB["Gerador de carga: notebook, Windows 11 + WSL2"]
-        K6["k6<br/>taxa de chegada constante"]
-        PROBE["Sonda externa<br/>disponibilidade"]
-        ORCH["Orquestrador das execuções<br/>e análise"]
-    end
+![O notebook envia requisições pelo NGINX à API. O Grafana consulta Prometheus, Loki e Tempo.](docs/architecture/campanha-v1.svg)
 
-    subgraph SRV["Servidor do laboratório: Ubuntu Server 26.04 LTS + Docker Compose"]
-        NGINX["NGINX<br/>proxy reverso :8080"]
-        API["FastAPI + Uvicorn<br/>SDK do OpenTelemetry"]
-        COL["OpenTelemetry<br/>Collector"]
-        TEMPO[("Tempo<br/>traces")]
-        LOKI[("Loki<br/>logs")]
-        PROM[("Prometheus<br/>métricas")]
-        NODE["Node Exporter<br/>métricas do host"]
-        GRAF["Grafana<br/>painéis e correlação"]
-        PERT["Perturbações<br/>stress-ng · tc netem · parada da API"]
-    end
+**Requisições.** O k6 e a sonda percorrem o mesmo caminho até a API. O orquestrador coordena os ensaios e a exportação de dados por SSH. Somente em C6, durante 180 s, o NetEm adiciona 100 ms aos pacotes que saem pela interface eth0 do contêiner NGINX. Uma requisição pode envolver mais de uma saída por essa interface.
 
-    K6 -->|HTTP| NGINX
-    PROBE -->|HTTP| NGINX
-    NGINX -->|"HTTP com keepalive"| API
-    API -->|"OTLP/HTTP: traces, métricas e logs"| COL
-    COL -->|"traces: OTLP/gRPC"| TEMPO
-    COL -->|"logs: OTLP/HTTP"| LOKI
-    COL -.->|"métricas: scrape :8889"| PROM
-    NODE -.->|"scrape :9100"| PROM
-    TEMPO -->|TraceQL| GRAF
-    LOKI -->|LogQL| GRAF
-    PROM -->|PromQL| GRAF
-    ORCH -->|"SSH: perturbações e exportação de dados"| PERT
-```
-
-Setas contínuas indicam requisições e telemetria enviadas por quem as produz (HTTP e OTLP) e os dados que o Grafana lê de cada back-end (PromQL, LogQL e TraceQL); setas tracejadas indicam métricas coletadas pelo Prometheus (*scrape*). O Prometheus não recebe logs nem traces. As perturbações atuam na CPU e na memória do host (cenários C4 e C5), na rede do contêiner do NGINX (C6) ou no contêiner da API (C7); os cenários estão descritos em [Desenho experimental](#desenho-experimental).
+**Telemetria.** As setas acompanham o fluxo dos dados. O Collector recebe os sinais da aplicação por OTLP/HTTP na porta 4318. Envia logs ao Loki por OTLP/HTTP e traces ao Tempo por OTLP/gRPC. As setas tracejadas representam as métricas que o Prometheus coleta do Collector (8889) e do Node Exporter (9100). O Grafana consulta as três fontes por PromQL, LogQL e TraceQL. A figura omite os alvos de monitoramento interno.
 
 Diagramas detalhados da topologia, do pipeline de telemetria, do percurso de uma requisição, da orquestração das execuções e das etapas de avaliação: [`docs/architecture/`](docs/architecture/).
 

@@ -2,7 +2,9 @@
 
 **Language:** [Português (Brasil)](README.md) | **English (US)**
 
-Framework diagrams written in [Mermaid](https://mermaid.js.org/) and rendered directly by GitHub. They describe the planned design and will be updated to reflect the actual deployed configuration after the integration stage (Stage 4B).
+![Campaign architecture](campanha-v1.en.svg)
+
+The diagrams below detail the four scenarios in protocol v1. C6 was the only network intervention. CPU and memory pilots were excluded.
 
 The overall diagram is available in the main [README](../../README.en.md#architecture).
 
@@ -36,7 +38,7 @@ flowchart LR
 
     subgraph SRV["Lab server · Ubuntu Server 26.04 LTS"]
         SSHD["sshd :22"]
-        PERT["Perturbation scripts<br/>stress-ng units · tc netem"]
+        PERT["C6 · tc netem<br/>NGINX eth0 · 100 ms"]
         NODE["node-exporter<br/>host network :9100"]
         subgraph DC["Docker Compose · lab network 172.30.0.0/24"]
             NGINX["nginx<br/>published at 10.10.10.1:8080"]
@@ -151,15 +153,15 @@ flowchart TB
         W1["Warm-up<br/>60 s<br/>excluded"] --> M1["Measurement phase<br/>180 s"]
     end
 
-    subgraph PERT["C4–C7 · perturbation scenarios · 600 s (C7: 480 s)"]
+    subgraph PERT["C6 · network delay · 600 s"]
         direction LR
-        W2["Warm-up<br/>60 s<br/>excluded"] --> B["Before<br/>180 s"] --> D["During<br/>180 s of perturbation<br/>C7: 60 s with the API stopped"] --> A["After<br/>180 s<br/>recovery"]
+        W2["Warm-up<br/>60 s<br/>excluded"] --> B["Before<br/>180 s"] --> D["During<br/>180 s of perturbation"] --> A["After<br/>180 s<br/>recovery"]
     end
 
     LOAD ~~~ PERT
 ```
 
-Requests are assigned to phases according to their completion timestamps. In scenarios C4–C7, the start and end of the perturbation are recorded by the server itself and aligned with client data using the clock offset measured during the run. Recovery is reached at the first 30 s window with P95 ≤ 1.2 × the P95 of the *before* phase and no failures, sustained for 60 s.
+Requests are assigned to phases according to their completion timestamps. In C6, the start and end of the perturbation are recorded by the server itself and aligned with client data using the clock offset measured during the run. Recovery is reached at the first 30 s window with P95 ≤ 1.2 × the P95 of the *before* phase and no failures, sustained for 60 s.
 
 ---
 
@@ -172,7 +174,7 @@ sequenceDiagram
     participant GEN as k6, probe, and monitoring tools
     participant SV as Lab server
 
-    OP->>OR: run_scenario.sh C4 r02 campaign
+    OP->>OR: run_scenario.sh C6 r02 campaign
     OR->>OR: checks for a clean Git working tree and records the commit
     OR->>SV: SSH: clock, server commit, services, and active stressors
     alt clock offset above 1 s, different commits, or an active stressor
@@ -181,7 +183,7 @@ sequenceDiagram
     OR->>OR: writes manifest.json
     OR->>GEN: starts ping, the probe, and laptop metric sampling
     OR->>GEN: starts k6 (warm-up and phases)
-    opt C4 through C7, at the start of the during phase
+    opt C6, at the start of the during phase
         OR->>SV: SSH sudo script tcc2-cpu / mem / net / apifail
         SV-->>OR: events-server.csv with start and end times from the server clock
     end
@@ -244,7 +246,7 @@ flowchart LR
 
     subgraph MEAS["Measurement and analysis"]
         direction TB
-        S8["Stage 8<br/>campaign: C0 and C2–C6 (+C7)<br/>3 blocks, 3 repetitions"] --> S9["Stage 9<br/>analysis: SLIs vs. SLOs"] --> S10["Stage 10<br/>evidence index and final figures"]
+        S8["Stage 8<br/>campaign: C0, C2, C3, C6<br/>3 blocks, 3 repetitions"] --> S9["Stage 9<br/>analysis: SLIs vs. SLOs"] --> S10["Stage 10<br/>evidence index and final figures"]
     end
 
     S2 --> S3

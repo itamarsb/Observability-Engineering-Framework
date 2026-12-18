@@ -13,12 +13,13 @@ O identificador `8836691` corresponde ao commit da bancada. A [publicação do p
 
 | Local no artigo | Material para conferência |
 |---|---|
+| Figura 1 · arquitetura | [Diagrama da bancada](../../docs/architecture/campanha-v1.svg) e [fluxos detalhados](../../docs/architecture/) |
 | Seção 3.4 · calibração | [Degraus](C10-rampa-degraus.csv) e [gráfico da rampa](C10-rampa.png) |
 | Tabela 1 · desenho da campanha | [Ordem e horários das execuções](tabelas/apendiceA2-auditoria.csv) |
 | Seção 4.1 · 114 pares de logs e traces | [Auditoria de correlação](evidence-audit.json) |
-| Tabela 2 e Figura 1 · carga | [Dados](tabelas/tabela2-carga.csv) e [gráfico](fig03-carga.png) |
+| Tabela 2 e Figura 2 · carga | [Dados](tabelas/tabela2-carga.csv) e [gráfico](fig03-carga.png) |
 | Tabela 3 · antes, durante e depois | [Repetições e fases](summary-runs.csv) e [síntese da intervenção](tabelas/tabela3-perturbacoes.csv) |
-| Figura 2 · rede | [Execução C6-r02](C14-rede.png), selecionada pelo aumento mediano de P95 de 188,413 ms |
+| Figura 3 · rede | [Execução C6-r02](C14-rede.png), selecionada pelo aumento mediano de P95 de 188,413 ms |
 | Quadro 3 · objetivos de serviço | [Conformidade por indicador](tabelas/quadro3-sli-slo.csv) |
 
 ## Apêndices
