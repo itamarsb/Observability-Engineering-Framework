@@ -182,7 +182,7 @@ Methodological safeguards:
 
 | Component | Description |
 |:---:|:---:|
-| Laboratory server | Low-cost computer marketed as a “Mini PC”: Intel Core i7-2600 (4 cores, 8 threads), B75 motherboard, 16 GB of RAM, 480 GB SSD. |
+| Laboratory server | Low-cost computer marketed as a “Mini PC”: Intel Core i7-2600 (4 cores, 8 threads), B75 motherboard, 16 GB of RAM, 512 GB SSD. |
 | Operating system | Ubuntu Server 26.04 LTS (kernel 7.0), on a dedicated partition (dual boot). |
 | Load generator | Laptop with Windows 11 and WSL2 (Ubuntu), running k6, the probe, and the analysis tools. |
 | Network | Dedicated Ethernet link between the laptop and server (`10.10.10.0/24`, no gateway); Wi-Fi is used only for internet access and updates. |

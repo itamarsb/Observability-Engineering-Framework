@@ -13,7 +13,7 @@ Preparar o ambiente de laboratório para o Observability Engineering Framework.
 - Ubuntu Server 26.04 LTS
 - Intel i7-2600
 - 16 GB de RAM
-- SSD de 480 GB
+- SSD de 512 GB
 - Adaptador Wi-Fi USB Realtek RTL8188FTV
 
 ## Sistema operacional
