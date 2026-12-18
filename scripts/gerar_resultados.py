@@ -155,7 +155,11 @@ def main() -> int:
 
     if any("util" in e["fases"] for e in por_cen.values()):
         fig("fig_carga.py", "fig03-carga.png", resumo)
+    import validar_protocolo as vp
+    reduzido = not a.sintetico and vp.escopo_reduzido()
     for c, tipo, saida in FIGURAS_PERT:
+        if reduzido and c in ("C4", "C5"):
+            continue
         if c in escolhas:
             fig("fig_perturbacao.py", saida, os.path.join(a.runs, escolhas[c]["run_id"]), "--tipo", tipo,
                 "--janela", a.janela)
@@ -181,6 +185,8 @@ def main() -> int:
     # DOCX e todos os arquivos obrigatorios devem existir antes de qualquer copia.
     required_figs = {"fig03-carga.png", "fig04-c4-temporal.png", "C10-rampa.png",
                      "C12-cpu.png", "C13-memoria.png", "C14-rede.png"}
+    if reduzido:
+        required_figs -= {"fig04-c4-temporal.png", "C12-cpu.png", "C13-memoria.png"}
     if "C7" in por_cen:
         required_figs.add("C7-falha-api.png")
     required = [Path(a.figuras) / f for f in required_figs]

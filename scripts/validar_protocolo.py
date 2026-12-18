@@ -58,6 +58,11 @@ def memory(value):
     return int(value[:-1]) * (1024 if value[-1] == "G" else 1)
 
 
+def escopo_reduzido(directory=DIR):
+    texto = (Path(directory) / "protocol-v1.md").read_text(encoding="utf-8")
+    return "Filtro de execucao: --cenarios C0,C2,C3,C6." in texto.splitlines()
+
+
 def validate(directory=DIR):
     directory = Path(directory)
     for name in FILES:
@@ -79,6 +84,11 @@ def validate(directory=DIR):
     for i, block in enumerate(BLOCKS, 1):
         require(camp.get(f"BLOCO_{i}") == block, f"BLOCO_{i} diverge da matriz")
     require(camp.get("INCLUIR_C7") in ("true", "false"), "INCLUIR_C7 invalido")
+    if escopo_reduzido(directory):
+        require(camp["INCLUIR_C7"] == "false", "C7 fora do escopo reduzido")
+        for i, ordem in enumerate(("C0 C2 C3 C6", "C2 C6 C3 C0", "C3 C6 C0 C2"), 1):
+            require(f"- Bloco {i}: {ordem}." in (directory / "protocol-v1.md").read_text().splitlines(),
+                    f"Ordem efetiva divergente no bloco {i}")
     number(camp, "INTERVALO_S", 120, 86400)
     number(camp, "ESTAVEL_S", 60, 86400)
     number(camp, "ESTAVEL_TENTATIVAS", 1, 100, True)

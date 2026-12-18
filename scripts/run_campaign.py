@@ -293,6 +293,14 @@ def main() -> int:
     intervalo = a.intervalo if a.intervalo is not None else float(cfg.get("INTERVALO_S") or 120)
     refazer = int(cfg.get("REFAZER_FALHAS") or 0)
     filtro = set(a.cenarios.split(",")) if a.cenarios else None
+    if not a.sem_servidor:
+        from validar_protocolo import escopo_reduzido
+        if escopo_reduzido():
+            ativos = {"C0", "C2", "C3", "C6"}
+            if filtro is not None and not filtro <= ativos:
+                ap.error("cenario fora do escopo reduzido")
+            if filtro is None:
+                filtro = ativos
     blocos = []
     for b in [int(x) for x in a.blocos.split(",")]:
         ordem = cfg[f"BLOCO_{b}"].split()

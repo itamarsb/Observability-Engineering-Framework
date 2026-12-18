@@ -1,0 +1,5 @@
+services:
+  node-exporter:
+    command:
+      - --path.rootfs=/host
+      - --web.listen-address=172.17.0.1:9100

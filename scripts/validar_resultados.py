@@ -116,6 +116,8 @@ def preflight(runs, ramp, slo_path, demo=False, directory=vp.DIR):
                 "metas devem vir do slo.env selado")
         common = pr.ler_env(directory / "common.env")
         camp = pr.ler_env(directory / "campaign.env")
+        if vp.escopo_reduzido(directory):
+            expected = ("C0", "C2", "C3", "C6")
         if camp["INCLUIR_C7"] == "true":
             expected += ("C7",)
         cap = vp.read_protocol(directory)["Capacidade (rampa)"]
